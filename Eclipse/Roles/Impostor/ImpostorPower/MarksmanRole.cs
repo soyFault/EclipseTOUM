@@ -39,11 +39,11 @@ public sealed class MarksmanRole(IntPtr cppPtr)
             {
                 new(MiraLocaleManager.Get($"{IdPrefix}.{IdPart}.Reload", "Reload"),
                     MiraLocaleManager.Get($"{IdPrefix}.{IdPart}.Reload.WikiDescription"),
-                    EclipseNeutAssets.SentinelVentSprite),
+                    EclipseImpAssets.MarksmanReloadSprite),
                 
                 new(MiraLocaleManager.Get($"{IdPrefix}.{IdPart}.Shoot", "Shoot"),
                     MiraLocaleManager.Get($"{IdPrefix}.{IdPart}.Shoot.WikiDescription"),
-                    EclipseNeutAssets.SentinelVentSprite),
+                    EclipseImpAssets.MarksmanShootSprite),
                 
             };
         }
