@@ -6,8 +6,8 @@ namespace Eclipse.Assets;
 public static class EclipseImpAssets
 {
     // THIS FILE SHOULD ONLY HOLD BUTTONS AND ROLE BANNERS, EVERYTHING ELSE BELONGS IN EclipseAssets.cs
-    private const string ShortPath = "Eclipse.Resources.ImpButtons";
-    // Marksman Assets
-    public static LoadableAsset<Sprite> MarksmanShootSprite { get; } = new LoadableResourceAsset($"{ShortPath}.MarksmanShoot.png");
-    public static LoadableAsset<Sprite> MarksmanReloadSprite { get; } = new LoadableResourceAsset($"{ShortPath}.MarksmanReload.png");
+    
+    // Marksman
+    public static LoadableAsset<Sprite> MarksmanShootSprite { get; } = new EclipseBundleSprite("MarksmanShoot");
+    public static LoadableAsset<Sprite> MarksmanReloadSprite { get; } = new EclipseBundleSprite("MarksmanReload");
 }

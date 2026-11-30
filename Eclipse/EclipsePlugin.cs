@@ -46,7 +46,7 @@ public partial class EclipsePlugin : BasePlugin, IMiraPlugin
     public override void Load()
     {
         ReactorCredits.Register("Eclipse", Version, IsDevBuild, ReactorCredits.AlwaysShow);
-        MiraLocaleManager.Register("fault.eclipse");
+        MiraLocaleManager.Register("fault.eclipse", typeof(EclipsePlugin).Assembly);
 
         Harmony.PatchAll();
     }

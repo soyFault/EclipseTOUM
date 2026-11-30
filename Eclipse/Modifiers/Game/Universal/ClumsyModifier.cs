@@ -18,7 +18,7 @@ public sealed class ClumsyModifier : UniversalGameModifier, IWikiDiscoverable
             "Eclipse.Modifier.Universal.Clumsy", 1.45f));
     
     public override string IdPart => "Clumsy";
-    public override string ModifierName => MiraLocaleManager.Get($"TownOfUsMira.Modifier.{IdPart}");
+    public override string ModifierName => MiraLocaleManager.Get($"Eclipse.Modifier.{IdPart}");
     public override LoadableAsset<Sprite>? ModifierIcon => EclipseModifierIcons.Clumsy;
     
     public override ModifierFaction FactionType => ModifierFaction.UniversalPassive;

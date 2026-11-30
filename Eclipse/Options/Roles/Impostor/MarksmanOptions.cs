@@ -16,8 +16,8 @@ public sealed class MarksmanOptions : AbstractOptionGroup<MarksmanRole>
     [ModdedNumberOption("Eclipse.Option.Marksman.ShootCd", 5f, 120f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float ShootCooldown { get; set; } = 60f;
 
-    public ModdedNumberOption ZoomRadius { get; set; } = new("Eclipse.Option.Marksman.ZoomRadius", 0.25f, 0.05f, 1f, 0.05f,
-        MiraNumberSuffixes.Multiplier, "0.00");
+    [ModdedNumberOption("Eclipse.Option.Marksman.ZoomRadius", 0.05f, 1f, 0.05f, MiraNumberSuffixes.Multiplier, "0.00")]
+    public float ZoomRadius { get; set; } = 0.25f;
 
     [ModdedToggleOption("Eclipse.Option.Marksman.ImpostorVision")]
     public bool ImpostorVision { get; set; } = true;

@@ -28,6 +28,13 @@
 
 
     <!-- Modificadores -->
+    <string name="Eclipse.Options.UniversalModifiers">Modificadores Universales</string>
+    <!-- Torpe - Universal -->
+    <string name="Eclipse.Modifier.Clumsy">Torpe</string>
+    <string name="Eclipse.Modifier.Clumsy.TabDescription">Te tropiezas y caes en momentos aleatorios.</string>
+    <string name="Eclipse.Modifier.Clumsy.WikiDescription">Torpe es un modificador Universal. El jugador se cae en momentos aleatorios.</string>
+    <string name="Eclipse.Options.UniversalModifiers.Clumsy.Amount">Cantidad de Torpe</string>
+    <string name="Eclipse.Options.UniversalModifiers.Clumsy.Chance">Probabilidad de Torpe</string>
 
     <!-- Otros -->
 

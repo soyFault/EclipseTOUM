@@ -12,7 +12,7 @@
     <string name="Eclipse.Role.Marksman.IntroBlurb">Prepara, Apunta, Dispara...</string>
     <string name="Eclipse.Role.Marksman.MedDescription">Carga tu arma y dispárale a otros jugadores remotamente.</string>
     <string name="Eclipse.Role.Marksman.TabDescription">Mata jugadores remotamente con tu francotirador,
-pero ten cuidado que no te vean.</string>
+        pero ten cuidado que no te vean.</string>
     <!-- Tirador Wiki -->
     <string name="Eclipse.Role.Marksman.WikiDescription">El Tirador es un Impostor Superior que puede matar jugadores remotamente alejando la cámara, pero emite un potente sonido que todos pueden escuchar.</string>
     <string name="Eclipse.Role.Marksman.Reload">Recargar</string>
@@ -26,8 +26,17 @@ pero ten cuidado que no te vean.</string>
     <string name="Eclipse.Option.Marksman.CanVent">Puede usar Ductos</string>
     <string name="Eclipse.Option.Marksman.ImpostorVision">Tiene Visión de Impostor</string>
 
-
     <!-- Modificadores -->
+    <string name="Eclipse.Options.UniversalModifiers">Modificadores Universales</string>
+    <!-- Torpe - Universal -->
+    <string name="Eclipse.Modifier.Clumsy">Torpe</string>
+    <string name="Eclipse.Modifier.Clumsy.TabDescription">Te tropiezas y te caes en momentos aleatorios.</string>
+    <string name="Eclipse.Modifier.Clumsy.WikiDescription">Torpe es un modificador Universal. El jugador se cae en momentos aleatorios.</string>
+    <string name="Eclipse.Options.UniversalModifiers.Clumsy.Amount">Cantidad de Torpe</string>
+    <string name="Eclipse.Options.UniversalModifiers.Clumsy.Chance">Probabilidad de Torpe</string>
+    <!-- Opciones de Torpe -->
+    <string name="Eclipse.Option.Clumsy.FallChance">Probabilidad de caerse</string>
+    <string name="Eclipse.Option.Clumsy.CanDie">Puede morir al azar</string>
 
     <!-- Otros -->
 

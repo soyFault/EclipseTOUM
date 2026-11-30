@@ -50,19 +50,16 @@ public sealed class MarksmanRole(IntPtr cppPtr)
     }
     
     public Color RoleColor => Palette.ImpostorRed;
-    public ModdedRoleTeams Team => ModdedRoleTeams.Custom;
+    public ModdedRoleTeams Team => ModdedRoleTeams.Impostor;
     public RoleAlignment RoleAlignment => RoleAlignment.ImpostorPower;
 
-    /// <summary>
-    /// 
-    /// </summary>
     public CustomRoleConfiguration Configuration => new(this)
     {
         CanUseVent = OptionGroupSingleton<MarksmanOptions>.Instance.CanVent,
         IntroSound = TouAudio.GlitchSound,
-        IconTmp = TmpSpriteUtils.CreateSpriteAsset(EclipseRoleIcons.Marksman.LoadAsset(), "Eclipse.Role.Neutral.Marksman", 1.45f),
+        IconTmp = TmpSpriteUtils.CreateSpriteAsset(EclipseRoleIcons.Marksman.LoadAsset(), "Eclipse.Role.Impostor.Marksman", 1.45f),
         Icon = EclipseRoleIcons.Marksman,
-        MaxRoleCount = 2,
+        MaxRoleCount = 1,
     };
     
     public bool HasImpostorVision => OptionGroupSingleton<MarksmanOptions>.Instance.ImpostorVision;
