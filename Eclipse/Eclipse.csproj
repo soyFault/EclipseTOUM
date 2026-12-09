@@ -4,28 +4,37 @@
         <LangVersion>latest</LangVersion>
         <DebugType>embedded</DebugType>
 
-        <VersionPrefix>1.0.0</VersionPrefix>
+        <VersionPrefix>0.1.0</VersionPrefix>
         <VersionSuffix>dev</VersionSuffix>
         <RootNamespace>Eclipse</RootNamespace>
         <Description>Makes Town of Us more wacky and artistic</Description>
         <Authors>Fault</Authors>
     </PropertyGroup>
 
+    <PropertyGroup>
+        <Platforms>AnyCPU;Android</Platforms>
+        <PlatformTarget>AnyCPU</PlatformTarget>
+        <EclipsePlatform Condition="'$(EclipsePlatform)' == '' And '$(Platform)' == 'Android'">android</EclipsePlatform>
+        <EclipsePlatform Condition="'$(EclipsePlatform)' == ''">win</EclipsePlatform>
+        <OutputPath Condition="'$(EclipsePlatform)' != 'win'">bin\$(Configuration)\$(EclipsePlatform)\</OutputPath>
+        <IntermediateOutputPath Condition="'$(EclipsePlatform)' != 'win'">obj\$(Configuration)\$(EclipsePlatform)\</IntermediateOutputPath>
+    </PropertyGroup>
+
     <ItemGroup>
-        <EmbeddedResource Include="Resources\**\*.*"/>
+        <EmbeddedResource Include="Resources\**\*.*" Exclude="Resources\**\*.bundle"/>
+        <EmbeddedResource Include="Resources\**\*-$(EclipsePlatform).bundle"/>
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Buttons\" />
-      <Folder Include="Modifiers\Crewmate\" />
-      <Folder Include="Modules\" />
-      <Folder Include="Options\Roles\Neutral\" />
-      <Folder Include="Roles\Neutral\" />
+        <Folder Include="Buttons\" />
+        <Folder Include="Modifiers\Crewmate\" />
+        <Folder Include="Options\Roles\Neutral\" />
+        <Folder Include="Roles\Neutral\" />
     </ItemGroup>
 
     <Import Project="../AmongUs.props"/>
 
-    <Target Name="Copy" AfterTargets="Build" Condition="'$(AmongUs)' != ''">
+    <Target Name="Copy" AfterTargets="Build" Condition="'$(AmongUs)' != '' And '$(EclipsePlatform)' == 'win'">
         <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(AmongUs)/BepInEx/plugins/" UseSymboliclinksIfPossible="true" />
     </Target>
 </Project>

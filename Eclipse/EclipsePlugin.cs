@@ -2,6 +2,8 @@
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Unity.IL2CPP;
+using CorsacCosmetics;
+using Eclipse.Cosmetics;
 using HarmonyLib;
 using MiraAPI;
 using MiraAPI.PluginLoading;
@@ -19,6 +21,7 @@ namespace Eclipse;
 [BepInDependency(ReactorPlugin.Id)]
 [BepInDependency(MiraApiPlugin.Id)]
 [BepInDependency(TownOfUsPlugin.Id)]
+[BepInDependency(CorsacCosmeticsPlugin.Id)]
 [ReactorModFlags(ModFlags.RequireOnAllClients)]
 public partial class EclipsePlugin : BasePlugin, IMiraPlugin
 {
@@ -47,7 +50,7 @@ public partial class EclipsePlugin : BasePlugin, IMiraPlugin
     {
         ReactorCredits.Register("Eclipse", Version, IsDevBuild, ReactorCredits.AlwaysShow);
         MiraLocaleManager.Register("fault.eclipse", typeof(EclipsePlugin).Assembly);
-
         Harmony.PatchAll();
+        EclipsePets.Register();
     }
 }

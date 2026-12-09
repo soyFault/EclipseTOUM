@@ -20,21 +20,37 @@
     <string name="Eclipse.Role.Marksman.Reload.WikiDescription">Carga tu rifle con una bala</string>
     <string name="Eclipse.Role.Marksman.Shoot.WikiDescription">Dispárale a un jugador dentro de tu rango de visión expandido.</string>
     <!-- Opciones del Tirador -->
-    <string name="Eclipse.Option.Marksman.ReloadCd">Tiempo para recargar</string>
-    <string name="Eclipse.Option.Marksman.ShootCd">Recarga de Disparo</string>
-    <string name="Eclipse.Option.Marksman.ZoomRadius">Radio de Zoom</string>
-    <string name="Eclipse.Option.Marksman.CanVent">Puede usar Ductos</string>
-    <string name="Eclipse.Option.Marksman.ImpostorVision">Tiene Visión de Impostor</string>
-
+    <string name="Eclipse.Option.Marksman.ReloadTime">Tiempo de recarga</string>
+    <string name="Eclipse.Option.Marksman.AimTime">Tiempo para disparar</string>
+    <string name="Eclipse.Option.Marksman.ZoomSize">Tamaño del zoom</string>
+    <string name="Eclipse.Option.Marksman.CanKillWithoutShooting">Puede matar sin disparar</string>
+    <string name="Eclipse.Option.Marksman.SharedCooldown">Matar y Disparar comparten recarga</string>
+    <string name="Eclipse.Option.Marksman.Shots">Disparos</string>
+    <string name="Eclipse.Option.Marksman.ShotsPerKill">Disparos extra por asesinato</string>
+    <string name="Eclipse.Option.Marksman.CanVent">Puede usar ductos</string>
+    <string name="Eclipse.Option.Marksman.ImpostorVision">Visión de Impostor</string>
 
     <!-- Modificadores -->
     <string name="Eclipse.Options.UniversalModifiers">Modificadores Universales</string>
     <!-- Torpe - Universal -->
+    <string name="DiedToClumsy">Tropezó</string>
     <string name="Eclipse.Modifier.Clumsy">Torpe</string>
-    <string name="Eclipse.Modifier.Clumsy.TabDescription">Te tropiezas y caes en momentos aleatorios.</string>
-    <string name="Eclipse.Modifier.Clumsy.WikiDescription">Torpe es un modificador Universal. El jugador se cae en momentos aleatorios.</string>
+    <string name="Eclipse.Modifier.Clumsy.TabDescription">Te tropiezas y te caes mientras caminas.</string>
+    <string name="Eclipse.Modifier.Clumsy.WikiDescription">Torpe es un modificador Universal. Cada pocos segundos caminando, el jugador puede tropezar y caerse, y se queda un momento en el suelo. Puede morir mientras está caído. Según los ajustes, una caída puede ser mortal y retrasar los cooldowns del jugador.</string>
     <string name="Eclipse.Options.UniversalModifiers.Clumsy.Amount">Cantidad de Torpe</string>
     <string name="Eclipse.Options.UniversalModifiers.Clumsy.Chance">Probabilidad de Torpe</string>
+    <string name="Eclipse.Option.Clumsy.FallChance">Probabilidad de caída (cada 5 s caminando)</string>
+    <string name="Eclipse.Option.Clumsy.CanDie">La caída puede ser mortal</string>
+    <string name="Eclipse.Option.Clumsy.DeathChance">Probabilidad de caída mortal</string>
+    <string name="Eclipse.Option.Clumsy.HideInCamoComms">Ocultar en Comunicaciones Camufladas</string>
+    <string name="Eclipse.Option.Clumsy.AffectsCooldowns">La caída afecta los cooldowns</string>
+    <string name="Eclipse.Option.Clumsy.CooldownPenalty">Penalización de cooldown</string>
+    <!-- Ghoul - Universal -->
+    <string name="Eclipse.Modifier.Ghoul">Ghoul</string>
+    <string name="Eclipse.Modifier.Ghoul.TabDescription">Estás muerto en vida.</string>
+    <string name="Eclipse.Modifier.Ghoul.WikiDescription">Ghoul es un modificador Universal. Tu tripulante se ve sin cabeza, con el hueso del cuello al aire. Solo cambia el aspecto.</string>
+    <string name="Eclipse.Options.UniversalModifiers.Ghoul.Amount">Cantidad de Ghoul</string>
+    <string name="Eclipse.Options.UniversalModifiers.Ghoul.Chance">Probabilidad de Ghoul</string>
 
     <!-- Otros -->
 

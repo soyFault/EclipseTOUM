@@ -10,4 +10,5 @@ public static class EclipseImpAssets
     // Marksman
     public static LoadableAsset<Sprite> MarksmanShootSprite { get; } = new EclipseBundleSprite("MarksmanShoot");
     public static LoadableAsset<Sprite> MarksmanReloadSprite { get; } = new EclipseBundleSprite("MarksmanReload");
+    public static LoadableAsset<Sprite> MarksmanMarkSprite { get; } = new EclipseBundleSprite("MarksmanMark");
 }

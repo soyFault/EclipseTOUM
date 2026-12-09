@@ -29,8 +29,23 @@ public sealed class UniversalModifierOptions : AbstractOptionGroup
             Visible = () => OptionGroupSingleton<UniversalModifierOptions>.Instance.ClumsyAmount.Value > 0
         };
     
-    
-    
+    public AmountChanceOption GhoulAmount { get; } = new(
+        MiraLocaleManager.Get("Eclipse.Options.UniversalModifiers.Ghoul.Amount"), 0f, 0f, 5f, 1f,
+        color: EclipseColors.Ghoul, asset: EclipseModifierIcons.Ghoul,
+        assetName: "Eclipse.Modifier.Universal.Ghoul", assetScale: 1.45f)
+    {
+        ChangedEvent = _ghoulNotif,
+    };
+
+    public AmountChanceOption GhoulChance { get; } =
+        new(MiraLocaleManager.Get("Eclipse.Options.UniversalModifiers.Ghoul.Chance"), 50f, 0, 100f, 10f, "#", "#", MiraNumberSuffixes.Percent,
+            color: EclipseColors.Ghoul, asset: EclipseModifierIcons.Ghoul,
+            assetName: "Eclipse.Modifier.Universal.Ghoul", assetScale: 1.45f)
+        {
+            ChangedEvent = _ghoulNotif,
+            Visible = () => OptionGroupSingleton<UniversalModifierOptions>.Instance.GhoulAmount.Value > 0
+        };
+
     // notifs
     
     private static Action<float> _clumsyNotif = x =>
@@ -45,6 +60,23 @@ public sealed class UniversalModifierOptions : AbstractOptionGroup
         opt.AddSettingsChangeMessage(HudManager.Instance.Notifier,
             opt.StringName,
             MiraLocaleManager.Get("Eclipse.Modifier.Clumsy"),
+            optAmount.Data.GetValueString(optAmount.Value),
+            opt.Data.GetValueString(opt.Value));
+    };
+
+
+    private static Action<float> _ghoulNotif = x =>
+    {
+        var optAmount = OptionGroupSingleton<UniversalModifierOptions>.Instance.GhoulAmount;
+        var opt = OptionGroupSingleton<UniversalModifierOptions>.Instance.GhoulChance;
+        if (!opt.ShowNotification)
+        {
+            return;
+        }
+
+        opt.AddSettingsChangeMessage(HudManager.Instance.Notifier,
+            opt.StringName,
+            MiraLocaleManager.Get("Eclipse.Modifier.Ghoul"),
             optAmount.Data.GetValueString(optAmount.Value),
             opt.Data.GetValueString(opt.Value));
     };

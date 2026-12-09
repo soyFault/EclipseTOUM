@@ -2,6 +2,10 @@
 <resources>
     <!-- General Strings -->
     <!-- Player Colors -->
+    <string name="Halloween">Halloween</string>
+    <string name="Candy">Candy</string>
+    <string name="Sunburn">Sunburn</string>
+    
     <!-- Cause of Deaths -->
     <string name="DiedToMarksman">Sniped</string>
 
@@ -20,23 +24,42 @@
     <string name="Eclipse.Role.Marksman.Reload.WikiDescription">Load your rifle with one bullet</string>
     <string name="Eclipse.Role.Marksman.Shoot.WikiDescription">Shoot a player within your zoomed kill radius</string>
     <!-- Marksman Options -->
-    <string name="Eclipse.Option.Marksman.ReloadCd">Reload Cooldown</string>
-    <string name="Eclipse.Option.Marksman.ShootCd">Shoot Cooldown</string>
-    <string name="Eclipse.Option.Marksman.ZoomRadius">Zoom Radius</string>
-    <string name="Eclipse.Option.Marksman.CanVent">Can Vent</string>
+    <string name="Eclipse.Option.Marksman.ReloadTime">Reload Time</string>
+    <string name="Eclipse.Option.Marksman.AimTime">Time To Shoot</string>
+    <string name="Eclipse.Option.Marksman.ZoomSize">Zoom Size</string>
+    <string name="Eclipse.Option.Marksman.CanKillWithoutShooting">Can Kill Without Shooting</string>
+    <string name="Eclipse.Option.Marksman.SharedCooldown">Kill And Shoot Share Cooldown</string>
+    <string name="Eclipse.Option.Marksman.Shots">Shots</string>
+    <string name="Eclipse.Option.Marksman.ShotsPerKill">Shots Gained Per Kill</string>
+    <string name="Eclipse.Option.Marksman.CanVent">Can use vents</string>
     <string name="Eclipse.Option.Marksman.ImpostorVision">Has Impostor Vision</string>
+    <string name="Eclipse.Option.Marksman.AimVision">Vision While Aiming</string>
+    <string name="Eclipse.Option.Marksman.RevealDuration">Arrow Duration</string>
+    <string name="Eclipse.Option.Marksman.SeesOwnArrow">Marksman Sees Own Arrow</string>
+    <string name="Eclipse.Option.Marksman.ArrowUpdateInterval">Arrow Update Interval</string>
 
     <!-- Modifiers -->
     <string name="Eclipse.Options.UniversalModifiers">Universal Modifiers</string>
+    <string name="DiedToClumsy">Tripped</string>
     <!-- Clumsy - Game Universal -->
     <string name="Eclipse.Modifier.Clumsy">Clumsy</string>
-    <string name="Eclipse.Modifier.Clumsy.TabDescription">You trip and fall at random moments.</string>
-    <string name="Eclipse.Modifier.Clumsy.WikiDescription">Clumsy is a Universal modifier. The player falls at random moments.</string>
+    <string name="Eclipse.Modifier.Clumsy.TabDescription">You trip and fall while walking.</string>
+    <string name="Eclipse.Modifier.Clumsy.WikiDescription">Clumsy is a Universal modifier. Every few seconds of walking, the player may trip and fall, staying on the ground for a moment. They can still be killed while on the ground. Depending on the settings, a fall can be deadly and can delay the player's cooldowns.</string>
     <string name="Eclipse.Options.UniversalModifiers.Clumsy.Amount">Clumsy Amount</string>
     <string name="Eclipse.Options.UniversalModifiers.Clumsy.Chance">Clumsy Chance</string>
     <!-- Clumsy Options -->
-    <string name="Eclipse.Option.Clumsy.FallChance">Chance of Falling</string>
-    <string name="Eclipse.Option.Clumsy.CanDie">Can randomly die</string>
+    <string name="Eclipse.Option.Clumsy.FallChance">Fall Chance (every 5s walking)</string>
+    <string name="Eclipse.Option.Clumsy.CanDie">Fall Can Be Deadly</string>
+    <string name="Eclipse.Option.Clumsy.DeathChance">Deadly Fall Chance</string>
+    <string name="Eclipse.Option.Clumsy.HideInCamoComms">Hide During Camouflaged Comms</string>
+    <string name="Eclipse.Option.Clumsy.AffectsCooldowns">Fall Affects Cooldowns</string>
+    <string name="Eclipse.Option.Clumsy.CooldownPenalty">Cooldown Penalty</string>
+    <!-- Ghoul - Game Universal -->
+    <string name="Eclipse.Modifier.Ghoul">Ghoul</string>
+    <string name="Eclipse.Modifier.Ghoul.TabDescription">You are undead.</string>
+    <string name="Eclipse.Modifier.Ghoul.WikiDescription">Ghoul is a Universal modifier. The player looks like a headless crewmate, with the neck bone showing. It only changes how the player looks.</string>
+    <string name="Eclipse.Options.UniversalModifiers.Ghoul.Amount">Ghoul Amount</string>
+    <string name="Eclipse.Options.UniversalModifiers.Ghoul.Chance">Ghoul Chance</string>
     <!-- Other -->
 
 </resources>
