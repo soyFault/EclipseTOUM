@@ -4,7 +4,7 @@
 -----------------------
 
 <div align="center">
-  <img src="./Eclipse/Resources/ExampleBanner.png" alt="Eclipse"/>
+  <img src="./Eclipse/Resources/Banner.png" alt="Eclipse"/>
   <p>ECLIPSE: Fault's TOUM Expansion</p>
 </div>
 <br/>
