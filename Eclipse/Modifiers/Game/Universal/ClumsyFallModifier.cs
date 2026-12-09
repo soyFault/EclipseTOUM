@@ -138,8 +138,8 @@ public sealed class ClumsyFallModifier(int variant, bool deadly) : BaseModifier
         Player.RpcSpecialMurder(
             Player,
             MeetingCheck.OutsideMeeting,
-            true,
-            true,
+            isIndirect: true,
+            ignoreShield: true,
             resetKillTimer: false,
             teleportMurderer: false,
             showKillAnim: false,

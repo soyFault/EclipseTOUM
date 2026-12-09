@@ -91,7 +91,7 @@ public sealed class MarksmanRifleButton : TownOfUsRoleButton<MarksmanRole>, IDis
 
         if (role.Phase == MarksmanPhase.Aiming && !interrupted)
         {
-            role.ResetToEmpty(true);
+            role.ResetToEmpty(animate: true);
             return;
         }
 

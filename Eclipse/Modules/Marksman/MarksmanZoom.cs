@@ -32,12 +32,12 @@ public sealed class MarksmanZoom
 
     public IEnumerator CoZoomOut(float multiplier, float seconds)
     {
-        return CoTween(0f, 1f, multiplier, seconds, false);
+        return CoTween(0f, 1f, multiplier, seconds, restoreAtEnd: false);
     }
 
     public IEnumerator CoZoomBack(float multiplier, float seconds)
     {
-        return CoTween(Progress, 0f, multiplier, seconds, true);
+        return CoTween(Progress, 0f, multiplier, seconds, restoreAtEnd: true);
     }
 
     public void Restore()

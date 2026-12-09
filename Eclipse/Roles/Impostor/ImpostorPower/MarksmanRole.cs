@@ -250,8 +250,8 @@ public sealed class MarksmanRole(IntPtr cppPtr)
         Player.RpcSpecialMurder(
             target,
             MeetingCheck.OutsideMeeting,
-            false,
-            false,
+            isIndirect: false,
+            ignoreShield: false,
             resetKillTimer: false,
             teleportMurderer: false,
             causeOfDeath: "Marksman");

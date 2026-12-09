@@ -15,22 +15,14 @@
     <!-- Tirador - Impostor Superior -->
     <string name="Eclipse.Role.Marksman">Tirador</string>
     <string name="Eclipse.Role.Marksman.IntroBlurb">Prepara, Apunta, Dispara...</string>
-    <string name="Eclipse.Role.Marksman.MedDescription">Carga tu arma y dispárale a otros jugadores remotamente.
-    </string>
-    <string name="Eclipse.Role.Marksman.TabDescription">Mata jugadores remotamente con tu francotirador,
-        pero ten cuidado que no te vean.
-    </string>
+    <string name="Eclipse.Role.Marksman.MedDescription">Carga tu arma y dispárale a otros jugadores remotamente.</string>
+    <string name="Eclipse.Role.Marksman.TabDescription">Mata jugadores remotamente con tu francotirador, pero ten cuidado que no te vean.</string>
     <!-- Tirador Wiki -->
-    <string name="Eclipse.Role.Marksman.WikiDescription">El Tirador es un Impostor Superior que puede matar jugadores
-        remotamente alejando la cámara, pero emite un potente sonido que todos pueden escuchar. Si tienen botón de
-        Matar, sus tiros serán limitados.
-    </string>
+    <string name="Eclipse.Role.Marksman.WikiDescription">El Tirador es un Impostor Superior que puede matar jugadores remotamente alejando la cámara, pero emite un potente sonido que todos pueden escuchar. Si tienen botón de Matar, sus tiros serán limitados.</string>
     <string name="Eclipse.Role.Marksman.Reload">Recargar</string>
     <string name="Eclipse.Role.Marksman.Shoot">Disparar</string>
     <string name="Eclipse.Role.Marksman.Reload.WikiDescription">Carga tu rifle con una bala.</string>
-    <string name="Eclipse.Role.Marksman.Shoot.WikiDescription">Dispárale a un jugador dentro de tu rango de visión
-        expandido.
-    </string>
+    <string name="Eclipse.Role.Marksman.Shoot.WikiDescription">Dispárale a un jugador dentro de tu rango de visión expandido.</string>
     <!-- Opciones del Tirador -->
     <string name="Eclipse.Option.Marksman.ReloadTime">Tiempo de recarga</string>
     <string name="Eclipse.Option.Marksman.AimTime">Tiempo para disparar</string>
@@ -51,12 +43,9 @@
     <!-- Torpe - Universal -->
     <string name="DiedToClumsy">Tropezó</string>
     <string name="Eclipse.Modifier.Clumsy">Torpe</string>
-    <string name="Eclipse.Role.Marksman.IntroBlurb">Ups...</string>
+    <string name="Eclipse.Modifier.Clumsy.IntroInfo">Ups...</string>
     <string name="Eclipse.Modifier.Clumsy.TabDescription">Te tropiezas y te caes mientras caminas.</string>
-    <string name="Eclipse.Modifier.Clumsy.WikiDescription">Torpe es un modificador Universal. Cada pocos segundos
-        caminando, el jugador puede tropezar y caerse, y se queda un momento en el suelo. Puede morir mientras está
-        caído. Según los ajustes, una caída puede ser mortal y retrasar los cooldowns del jugador.
-    </string>
+    <string name="Eclipse.Modifier.Clumsy.WikiDescription">Torpe es un modificador Universal. Cada pocos segundos caminando, el jugador puede tropezar y caerse, y se queda un momento en el suelo. Puede morir mientras está caído. Según los ajustes, una caída puede ser mortal y retrasar los cooldowns del jugador.</string>
     <string name="Eclipse.Options.UniversalModifiers.Clumsy.Amount">Cantidad de Torpe</string>
     <string name="Eclipse.Options.UniversalModifiers.Clumsy.Chance">Probabilidad de Torpe</string>
     <string name="Eclipse.Option.Clumsy.FallChance">Probabilidad de caída (cada 5 s caminando)</string>
@@ -67,10 +56,9 @@
     <string name="Eclipse.Option.Clumsy.CooldownPenalty">Penalización de cooldown</string>
     <!-- Ghoul - Universal -->
     <string name="Eclipse.Modifier.Ghoul">Ghoul</string>
+    <string name="Eclipse.Modifier.Ghoul.IntroInfo">Eres un no-muerto</string>
     <string name="Eclipse.Modifier.Ghoul.TabDescription">Parece que viste un fantasma. Quizá el tuyo...</string>
-    <string name="Eclipse.Modifier.Ghoul.WikiDescription">Ghoul es un modificador Universal. Tu tripulante se ve sin
-        cabeza, con el huesito al aire. Solo cambia el aspecto.
-    </string>
+    <string name="Eclipse.Modifier.Ghoul.WikiDescription">Ghoul es un modificador Universal. Tu tripulante se ve sin cabeza, con el huesito al aire. Solo cambia el aspecto.</string>
     <string name="Eclipse.Options.UniversalModifiers.Ghoul.Amount">Cantidad de Ghoul</string>
     <string name="Eclipse.Options.UniversalModifiers.Ghoul.Chance">Probabilidad de Ghoul</string>
     <!-- Otros -->

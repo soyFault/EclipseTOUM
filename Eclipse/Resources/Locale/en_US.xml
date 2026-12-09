@@ -15,14 +15,9 @@
     <string name="Eclipse.Role.Marksman">Marksman</string>
     <string name="Eclipse.Role.Marksman.IntroBlurb">Gotta reload...</string>
     <string name="Eclipse.Role.Marksman.MedDescription">Reload your weapon and shoot people remotely</string>
-    <string name="Eclipse.Role.Marksman.TabDescription">Kill players remotely with your sniper rifle,
-        but be careful not to be seen
-    </string>
+    <string name="Eclipse.Role.Marksman.TabDescription">Kill players remotely with your sniper rifle, but be careful not to be seen</string>
     <!-- Marksman Wiki -->
-    <string name="Eclipse.Role.Marksman.WikiDescription">The Marksman is an Impostor Power role that can kill players
-        remotely by zooming out of the map, but emits a powerful sound that anyone can hear. If they have a kill button,
-        the amount of shots is limited.
-    </string>
+    <string name="Eclipse.Role.Marksman.WikiDescription">The Marksman is an Impostor Power role that can kill players remotely by zooming out of the map, but emits a powerful sound that anyone can hear. If they have a kill button, the amount of shots is limited.</string>
     <string name="Eclipse.Role.Marksman.Reload">Reload</string>
     <string name="Eclipse.Role.Marksman.Shoot">Shoot</string>
     <string name="Eclipse.Role.Marksman.Reload.WikiDescription">Load your rifle with one bullet.</string>
@@ -49,10 +44,7 @@
     <string name="Eclipse.Modifier.Clumsy">Clumsy</string>
     <string name="Eclipse.Modifier.Clumsy.IntroInfo">Oops...</string>
     <string name="Eclipse.Modifier.Clumsy.TabDescription">You trip and fall while walking.</string>
-    <string name="Eclipse.Modifier.Clumsy.WikiDescription">Clumsy is a Universal modifier. Every few seconds of walking,
-        the player may trip and fall, staying on the ground for a moment. They can still be killed while on the ground.
-        Depending on the settings, a fall can be deadly and can delay the player's cooldowns.
-    </string>
+    <string name="Eclipse.Modifier.Clumsy.WikiDescription">Clumsy is a Universal modifier. Every few seconds of walking, the player may trip and fall, staying on the ground for a moment. They can still be killed while on the ground. Depending on the settings, a fall can be deadly and can delay the player's cooldowns.</string>
     <string name="Eclipse.Options.UniversalModifiers.Clumsy.Amount">Clumsy Amount</string>
     <string name="Eclipse.Options.UniversalModifiers.Clumsy.Chance">Clumsy Chance</string>
     <!-- Clumsy Options -->
@@ -66,9 +58,7 @@
     <string name="Eclipse.Modifier.Ghoul">Undead</string>
     <string name="Eclipse.Modifier.Ghoul.IntroInfo">You are undead.</string>
     <string name="Eclipse.Modifier.Ghoul.TabDescription">You look like you saw a ghost. Maybe yours...</string>
-    <string name="Eclipse.Modifier.Ghoul.WikiDescription">Ghoul is a Universal modifier. The player looks like a
-        headless crewmate, with the neck bone showing. It only changes how the player looks.
-    </string>
+    <string name="Eclipse.Modifier.Ghoul.WikiDescription">Ghoul is a Universal modifier. The player looks like a headless crewmate, with the neck bone showing. It only changes how the player looks.</string>
     <string name="Eclipse.Options.UniversalModifiers.Ghoul.Amount">Ghoul Amount</string>
     <string name="Eclipse.Options.UniversalModifiers.Ghoul.Chance">Ghoul Chance</string>
     <!-- Other -->
