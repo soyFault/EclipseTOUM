@@ -28,11 +28,11 @@ A client-side [Among Us](https://store.steampowered.com/app/945360/Among_Us) mod
 -----------------------
 <p align="center">
   <img src="https://raw.githubusercontent.com/AU-Avengers/TOU-Mira/main/Images/Groups/ImpPower.png" alt="Impostor Power"/>
-  <a href="#"><img width="10%" src="https://raw.githubusercontent.com/soyFault/EclipseTOUM/main/img/icons/Marksman.png" alt="Marksman"/></a>
+  <a href="#"><img width="10%" src="img/icons/Marksman.png" alt="Marksman"/></a>
 
   <img src="https://raw.githubusercontent.com/AU-Avengers/TOU-Mira/main/Images/Groups/UniMods.png" alt="Universal modifiers"/>
-  <a href="#features"><img width="10%" src="https://raw.githubusercontent.com/soyFault/EclipseTOUM/main/img/icons/Clumsy.png" alt="Clumsy"/></a>
-  <a href="#features"><img width="10%" src="https://raw.githubusercontent.com/soyFault/EclipseTOUM/main/img/icons/Ghoul.png" alt="Ghoul"/></a>
+  <a href="#"><img width="10%" src="img/icons/Clumsy.png" alt="Clumsy"/></a>
+  <a href="#"><img width="10%" src="img/icons/Ghoul.png" alt="Ghoul"/></a>
 </p>
 
 -----------------------
