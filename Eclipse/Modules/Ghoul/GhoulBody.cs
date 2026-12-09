@@ -117,7 +117,7 @@ public sealed class GhoulBody(IntPtr cppPtr) : MonoBehaviour(cppPtr)
     {
         _wasGhoul = false;
 
-        if (Renderer != null && LastVanilla != null && (Parts.IsOwn(Renderer.sprite)))
+        if (Renderer != null && LastVanilla != null && Parts.IsOwn(Renderer.sprite))
         {
             Renderer.sprite = LastVanilla;
         }

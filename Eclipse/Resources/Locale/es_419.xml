@@ -44,7 +44,7 @@
     <!-- Torpe - Universal -->
     <string name="DiedToClumsy">Tropezó</string>
     <string name="Eclipse.Modifier.Clumsy">Torpe</string>
-    <string name="Eclipse.Role.Marksman.IntroBlurb">Ups...</string>
+    <string name="Eclipse.Modifier.Clumsy.IntroInfo">Ups...</string>
     <string name="Eclipse.Modifier.Clumsy.TabDescription">Te tropiezas y te caes mientras caminas.</string>
     <string name="Eclipse.Modifier.Clumsy.WikiDescription">Torpe es un modificador Universal. Cada pocos segundos caminando, el jugador puede tropezar y caerse, y se queda un momento en el suelo. Puede morir mientras está caído. Según los ajustes, una caída puede ser mortal y retrasar los cooldowns del jugador.</string>
     <string name="Eclipse.Options.UniversalModifiers.Clumsy.Amount">Cantidad de Torpe</string>
@@ -57,6 +57,7 @@
     <string name="Eclipse.Option.Clumsy.CooldownPenalty">Penalización de cooldown</string>
     <!-- Ghoul - Universal -->
     <string name="Eclipse.Modifier.Ghoul">Ghoul</string>
+    <string name="Eclipse.Modifier.Ghoul.IntroInfo">Eres un no-muerto</string>
     <string name="Eclipse.Modifier.Ghoul.TabDescription">Parece que viste un fantasma. Quizá el tuyo...</string>
     <string name="Eclipse.Modifier.Ghoul.WikiDescription">Ghoul es un modificador Universal. Tu tripulante se ve sin cabeza, con el huesito al aire. Solo cambia el aspecto.</string>
     <string name="Eclipse.Options.UniversalModifiers.Ghoul.Amount">Cantidad de Ghoul</string>

@@ -35,7 +35,9 @@ public sealed class ClumsyModifier : UniversalGameModifier, IWikiDiscoverable
 
     public override ModifierFaction FactionType => ModifierFaction.UniversalPassive;
 
-    public override Color FreeplayFileColor => new Color32(180, 180, 180, 255);
+    public override Color FreeplayFileColor => EclipseColors.Clumsy;
+    
+    public override string IntroInfo => MiraLocaleManager.Get($"Eclipse.Modifier.{IdPart}.IntroInfo");
 
     public override string GetDescription()
     {

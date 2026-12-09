@@ -8,7 +8,6 @@ namespace Eclipse.Modules.Ghoul;
 public sealed class GhoulScreenSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
 {
     private static readonly SpritePartSwap Parts = new("GhoulMinigames", "GhoulButtons");
-    
 
     private const float RefreshInterval = 0.5f;
 
@@ -67,7 +66,7 @@ public sealed class GhoulScreenSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
             }
 
             var current = renderer.sprite;
-            if ((Parts.Apply(renderer) && current != null))
+            if (Parts.Apply(renderer) && current != null)
             {
                 Originals[renderer.Pointer] = current;
             }
@@ -88,7 +87,7 @@ public sealed class GhoulScreenSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
         _wasGhoul = false;
         foreach (var renderer in Renderers)
         {
-            if (renderer != null && (Parts.IsOwn(renderer.sprite)) && Originals.TryGetValue(renderer.Pointer, out var original)
+            if (renderer != null && Parts.IsOwn(renderer.sprite) && Originals.TryGetValue(renderer.Pointer, out var original)
                 && original != null)
             {
                 renderer.sprite = original;

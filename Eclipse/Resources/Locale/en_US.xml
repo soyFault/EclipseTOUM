@@ -43,7 +43,7 @@
     <string name="DiedToClumsy">Tripped</string>
     <!-- Clumsy - Game Universal -->
     <string name="Eclipse.Modifier.Clumsy">Clumsy</string>
-    <string name="Eclipse.Role.Marksman.IntroBlurb">Oops...</string>
+    <string name="Eclipse.Modifier.Clumsy.IntroInfo">Oops...</string>
     <string name="Eclipse.Modifier.Clumsy.TabDescription">You trip and fall while walking.</string>
     <string name="Eclipse.Modifier.Clumsy.WikiDescription">Clumsy is a Universal modifier. Every few seconds of walking, the player may trip and fall, staying on the ground for a moment. They can still be killed while on the ground. Depending on the settings, a fall can be deadly and can delay the player's cooldowns.</string>
     <string name="Eclipse.Options.UniversalModifiers.Clumsy.Amount">Clumsy Amount</string>
@@ -57,6 +57,7 @@
     <string name="Eclipse.Option.Clumsy.CooldownPenalty">Cooldown Penalty</string>
     <!-- Ghoul - Game Universal -->
     <string name="Eclipse.Modifier.Ghoul">Undead</string>
+    <string name="Eclipse.Modifier.Ghoul.IntroInfo">You are undead.</string>
     <string name="Eclipse.Modifier.Ghoul.TabDescription">You look like you saw a ghost. Maybe yours...</string>
     <string name="Eclipse.Modifier.Ghoul.WikiDescription">Ghoul is a Universal modifier. The player looks like a headless crewmate, with the neck bone showing. It only changes how the player looks.</string>
     <string name="Eclipse.Options.UniversalModifiers.Ghoul.Amount">Ghoul Amount</string>
