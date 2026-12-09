@@ -6,11 +6,11 @@ namespace Eclipse.Modules.Marksman;
 
 public sealed class MarksmanZoom
 {
+    private readonly List<(AspectPosition Anchor, Camera? OriginalCam)> _anchors = [];
     private float _mainSize = -1f;
+    private ShadowCollab? _shadow;
     private float _shadowCamSize = -1f;
     private Vector3 _shadowQuadScale;
-    private readonly List<(AspectPosition Anchor, Camera? OriginalCam)> _anchors = [];
-    private ShadowCollab? _shadow;
     private int _version;
 
     public bool IsZoomed => _mainSize > 0f;
@@ -32,12 +32,12 @@ public sealed class MarksmanZoom
 
     public IEnumerator CoZoomOut(float multiplier, float seconds)
     {
-        return CoTween(0f, 1f, multiplier, seconds, restoreAtEnd: false);
+        return CoTween(0f, 1f, multiplier, seconds, false);
     }
 
     public IEnumerator CoZoomBack(float multiplier, float seconds)
     {
-        return CoTween(Progress, 0f, multiplier, seconds, restoreAtEnd: true);
+        return CoTween(Progress, 0f, multiplier, seconds, true);
     }
 
     public void Restore()
@@ -45,16 +45,10 @@ public sealed class MarksmanZoom
         _version++;
         Progress = 0f;
 
-        if (!IsZoomed)
-        {
-            return;
-        }
+        if (!IsZoomed) return;
 
         var main = Camera.main;
-        if (main != null)
-        {
-            main.orthographicSize = _mainSize;
-        }
+        if (main != null) main.orthographicSize = _mainSize;
 
         // If the game ends while zooming out, the scene could be destroyed already.
         if (_shadow != null)
@@ -75,37 +69,24 @@ public sealed class MarksmanZoom
         var version = _version;
         for (var t = 0f; t < seconds; t += Time.deltaTime)
         {
-            if (version != _version || !IsZoomed)
-            {
-                yield break;
-            }
+            if (version != _version || !IsZoomed) yield break;
 
             SetProgress(Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t / seconds)), multiplier);
             yield return null;
         }
 
-        if (version != _version || !IsZoomed)
-        {
-            yield break;
-        }
+        if (version != _version || !IsZoomed) yield break;
 
         if (restoreAtEnd)
-        {
             Restore();
-        }
         else
-        {
             SetProgress(to, multiplier);
-        }
     }
 
     private void SetProgress(float progress, float multiplier)
     {
         var main = Camera.main;
-        if (main == null)
-        {
-            return;
-        }
+        if (main == null) return;
 
         Progress = progress;
 
@@ -118,7 +99,7 @@ public sealed class MarksmanZoom
             _shadow.ShadowQuad.transform.localScale = new Vector3(size * main.aspect, size, 1f) * 2f;
         }
     }
-    
+
     private void PinUiAnchors(HudManager hud)
     {
         _anchors.Clear();
@@ -127,10 +108,7 @@ public sealed class MarksmanZoom
         {
             _anchors.Add((anchor, anchor.parentCam));
             anchor.parentCam = uiCamera;
-            if (anchor.isActiveAndEnabled)
-            {
-                anchor.AdjustPosition();
-            }
+            if (anchor.isActiveAndEnabled) anchor.AdjustPosition();
         }
     }
 
@@ -138,16 +116,10 @@ public sealed class MarksmanZoom
     {
         foreach (var (anchor, originalCam) in _anchors)
         {
-            if (anchor == null)
-            {
-                continue;
-            }
+            if (anchor == null) continue;
 
             anchor.parentCam = originalCam;
-            if (anchor.isActiveAndEnabled)
-            {
-                anchor.AdjustPosition();
-            }
+            if (anchor.isActiveAndEnabled) anchor.AdjustPosition();
         }
 
         _anchors.Clear();

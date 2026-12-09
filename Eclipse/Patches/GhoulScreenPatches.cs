@@ -4,7 +4,6 @@ using HarmonyLib;
 namespace Eclipse.Patches;
 
 [HarmonyPatch]
-
 public static class GhoulScreenPatches
 {
     [HarmonyPatch(typeof(Minigame), nameof(Minigame.Begin))]
@@ -13,18 +12,15 @@ public static class GhoulScreenPatches
     {
         GhoulScreenSwap.AttachTo(__instance.gameObject);
     }
-    
+
     [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
     [HarmonyPostfix]
     public static void HudManagerUpdatePostfix()
     {
         var minigame = Minigame.Instance;
-        if (minigame != null)
-        {
-            GhoulScreenSwap.AttachTo(minigame.gameObject);
-        }
+        if (minigame != null) GhoulScreenSwap.AttachTo(minigame.gameObject);
     }
-    
+
     [HarmonyPatch(typeof(HudManager), nameof(HudManager.Start))]
     [HarmonyPostfix]
     public static void HudManagerStartPostfix(HudManager __instance)
@@ -36,9 +32,6 @@ public static class GhoulScreenPatches
     [HarmonyPrefix]
     public static void ShowEmblemPrefix(HudManager __instance)
     {
-        if (__instance.shhhEmblem != null)
-        {
-            GhoulScreenSwap.AttachTo(__instance.shhhEmblem.gameObject);
-        }
+        if (__instance.shhhEmblem != null) GhoulScreenSwap.AttachTo(__instance.shhhEmblem.gameObject);
     }
 }

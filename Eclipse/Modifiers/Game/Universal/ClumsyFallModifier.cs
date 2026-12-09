@@ -21,9 +21,9 @@ public sealed class ClumsyFallModifier(int variant, bool deadly) : BaseModifier
     private const float DeathAdvance = 0.15f;
     private const float SafetyMargin = 1.5f;
     private AnimationClip? _clip;
-    private bool _finishedNaturally;
     private bool _deathSent;
     private float _elapsed;
+    private bool _finishedNaturally;
     private List<CustomActionButton>? _pausedButtons;
 
     public override string ModifierName => "Clumsy Fall";
@@ -32,40 +32,32 @@ public sealed class ClumsyFallModifier(int variant, bool deadly) : BaseModifier
     public override void OnActivate()
     {
         _clip = ChooseClip();
-        
+
         if (Player.Data.IsDead || MeetingHud.Instance != null || Player.MyPhysics.DoingCustomAnimation)
         {
             RemoveSelf();
             return;
         }
- 
+
         Player.MyPhysics.body.velocity = Vector2.zero;
         Player.NetTransform.Halt();
 
         if (Player.AmOwner && OptionGroupSingleton<ClumsyOptions>.Instance.AffectsCooldowns.Value)
-        {
             _pausedButtons = PauseButtons();
-        }
 
         Player.cosmetics.SetBodyCosmeticsVisible(false);
         Player.AnimateCustom(_clip);
 
         PlayFallSound();
 
-        if (!Player.MyPhysics.DoingCustomAnimation)
-        {
-            RemoveSelf();
-        }
+        if (!Player.MyPhysics.DoingCustomAnimation) RemoveSelf();
     }
 
     public override void FixedUpdate()
     {
         base.FixedUpdate();
 
-        if (_clip == null)
-        {
-            return;
-        }
+        if (_clip == null) return;
 
         _elapsed += Time.fixedDeltaTime;
 
@@ -86,10 +78,7 @@ public sealed class ClumsyFallModifier(int variant, bool deadly) : BaseModifier
     {
         CancelAnimation();
 
-        if (_pausedButtons == null)
-        {
-            return;
-        }
+        if (_pausedButtons == null) return;
 
         ResumeButtons(_pausedButtons);
 
@@ -103,16 +92,20 @@ public sealed class ClumsyFallModifier(int variant, bool deadly) : BaseModifier
         _pausedButtons = null;
     }
 
-    public override void OnDeath(DeathReason reason) => RemoveSelf();
+    public override void OnDeath(DeathReason reason)
+    {
+        RemoveSelf();
+    }
 
-    public override void OnMeetingStart() => RemoveSelf();
+    public override void OnMeetingStart()
+    {
+        RemoveSelf();
+    }
 
     private AnimationClip ChooseClip()
     {
         if (GhoulAppearance.LooksGhoul(Player))
-        {
             return (variant == 2 ? EclipseAnimations.ClumsyFall2Ghoul : EclipseAnimations.ClumsyFall1Ghoul).LoadAsset();
-        }
 
         return (variant == 2 ? EclipseAnimations.ClumsyFall2 : EclipseAnimations.ClumsyFall1).LoadAsset();
     }
@@ -120,9 +113,7 @@ public sealed class ClumsyFallModifier(int variant, bool deadly) : BaseModifier
     private void CancelAnimation()
     {
         if (Player != null && Player.MyPhysics != null && Player.MyPhysics.DoingCustomAnimation)
-        {
             Player.MyPhysics.Animations.Animator.Stop();
-        }
     }
 
     private void PlayFallSound()
@@ -130,7 +121,7 @@ public sealed class ClumsyFallModifier(int variant, bool deadly) : BaseModifier
         EclipseAudio.PlaySoundAt(EclipseAudio.ClumsyFallThud, Player.GetTruePosition(), 0f, FallSoundMaxDistance,
             volume: FallSoundVolume, pitchVariation: FallSoundPitchVariation, pitch: GetSizePitch());
     }
-    
+
     private float GetSizePitch()
     {
         var ratio = DefaultPlayerScale / Mathf.Max(0.01f, Player.transform.localScale.x);
@@ -139,28 +130,23 @@ public sealed class ClumsyFallModifier(int variant, bool deadly) : BaseModifier
 
     private void KillIfHost()
     {
-        if (!PlayerControl.LocalPlayer.IsHost())
-        {
-            return;
-        }
+        if (!PlayerControl.LocalPlayer.IsHost()) return;
 
-        if (Player.Data.IsDead || MeetingHud.Instance != null || ExileController.Instance != null || Player.HasModifier<InvulnerabilityModifier>())
-        {
-            return;
-        }
+        if (Player.Data.IsDead || MeetingHud.Instance != null || ExileController.Instance != null ||
+            Player.HasModifier<InvulnerabilityModifier>()) return;
 
         Player.RpcSpecialMurder(
             Player,
             MeetingCheck.OutsideMeeting,
-            isIndirect: true,
-            ignoreShield: true,
+            true,
+            true,
             resetKillTimer: false,
             teleportMurderer: false,
             showKillAnim: false,
             playKillSound: false,
             causeOfDeath: "Clumsy");
     }
-    
+
     private static List<CustomActionButton> PauseButtons()
     {
         var paused = new List<CustomActionButton>();
@@ -168,15 +154,9 @@ public sealed class ClumsyFallModifier(int variant, bool deadly) : BaseModifier
 
         foreach (var button in CustomButtonManager.Buttons)
         {
-            if (button.Button == null || !button.Button.isActiveAndEnabled || !button.Enabled(role))
-            {
-                continue;
-            }
+            if (button.Button == null || !button.Button.isActiveAndEnabled || !button.Enabled(role)) continue;
 
-            if (button.TimerPaused || button.EffectActive)
-            {
-                continue;
-            }
+            if (button.TimerPaused || button.EffectActive) continue;
 
             button.SetTimerPaused(true);
             paused.Add(button);
@@ -187,29 +167,19 @@ public sealed class ClumsyFallModifier(int variant, bool deadly) : BaseModifier
 
     private static void ResumeButtons(List<CustomActionButton> paused)
     {
-        foreach (var button in paused)
-        {
-            button.SetTimerPaused(false);
-        }
+        foreach (var button in paused) button.SetTimerPaused(false);
     }
 
     private static void ApplyButtonPenalty(List<CustomActionButton> buttons, float seconds)
     {
         foreach (var button in buttons)
-        {
             if (button.Timer <= 0f && (!button.LimitedUses || button.UsesLeft > 0))
-            {
                 button.SetTimer(seconds);
-            }
-        }
     }
 
     private static void ApplyKillPenalty(float seconds)
     {
         var player = PlayerControl.LocalPlayer;
-        if (player.Data.Role.CanUseKillButton && player.killTimer <= 0f)
-        {
-            player.SetKillTimer(seconds);
-        }
+        if (player.Data.Role.CanUseKillButton && player.killTimer <= 0f) player.SetKillTimer(seconds);
     }
 }

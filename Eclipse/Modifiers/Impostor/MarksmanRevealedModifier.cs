@@ -1,19 +1,19 @@
+using Eclipse.Modules.Marksman;
+using Eclipse.Options.Roles.Impostor;
 using MiraAPI.GameOptions;
 using MiraAPI.Modifiers;
 using MiraAPI.Modifiers.Types;
-using Eclipse.Modules.Marksman;
-using Eclipse.Options.Roles.Impostor;
 using TownOfUs.Utilities;
+using Object = UnityEngine.Object;
 
 namespace Eclipse.Modifiers.Impostor;
 
 public sealed class MarksmanRevealedModifier : TimedModifier
 {
-    private MarksmanRevealArrow? _arrow;
-
     private const float ArrowDelay = 0.5f;
-    private bool _fading;
+    private MarksmanRevealArrow? _arrow;
     private bool _arrowTried;
+    private bool _fading;
     public override string ModifierName => "Marksman Revealed";
     public override float Duration => OptionGroupSingleton<MarksmanOptions>.Instance.RevealDuration;
 
@@ -78,10 +78,7 @@ public sealed class MarksmanRevealedModifier : TimedModifier
     {
         base.OnDeactivate();
 
-        if (_arrow != null && TimerActive && !_fading)
-        {
-            UnityEngine.Object.Destroy(_arrow.gameObject);
-        }
+        if (_arrow != null && TimerActive && !_fading) Object.Destroy(_arrow.gameObject);
 
         _arrow = null;
     }
@@ -106,20 +103,14 @@ public sealed class MarksmanRevealedModifier : TimedModifier
     private void TryCreateArrow()
     {
         var options = OptionGroupSingleton<MarksmanOptions>.Instance;
-        if (Player.Data.IsDead || (Player.AmOwner && !options.SeesOwnArrow) || IsBlockedForLocalPlayer())
-        {
-            return;
-        }
+        if (Player.Data.IsDead || (Player.AmOwner && !options.SeesOwnArrow) || IsBlockedForLocalPlayer()) return;
 
         _arrow = MarksmanRevealArrow.Create(Player, TimeRemaining, Player.AmOwner, options.ArrowUpdateInterval);
     }
 
     private void RemoveArrow()
     {
-        if (_arrow != null)
-        {
-            UnityEngine.Object.Destroy(_arrow.gameObject);
-        }
+        if (_arrow != null) Object.Destroy(_arrow.gameObject);
 
         _arrow = null;
     }
@@ -127,10 +118,7 @@ public sealed class MarksmanRevealedModifier : TimedModifier
     private static bool IsBlockedForLocalPlayer()
     {
         var local = PlayerControl.LocalPlayer;
-        if (local.AreCommsAffected() || local.IsHysteria())
-        {
-            return true;
-        }
+        if (local.AreCommsAffected() || local.IsHysteria()) return true;
 
         return ShipStatus.Instance != null
                && ShipStatus.Instance.Systems.TryGetValue(SystemTypes.MushroomMixupSabotage, out var system)

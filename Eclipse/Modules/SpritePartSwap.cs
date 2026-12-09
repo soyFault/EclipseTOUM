@@ -10,36 +10,36 @@ public sealed class SpritePartSwap
 
     private const int MaxPages = 64;
 
-    private readonly string[] _groups;
-
-    private Dictionary<string, Sprite>? _byName;
-
     private readonly Dictionary<IntPtr, Sprite?> _cache = new();
 
+    private readonly string[] _groups;
+
     private readonly HashSet<IntPtr> _ownSprites = new();
+
+    private Dictionary<string, Sprite>? _byName;
 
     public SpritePartSwap(params string[] groups)
     {
         _groups = groups;
     }
 
-    public bool IsOwn(Sprite? sprite) => sprite != null && _ownSprites.Contains(sprite.Pointer);
+    public bool IsOwn(Sprite? sprite)
+    {
+        return sprite != null && _ownSprites.Contains(sprite.Pointer);
+    }
 
-    public bool Has(Sprite? gameSprite) => gameSprite != null && GetVersion(gameSprite) != null;
+    public bool Has(Sprite? gameSprite)
+    {
+        return gameSprite != null && GetVersion(gameSprite) != null;
+    }
 
     public bool Apply(SpriteRenderer renderer)
     {
         var current = renderer.sprite;
-        if (current == null || IsOwn(current))
-        {
-            return false;
-        }
+        if (current == null || IsOwn(current)) return false;
 
         var own = GetVersion(current);
-        if (own == null)
-        {
-            return false;
-        }
+        if (own == null) return false;
 
         renderer.sprite = own;
         return true;
@@ -61,10 +61,7 @@ public sealed class SpritePartSwap
 
     private Dictionary<string, Sprite> Load()
     {
-        if (_byName != null)
-        {
-            return _byName;
-        }
+        if (_byName != null) return _byName;
 
         _byName = new Dictionary<string, Sprite>();
         var spriteType = Il2CppType.Of<Sprite>();
@@ -74,39 +71,24 @@ public sealed class SpritePartSwap
             for (var n = 0; n < MaxPages; n++)
             {
                 var assets = EclipseAssets.EcBundle.LoadAssetWithSubAssets($"{group}_{n}", spriteType);
-                if (assets == null || assets.Length == 0)
-                {
-                    break;
-                }
+                if (assets == null || assets.Length == 0) break;
 
                 pages++;
                 foreach (var asset in assets)
                 {
                     var sprite = asset?.TryCast<Sprite>();
-                    if (sprite == null)
-                    {
-                        continue;
-                    }
+                    if (sprite == null) continue;
 
                     sprite.hideFlags |= HideFlags.DontUnloadUnusedAsset;
-                    if (sprite.texture != null)
-                    {
-                        sprite.texture.hideFlags |= HideFlags.DontUnloadUnusedAsset;
-                    }
+                    if (sprite.texture != null) sprite.texture.hideFlags |= HideFlags.DontUnloadUnusedAsset;
 
-                    if (!_byName.TryAdd(sprite.name, sprite))
-                    { 
-                        continue;
-                    }
+                    if (!_byName.TryAdd(sprite.name, sprite)) continue;
 
                     _ownSprites.Add(sprite.Pointer);
                 }
             }
 
-            if (pages == 0)
-            {
-                Info($"SpritePartSwap: No custom pages '{group}_N', the game will show vanilla");
-            }
+            if (pages == 0) Info($"SpritePartSwap: No custom pages '{group}_N', the game will show vanilla");
         }
 
         return _byName;

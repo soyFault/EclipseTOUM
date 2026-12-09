@@ -10,17 +10,18 @@ using TownOfUs.Modules.Wiki;
 using TownOfUs.Utilities;
 using TownOfUs.Utilities.Appearances;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Eclipse.Modifiers.Game.Universal;
 
 public sealed class ClumsyModifier : UniversalGameModifier, IWikiDiscoverable
 {
     private const float CheckInterval = 5f;
-    
+
     private const float MovingSquaredSpeed = 0.05f;
-    
+
     private const float DownwardSpeed = -0.01f;
-    
+
     private float _movedTime;
 
     public override ModifierUiConfiguration Configuration => new(
@@ -36,20 +37,21 @@ public sealed class ClumsyModifier : UniversalGameModifier, IWikiDiscoverable
     public override ModifierFaction FactionType => ModifierFaction.UniversalPassive;
 
     public override Color FreeplayFileColor => EclipseColors.Clumsy;
-    
+
     public override string IntroInfo => MiraLocaleManager.Get($"Eclipse.Modifier.{IdPart}.IntroInfo");
+
+    public string GetAdvancedDescription()
+    {
+        return MiraLocaleManager.Get($"Eclipse.Modifier.{IdPart}.WikiDescription") +
+               MiscUtils.AppendOptionsText(GetType());
+    }
+
+    public List<CustomButtonWikiDescription> Abilities { get; } = [];
 
     public override string GetDescription()
     {
         return MiraLocaleManager.Get($"Eclipse.Modifier.{IdPart}.TabDescription");
     }
-
-    public string GetAdvancedDescription()
-    {
-        return MiraLocaleManager.Get($"Eclipse.Modifier.{IdPart}.WikiDescription") + MiscUtils.AppendOptionsText(GetType());
-    }
-
-    public List<CustomButtonWikiDescription> Abilities { get; } = [];
 
     public override int GetAssignmentChance()
     {
@@ -60,27 +62,18 @@ public sealed class ClumsyModifier : UniversalGameModifier, IWikiDiscoverable
     {
         return OptionGroupSingleton<UniversalModifierOptions>.Instance.ClumsyAmount;
     }
-    
+
     public override void FixedUpdate()
     {
         base.FixedUpdate();
 
-        if (!Player.AmOwner)
-        {
-            return;
-        }
-        
+        if (!Player.AmOwner) return;
+
         var velocity = Player.MyPhysics.body.velocity;
-        if (velocity.sqrMagnitude < MovingSquaredSpeed || !CanFall())
-        {
-            return;
-        }
+        if (velocity.sqrMagnitude < MovingSquaredSpeed || !CanFall()) return;
 
         _movedTime += Time.fixedDeltaTime;
-        if (_movedTime < CheckInterval)
-        {
-            return;
-        }
+        if (_movedTime < CheckInterval) return;
 
         _movedTime -= CheckInterval;
         RollFall(velocity);
@@ -94,41 +87,28 @@ public sealed class ClumsyModifier : UniversalGameModifier, IWikiDiscoverable
     private void RollFall(Vector2 velocity)
     {
         var options = OptionGroupSingleton<ClumsyOptions>.Instance;
-        if (UnityEngine.Random.Range(0f, 100f) >= options.FallChance.Value)
-        {
-            return;
-        }
+        if (Random.Range(0f, 100f) >= options.FallChance.Value) return;
 
         var variant = velocity.y < DownwardSpeed ? 2 : 1;
-        var deadly = options.CanDie.Value && UnityEngine.Random.Range(0f, 100f) < options.DeathChance.Value;
+        var deadly = options.CanDie.Value && Random.Range(0f, 100f) < options.DeathChance.Value;
 
         Player.RpcAddModifier<ClumsyFallModifier>(variant, deadly);
     }
-    
+
     private bool CanFall()
     {
-        if (Player.Data == null || Player.Data.IsDead || ShipStatus.Instance == null)
-        {
-            return false;
-        }
-        
+        if (Player.Data == null || Player.Data.IsDead || ShipStatus.Instance == null) return false;
+
         if (OptionGroupSingleton<ClumsyOptions>.Instance.HideInCamoComms.Value
             && Player.GetAppearanceType() == TownOfUsAppearances.Camouflage)
-        {
             return false;
-        }
-        
-        if (!Player.CanMove || Player.onLadder || Player.inMovingPlat)
-        {
-            return false;
-        }
+
+        if (!Player.CanMove || Player.onLadder || Player.inMovingPlat) return false;
 
         var animations = Player.MyPhysics.Animations;
-        if (animations.IsPlayingAnyLadderAnimation() || animations.IsPlayingClimbAnimation() || animations.IsPlayingEnterVentAnimation())
-        {
-            return false;
-        }
-        
+        if (animations.IsPlayingAnyLadderAnimation() || animations.IsPlayingClimbAnimation() ||
+            animations.IsPlayingEnterVentAnimation()) return false;
+
         return Player.MyPhysics.bodyType == PlayerBodyTypes.Normal && !Player.HasModifier<ClumsyFallModifier>();
     }
 }

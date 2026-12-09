@@ -4,13 +4,13 @@ using UnityEngine;
 
 namespace Eclipse.Assets;
 
-
 public static class EclipseAssets
 {
     private const string ShortPath = "Eclipse.Resources";
-    
-    public static readonly AssetBundle EcBundle = AssetBundleManager.Load(typeof(EclipsePlugin).Assembly, "eclipse-assets");
-    
+
+    public static readonly AssetBundle EcBundle =
+        AssetBundleManager.Load(typeof(EclipsePlugin).Assembly, "eclipse-assets");
+
     public static LoadableAsset<Sprite> NoIcon { get; } =
         new LoadableResourceAsset($"{ShortPath}.NoIcon.png", typeof(EclipsePlugin).Assembly);
 

@@ -1,6 +1,6 @@
+using Eclipse.Assets;
 using HarmonyLib;
 using MiraAPI.Utilities.Assets;
-using Eclipse.Assets;
 using TownOfUs.Assets;
 using UnityEngine;
 

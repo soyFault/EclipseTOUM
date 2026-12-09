@@ -4,38 +4,37 @@ using Reactor.Utilities.Extensions;
 using UnityEngine;
 
 namespace Eclipse.Modules;
+
 // This is currently unused but I don't delete it bc I may revisit this some time
 // Claude made this btw
 public sealed class SpriteSheetSwap
 {
+    private static bool _geometryWarned;
+
+    private readonly Dictionary<IntPtr, Sprite?> _cache = new();
+
+    private readonly HashSet<IntPtr> _ownSprites = new();
     private readonly Dictionary<string, string> _sheetNames;
 
     private readonly Dictionary<string, Texture2D?> _sheets = new();
-
-    private readonly Dictionary<IntPtr, Sprite?> _cache = new();
-    
-    private readonly HashSet<IntPtr> _ownSprites = new();
 
     public SpriteSheetSwap(params (string GameSheet, string OwnSheet)[] sheets)
     {
         _sheetNames = sheets.ToDictionary(pair => pair.GameSheet, pair => pair.OwnSheet);
     }
-    
-    public bool IsOwn(Sprite? sprite) => sprite != null && _ownSprites.Contains(sprite.Pointer);
-    
+
+    public bool IsOwn(Sprite? sprite)
+    {
+        return sprite != null && _ownSprites.Contains(sprite.Pointer);
+    }
+
     public bool Apply(SpriteRenderer renderer)
     {
         var current = renderer.sprite;
-        if (current == null || IsOwn(current))
-        {
-            return false;
-        }
+        if (current == null || IsOwn(current)) return false;
 
         var own = GetVersion(current);
-        if (own == null)
-        {
-            return false;
-        }
+        if (own == null) return false;
 
         renderer.sprite = own;
         return true;
@@ -56,39 +55,29 @@ public sealed class SpriteSheetSwap
     private Sprite? Create(Sprite gameSprite)
     {
         var gameSheet = gameSprite.texture;
-        if (!_sheetNames.TryGetValue(gameSheet.name, out var ownName))
-        {
-            return null;
-        }
+        if (!_sheetNames.TryGetValue(gameSheet.name, out var ownName)) return null;
 
         var ownSheet = LoadSheet(ownName);
-        if (ownSheet == null || ownSheet.width != gameSheet.width || ownSheet.height != gameSheet.height)
-        {
-            return null;
-        }
+        if (ownSheet == null || ownSheet.width != gameSheet.width || ownSheet.height != gameSheet.height) return null;
 
         var rect = gameSprite.rect;
         var pivot = new Vector2(gameSprite.pivot.x / rect.width, gameSprite.pivot.y / rect.height);
-        var sprite = Sprite.Create(ownSheet, rect, pivot, gameSprite.pixelsPerUnit, 0, SpriteMeshType.FullRect, Vector4.zero, false);
+        var sprite = Sprite.Create(ownSheet, rect, pivot, gameSprite.pixelsPerUnit, 0, SpriteMeshType.FullRect,
+            Vector4.zero, false);
         CopyGeometry(gameSprite, sprite);
         sprite.name = $"{ownName}_{gameSprite.name}";
         sprite.hideFlags |= HideFlags.DontUnloadUnusedAsset;
         _ownSprites.Add(sprite.Pointer);
         return sprite;
     }
-    
-    private static bool _geometryWarned;
-    
+
     private static void CopyGeometry(Sprite gameSprite, Sprite ownSprite)
     {
         try
         {
             var gameVertices = gameSprite.vertices;
             var triangles = gameSprite.triangles;
-            if (gameVertices == null || triangles == null || gameVertices.Length < 3 || triangles.Length < 3)
-            {
-                return;
-            }
+            if (gameVertices == null || triangles == null || gameVertices.Length < 3 || triangles.Length < 3) return;
 
             var rect = gameSprite.rect;
             var pixelsPerUnit = gameSprite.pixelsPerUnit;
@@ -99,8 +88,8 @@ public sealed class SpriteSheetSwap
             {
                 var vertex = gameVertices[i];
                 vertices[i] = new Vector2(
-                    Mathf.Clamp((vertex.x * pixelsPerUnit) + pivot.x, 0f, rect.width),
-                    Mathf.Clamp((vertex.y * pixelsPerUnit) + pivot.y, 0f, rect.height));
+                    Mathf.Clamp(vertex.x * pixelsPerUnit + pivot.x, 0f, rect.width),
+                    Mathf.Clamp(vertex.y * pixelsPerUnit + pivot.y, 0f, rect.height));
             }
 
             ownSprite.OverrideGeometry(vertices, triangles);
@@ -110,7 +99,8 @@ public sealed class SpriteSheetSwap
             if (!_geometryWarned)
             {
                 _geometryWarned = true;
-                Warning($"SpriteSheetSwap: Couldn't copy the mesh of '{gameSprite.name}' ({e.Message}). Using rectangle");
+                Warning(
+                    $"SpriteSheetSwap: Couldn't copy the mesh of '{gameSprite.name}' ({e.Message}). Using rectangle");
             }
         }
     }
@@ -120,10 +110,7 @@ public sealed class SpriteSheetSwap
         if (!_sheets.TryGetValue(name, out var sheet))
         {
             sheet = EclipseAssets.EcBundle.LoadAsset<Texture2D>(name);
-            if (sheet != null)
-            {
-                sheet.hideFlags |= HideFlags.DontUnloadUnusedAsset;
-            }
+            if (sheet != null) sheet.hideFlags |= HideFlags.DontUnloadUnusedAsset;
 
             _sheets[name] = sheet;
         }

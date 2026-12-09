@@ -17,9 +17,9 @@ public static class EclipsePets
 
     private static readonly PetMetadata[] Pets =
     [
-        new() { Name = "Mini Ghoul", ReferenceName = "GhoulMini.prefab", MatchPlayerColor = true },
+        new() { Name = "Mini Ghoul", ReferenceName = "GhoulMini.prefab", MatchPlayerColor = true }
     ];
-    
+
     public static void Register()
     {
         var bundle = EclipseAssets.EcBundle;
@@ -29,48 +29,36 @@ public static class EclipsePets
 
         foreach (var pet in Pets)
         {
-            if (!assetNames.Any(name => string.Equals(Path.GetFileName(name), pet.ReferenceName, StringComparison.OrdinalIgnoreCase)))
-            {
+            if (!assetNames.Any(name =>
+                    string.Equals(Path.GetFileName(name), pet.ReferenceName, StringComparison.OrdinalIgnoreCase)))
                 continue;
-            }
 
-            var descriptor = new CosmeticDescriptor(SourceId, Group, pet.Name, CorsacCosmetics.Cosmetics.CosmeticType.Pet, pet, reader);
+            var descriptor = new CosmeticDescriptor(SourceId, Group, pet.Name,
+                CorsacCosmetics.Cosmetics.CosmeticType.Pet, pet, reader);
             descriptors.Add(descriptor);
         }
+
         SourceRegistry.Instance.RegisterSource(new ManualCosmeticSource(descriptors));
         Coroutines.Start(CoUsePlayerMaterial());
     }
-    
+
     private static IEnumerator CoUsePlayerMaterial()
     {
-        while (!DestroyableSingleton<HatManager>.InstanceExists)
-        {
-            yield return null;
-        }
+        while (!DestroyableSingleton<HatManager>.InstanceExists) yield return null;
 
         var playerMaterial = DestroyableSingleton<HatManager>.Instance.PlayerMaterial;
         foreach (var pet in Pets)
         {
-            if (!pet.MatchPlayerColor)
-            {
-                continue;
-            }
+            if (!pet.MatchPlayerColor) continue;
 
             var prefab = EclipseAssets.EcBundle.LoadAsset<GameObject>(pet.ReferenceName);
             var behaviour = prefab != null ? prefab.GetComponent<PetBehaviour>() : null;
-            if (behaviour == null)
-            {
-                continue;
-            }
+            if (behaviour == null) continue;
 
             prefab!.hideFlags |= HideFlags.DontUnloadUnusedAsset;
             foreach (var renderer in behaviour.renderers)
-            {
                 if (renderer.sharedMaterial.shader.name == "Sprites/Default")
-                {
                     renderer.sharedMaterial = playerMaterial;
-                }
-            }
         }
     }
 }

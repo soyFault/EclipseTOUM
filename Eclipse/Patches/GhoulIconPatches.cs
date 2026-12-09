@@ -4,7 +4,6 @@ using TownOfUs.Utilities.Appearances;
 
 namespace Eclipse.Patches;
 
-
 [HarmonyPatch]
 public static class GhoulIconPatches
 {
@@ -14,8 +13,9 @@ public static class GhoulIconPatches
     {
         GhoulBody.AttachToIcon(__instance);
     }
-    
-    [HarmonyPatch(typeof(AppearanceExtensions), nameof(AppearanceExtensions.RawSetAppearance), typeof(PoolablePlayer), typeof(VisualAppearance))]
+
+    [HarmonyPatch(typeof(AppearanceExtensions), nameof(AppearanceExtensions.RawSetAppearance), typeof(PoolablePlayer),
+        typeof(VisualAppearance))]
     [HarmonyPostfix]
     public static void RawSetAppearancePostfix(PoolablePlayer player)
     {

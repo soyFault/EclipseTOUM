@@ -1,5 +1,4 @@
 using MiraAPI.Utilities.Assets;
-using Reactor.Utilities;
 using Reactor.Utilities.Extensions;
 using UnityEngine;
 
@@ -11,11 +10,7 @@ public sealed class EclipseBundleSprite(string name) : LoadableAsset<Sprite>
 
     public override Sprite LoadAsset()
     {
-
-        if (LoadedAsset != null)
-        {
-            return LoadedAsset;
-        }
+        if (LoadedAsset != null) return LoadedAsset;
 
         if (!_missing)
         {

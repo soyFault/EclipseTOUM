@@ -1,10 +1,10 @@
+using Eclipse.Options.Roles.Impostor;
+using Eclipse.Roles.Impostor.ImpostorPower;
 using MiraAPI.GameOptions;
 using MiraAPI.Hud;
 using MiraAPI.Keybinds;
 using MiraAPI.Networking;
 using MiraAPI.Utilities.Assets;
-using Eclipse.Options.Roles.Impostor;
-using Eclipse.Roles.Impostor.ImpostorPower;
 using TownOfUs;
 using TownOfUs.Assets;
 using TownOfUs.Buttons;
@@ -35,6 +35,11 @@ public sealed class MarksmanKillButton : TownOfUsKillRoleButton<MarksmanRole, Pl
         }
     }
 
+    public void SetDiseasedTimer(float multiplier)
+    {
+        SetTimer(Cooldown * multiplier);
+    }
+
     public override bool Enabled(RoleBehaviour? role)
     {
         return base.Enabled(role) && OptionGroupSingleton<MarksmanOptions>.Instance.CanKillWithoutShooting;
@@ -42,15 +47,7 @@ public sealed class MarksmanKillButton : TownOfUsKillRoleButton<MarksmanRole, Pl
 
     public static void ApplySharedCooldown()
     {
-        if (SharedCooldown)
-        {
-            CustomButtonSingleton<MarksmanKillButton>.Instance.ResetCooldownAndOrEffect();
-        }
-    }
-
-    public void SetDiseasedTimer(float multiplier)
-    {
-        SetTimer(Cooldown * multiplier);
+        if (SharedCooldown) CustomButtonSingleton<MarksmanKillButton>.Instance.ResetCooldownAndOrEffect();
     }
 
     public override PlayerControl? GetTarget()
@@ -60,20 +57,14 @@ public sealed class MarksmanKillButton : TownOfUsKillRoleButton<MarksmanRole, Pl
 
     protected override void OnClick()
     {
-        if (Target == null)
-        {
-            return;
-        }
+        if (Target == null) return;
 
         PlayerControl.LocalPlayer.RpcCustomMurder(Target, MeetingCheck.OutsideMeeting);
 
         if (SharedCooldown)
         {
             var rifle = CustomButtonSingleton<MarksmanRifleButton>.Instance;
-            if (!rifle.EffectActive)
-            {
-                rifle.SetTimer(rifle.Cooldown);
-            }
+            if (!rifle.EffectActive) rifle.SetTimer(rifle.Cooldown);
         }
     }
 }

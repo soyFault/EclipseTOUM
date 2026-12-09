@@ -1,5 +1,6 @@
 using MiraAPI.Utilities.Assets;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Eclipse.Assets;
 
@@ -24,10 +25,10 @@ public static class EclipseAudio
     // Viento en bucle
     public static LoadableAsset<AudioClip> MarksmanWind { get; } =
         new LoadableBundleAsset<AudioClip>("MarksmanWind", EclipseAssets.EcBundle);
-    
+
     public static LoadableAsset<AudioClip> MarksmanIntro { get; } =
         new LoadableBundleAsset<AudioClip>("MarksmanIntro", EclipseAssets.EcBundle);
-    
+
     public static AudioSource? PlaySound(
         LoadableAsset<AudioClip> sound,
         float volume = 1f,
@@ -35,26 +36,17 @@ public static class EclipseAudio
         float pitch = 1f,
         bool loop = false)
     {
-        if (!Constants.ShouldPlaySfx())
-        {
-            return null;
-        }
+        if (!Constants.ShouldPlaySfx()) return null;
         var clip = LoadClip(sound);
-        if (clip == null)
-        {
-            return null;
-        }
+        if (clip == null) return null;
         var source = SoundManager.Instance.PlaySound(clip, loop, volume, SoundManager.Instance.SfxChannel);
-        if (source == null)
-        {
-            return null;
-        }
-        var variation = pitchVariation > 0f ? 1f + UnityEngine.Random.Range(-pitchVariation, pitchVariation) : 1f;
+        if (source == null) return null;
+        var variation = pitchVariation > 0f ? 1f + Random.Range(-pitchVariation, pitchVariation) : 1f;
         source.pitch = pitch * variation;
 
         return source;
     }
-    
+
     public static AudioSource? PlaySoundAt(
         LoadableAsset<AudioClip> sound,
         Vector2 position,
@@ -66,15 +58,13 @@ public static class EclipseAudio
         float pitch = 1f)
     {
         var local = PlayerControl.LocalPlayer;
-        if (local == null)
-        {
-            return null;
-        }
+        if (local == null) return null;
 
-        var distanceVolume = SoundManager.GetSoundVolume(position, local.GetTruePosition(), falloffStart, falloffEnd, minVolume);
+        var distanceVolume =
+            SoundManager.GetSoundVolume(position, local.GetTruePosition(), falloffStart, falloffEnd, minVolume);
         return PlaySound(sound, volume * distanceVolume, pitchVariation, pitch);
     }
-    
+
     private static AudioClip? LoadClip(LoadableAsset<AudioClip> sound)
     {
         AudioClip? clip;
@@ -82,20 +72,15 @@ public static class EclipseAudio
         {
             clip = sound.LoadAsset();
         }
-        catch (System.Exception ex)
+        catch (Exception ex)
         {
-            if (MissingWarned.Add(sound))
-            {
-                Warning($"EclipseAudio: No such sound: {ex.Message}");
-            }
+            if (MissingWarned.Add(sound)) Warning($"EclipseAudio: No such sound: {ex.Message}");
 
             return null;
         }
 
         if (clip == null && MissingWarned.Add(sound))
-        {
             Warning("EclipseAudio: A sound wasn't in the bundle, so it didn't play.");
-        }
 
         return clip;
     }

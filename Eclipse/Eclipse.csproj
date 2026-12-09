@@ -26,15 +26,15 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Folder Include="Buttons\" />
-        <Folder Include="Modifiers\Crewmate\" />
-        <Folder Include="Options\Roles\Neutral\" />
-        <Folder Include="Roles\Neutral\" />
+        <Folder Include="Buttons\"/>
+        <Folder Include="Modifiers\Crewmate\"/>
+        <Folder Include="Options\Roles\Neutral\"/>
+        <Folder Include="Roles\Neutral\"/>
     </ItemGroup>
 
     <Import Project="../AmongUs.props"/>
 
     <Target Name="Copy" AfterTargets="Build" Condition="'$(AmongUs)' != '' And '$(EclipsePlatform)' == 'win'">
-        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(AmongUs)/BepInEx/plugins/" UseSymboliclinksIfPossible="true" />
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(AmongUs)/BepInEx/plugins/" UseSymboliclinksIfPossible="true"/>
     </Target>
 </Project>

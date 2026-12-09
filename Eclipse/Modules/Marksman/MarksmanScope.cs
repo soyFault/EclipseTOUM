@@ -10,10 +10,10 @@ public sealed class MarksmanScope
     private const float ClickRadius = 0.5f;
     private const float TouchRadiusFactor = 1.5f;
     private const int MarkSortingOrder = 1000;
+    private readonly Func<PlayerControl, bool> _canShoot;
     private readonly Dictionary<byte, SpriteRenderer> _marks = [];
     private readonly List<PlayerControl> _visible = [];
     private readonly float _zoom;
-    private readonly Func<PlayerControl, bool> _canShoot;
     private GameObject? _root;
 
     public MarksmanScope(float zoom, Func<PlayerControl, bool> canShoot)
@@ -22,28 +22,19 @@ public sealed class MarksmanScope
         _canShoot = canShoot;
         _root = new GameObject("EclipseMarksmanScope");
     }
-    
+
     public PlayerControl? Frame()
     {
-        if (_root == null)
-        {
-            return null;
-        }
+        if (_root == null) return null;
 
         _visible.Clear();
         foreach (var player in PlayerControl.AllPlayerControls)
         {
-            if (player == null)
-            {
-                continue;
-            }
+            if (player == null) continue;
 
             var show = _canShoot(player);
             var mark = show ? GetOrCreateMark(player.PlayerId) : _marks.GetValueOrDefault(player.PlayerId);
-            if (mark == null)
-            {
-                continue;
-            }
+            if (mark == null) continue;
 
             mark.gameObject.SetActive(show);
             if (show)
@@ -56,18 +47,16 @@ public sealed class MarksmanScope
 
         return PickFromInput();
     }
-    
+
     public void Destroy()
     {
-        if (_root != null)
-        {
-            Object.Destroy(_root);
-        }
+        if (_root != null) Object.Destroy(_root);
 
         _root = null;
         _marks.Clear();
         _visible.Clear();
     }
+
     private PlayerControl? PickFromInput()
     {
         if (Input.touchCount > 0)
@@ -75,16 +64,10 @@ public sealed class MarksmanScope
             for (var i = 0; i < Input.touchCount; i++)
             {
                 var touch = Input.GetTouch(i);
-                if (touch.phase != TouchPhase.Began)
-                {
-                    continue;
-                }
+                if (touch.phase != TouchPhase.Began) continue;
 
                 var hit = PickTarget(touch.position, TouchRadiusFactor);
-                if (hit != null)
-                {
-                    return hit;
-                }
+                if (hit != null) return hit;
             }
 
             return null;
@@ -96,11 +79,8 @@ public sealed class MarksmanScope
     private PlayerControl? PickTarget(Vector2 screenPosition, float radiusFactor)
     {
         var camera = Camera.main;
-        if (camera == null)
-        {
-            return null;
-        }
-        
+        if (camera == null) return null;
+
         Vector2 click = camera.ScreenToWorldPoint(screenPosition);
         var radius = ClickRadius * _zoom * radiusFactor;
         var best = radius * radius;
@@ -117,13 +97,10 @@ public sealed class MarksmanScope
 
         return hit;
     }
-    
+
     private SpriteRenderer GetOrCreateMark(byte playerId)
     {
-        if (_marks.TryGetValue(playerId, out var existing) && existing != null)
-        {
-            return existing;
-        }
+        if (_marks.TryGetValue(playerId, out var existing) && existing != null) return existing;
 
         var gameObject = new GameObject($"Mark{playerId}");
         gameObject.transform.SetParent(_root!.transform, false);

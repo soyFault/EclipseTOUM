@@ -2,5 +2,5 @@ namespace Eclipse;
 
 public enum EclipseRpc : uint
 {
-    MarksmanShot = 0,
+    MarksmanShot = 0
 }
