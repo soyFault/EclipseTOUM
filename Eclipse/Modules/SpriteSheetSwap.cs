@@ -4,7 +4,8 @@ using Reactor.Utilities.Extensions;
 using UnityEngine;
 
 namespace Eclipse.Modules;
-
+// This is currently unused but I don't delete it bc I may revisit this some time
+// Claude made this btw
 public sealed class SpriteSheetSwap
 {
     private readonly Dictionary<string, string> _sheetNames;
