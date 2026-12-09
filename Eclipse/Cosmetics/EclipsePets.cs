@@ -31,7 +31,6 @@ public static class EclipsePets
         {
             if (!assetNames.Any(name => string.Equals(Path.GetFileName(name), pet.ReferenceName, StringComparison.OrdinalIgnoreCase)))
             {
-                Warning($"EclipsePets: el bundle no contiene '{pet.ReferenceName}'. La mascota '{pet.Name}' no se registra.");
                 continue;
             }
 
@@ -61,7 +60,6 @@ public static class EclipsePets
             var behaviour = prefab != null ? prefab.GetComponent<PetBehaviour>() : null;
             if (behaviour == null)
             {
-                Warning($"EclipsePets: no se pudo cargar '{pet.ReferenceName}' para ponerle el material de jugador. '{pet.Name}' saldrá sin tu color.");
                 continue;
             }
 

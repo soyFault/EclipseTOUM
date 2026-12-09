@@ -80,7 +80,7 @@ public sealed class MarksmanRevealedModifier : TimedModifier
 
         if (_arrow != null && TimerActive && !_fading)
         {
-            _arrow.Remove();
+            UnityEngine.Object.Destroy(_arrow.gameObject);
         }
 
         _arrow = null;
@@ -118,7 +118,7 @@ public sealed class MarksmanRevealedModifier : TimedModifier
     {
         if (_arrow != null)
         {
-            _arrow.Remove();
+            UnityEngine.Object.Destroy(_arrow.gameObject);
         }
 
         _arrow = null;

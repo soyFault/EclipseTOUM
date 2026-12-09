@@ -95,8 +95,7 @@ public sealed class SpritePartSwap
                     }
 
                     if (!_byName.TryAdd(sprite.name, sprite))
-                    {
-                        Warning($"SpritePartSwap: el corte '{sprite.name}' está repetido en '{group}'; se usa el primero.");
+                    { 
                         continue;
                     }
 
@@ -106,7 +105,7 @@ public sealed class SpritePartSwap
 
             if (pages == 0)
             {
-                Info($"SpritePartSwap: no hay páginas '{group}_N' en el bundle; se usan las hojas enteras o las del juego.");
+                Info($"SpritePartSwap: No custom pages '{group}_N', the game will show vanilla");
             }
         }
 

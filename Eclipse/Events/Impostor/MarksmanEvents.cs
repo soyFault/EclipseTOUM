@@ -14,7 +14,8 @@ public static class MarksmanEvents
     [RegisterEvent]
     public static void StartMeetingEventHandler(StartMeetingEvent @event)
     {
-        if (PlayerControl.LocalPlayer != null && PlayerControl.LocalPlayer.Data?.Role is MarksmanRole role)
+        var player = PlayerControl.LocalPlayer;
+        if (player != null && player.Data != null && player.Data.Role is MarksmanRole role)
         {
             role.ResetToEmpty();
         }
@@ -25,7 +26,7 @@ public static class MarksmanEvents
     public static void AfterMurderEventHandler(AfterMurderEvent @event)
     {
         var source = @event.Source;
-        if (source == null || !source.AmOwner || source.Data?.Role is not MarksmanRole role || MeetingHud.Instance != null)
+        if (source == null || !source.AmOwner || source.Data == null || source.Data.Role is not MarksmanRole role || MeetingHud.Instance != null)
         {
             return;
         }

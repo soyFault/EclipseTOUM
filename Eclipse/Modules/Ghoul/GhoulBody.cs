@@ -9,14 +9,6 @@ public sealed class GhoulBody(IntPtr cppPtr) : MonoBehaviour(cppPtr)
 {
     private static readonly SpritePartSwap Parts = new("GhoulSprites");
 
-    private static readonly SpriteSheetSwap Sprites = new(
-        ("PlayerAnimations", "Ghoul_PlayerAnimations"),
-        ("MeetingHud", "Ghoul_MeetingHud"),
-        ("Dead", "Ghoul_Dead"),
-        ("EmergencyMeeting", "Ghoul_EmergencyMeeting")
-        
-        );
-
     [HideFromIl2Cpp] private PlayerControl? Owner { get; set; }
 
     [HideFromIl2Cpp] private bool IsIcon { get; set; }
@@ -85,7 +77,7 @@ public sealed class GhoulBody(IntPtr cppPtr) : MonoBehaviour(cppPtr)
         _wasGhoul = true;
 
         var current = Renderer.sprite;
-        if (Parts.Apply(Renderer) || Sprites.Apply(Renderer))
+        if (Parts.Apply(Renderer))
         {
             LastVanilla = current;
         }
@@ -125,7 +117,7 @@ public sealed class GhoulBody(IntPtr cppPtr) : MonoBehaviour(cppPtr)
     {
         _wasGhoul = false;
 
-        if (Renderer != null && LastVanilla != null && (Parts.IsOwn(Renderer.sprite) || Sprites.IsOwn(Renderer.sprite)))
+        if (Renderer != null && LastVanilla != null && (Parts.IsOwn(Renderer.sprite)))
         {
             Renderer.sprite = LastVanilla;
         }

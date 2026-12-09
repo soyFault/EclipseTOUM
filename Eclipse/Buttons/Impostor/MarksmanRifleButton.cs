@@ -37,10 +37,16 @@ public sealed class MarksmanRifleButton : TownOfUsRoleButton<MarksmanRole>, IDis
 
     private bool? _shownBullet;
 
-    private static MarksmanPhase CurrentPhase =>
-        PlayerControl.LocalPlayer != null && PlayerControl.LocalPlayer.Data?.Role is MarksmanRole role
-            ? role.Phase
-            : MarksmanPhase.Empty;
+    private static MarksmanPhase CurrentPhase
+    {
+        get
+        {
+            var player = PlayerControl.LocalPlayer;
+            return player != null && player.Data != null && player.Data.Role is MarksmanRole role
+                ? role.Phase
+                : MarksmanPhase.Empty;
+        }
+    }
 
     private static bool HasBullet => CurrentPhase is MarksmanPhase.Loaded or MarksmanPhase.Aiming;
 
@@ -101,7 +107,7 @@ public sealed class MarksmanRifleButton : TownOfUsRoleButton<MarksmanRole>, IDis
 
         if (role.Phase == MarksmanPhase.Aiming && !interrupted)
         {
-            role.EndAiming(animate: true);
+            role.ResetToEmpty(animate: true);
             return;
         }
 

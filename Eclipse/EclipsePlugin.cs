@@ -7,7 +7,6 @@ using Eclipse.Cosmetics;
 using HarmonyLib;
 using MiraAPI;
 using MiraAPI.PluginLoading;
-using MiraAPI.Translation;
 using Reactor;
 using Reactor.Networking;
 using Reactor.Networking.Attributes;

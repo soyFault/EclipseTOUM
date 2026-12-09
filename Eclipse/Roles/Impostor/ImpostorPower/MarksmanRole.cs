@@ -144,7 +144,7 @@ public sealed class MarksmanRole(IntPtr cppPtr)
     }
 
     [HideFromIl2Cpp]
-    public void EndAiming(bool animate)
+    public void ResetToEmpty(bool animate = false)
     {
         _scope?.Destroy();
         _scope = null;
@@ -181,12 +181,6 @@ public sealed class MarksmanRole(IntPtr cppPtr)
             _zoom.Restore();
             _zoom = null;
         }
-    }
-
-    [HideFromIl2Cpp]
-    public void ResetToEmpty()
-    {
-        EndAiming(animate: false);
     }
 
     [HideFromIl2Cpp]

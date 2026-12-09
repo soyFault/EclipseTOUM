@@ -105,7 +105,7 @@ public sealed class ClumsyModifier : UniversalGameModifier, IWikiDiscoverable
     
     private bool CanFall()
     {
-        if (Player.Data == null || Player.Data.IsDead || !ShipStatus.Instance)
+        if (Player.Data == null || Player.Data.IsDead || ShipStatus.Instance == null)
         {
             return false;
         }

@@ -27,7 +27,7 @@ public sealed class EclipseBundleSprite(string name) : LoadableAsset<Sprite>
             }
 
             _missing = true;
-            Warning($"El bundle no contiene un sprite llamado '{name}'. Se usa NoIcon.");
+            Warning($"Bundle doesn't have an icon for '{name}'. Using NoIcon.");
         }
 
         return EclipseAssets.NoIcon.LoadAsset();

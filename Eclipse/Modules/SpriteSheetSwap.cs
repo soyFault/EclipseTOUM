@@ -110,7 +110,7 @@ public sealed class SpriteSheetSwap
             if (!_geometryWarned)
             {
                 _geometryWarned = true;
-                Warning($"SpriteSheetSwap: no se pudo copiar la malla de '{gameSprite.name}' ({e.Message}). Se usa el rectángulo entero.");
+                Warning($"SpriteSheetSwap: Couldn't copy the mesh of '{gameSprite.name}' ({e.Message}). Using rectangle");
             }
         }
     }

@@ -17,7 +17,6 @@ public sealed class ClumsyFallModifier(int variant, bool deadly) : BaseModifier
     private const float FallSoundVolume = 0.35f;
     private const float FallSoundPitchVariation = 0.12f;
     private const float DefaultPlayerScale = 0.7f;
-    private const float SizePitchStrength = 1f;
     private const float FallSoundMaxDistance = 6f;
     private const float DeathAdvance = 0.15f;
     private const float SafetyMargin = 1.5f;
@@ -34,7 +33,7 @@ public sealed class ClumsyFallModifier(int variant, bool deadly) : BaseModifier
     {
         _clip = ChooseClip();
         
-        if (Player.Data.IsDead || MeetingHud.Instance || Player.MyPhysics.DoingCustomAnimation)
+        if (Player.Data.IsDead || MeetingHud.Instance != null || Player.MyPhysics.DoingCustomAnimation)
         {
             RemoveSelf();
             return;
@@ -120,7 +119,7 @@ public sealed class ClumsyFallModifier(int variant, bool deadly) : BaseModifier
 
     private void CancelAnimation()
     {
-        if (Player && Player.MyPhysics && Player.MyPhysics.DoingCustomAnimation)
+        if (Player != null && Player.MyPhysics != null && Player.MyPhysics.DoingCustomAnimation)
         {
             Player.MyPhysics.Animations.Animator.Stop();
         }
@@ -135,7 +134,7 @@ public sealed class ClumsyFallModifier(int variant, bool deadly) : BaseModifier
     private float GetSizePitch()
     {
         var ratio = DefaultPlayerScale / Mathf.Max(0.01f, Player.transform.localScale.x);
-        return Mathf.Clamp(Mathf.Pow(ratio, SizePitchStrength), 0.5f, 2f);
+        return Mathf.Clamp(ratio, 0.5f, 2f);
     }
 
     private void KillIfHost()
@@ -145,7 +144,7 @@ public sealed class ClumsyFallModifier(int variant, bool deadly) : BaseModifier
             return;
         }
 
-        if (Player.Data.IsDead || MeetingHud.Instance || ExileController.Instance || Player.HasModifier<InvulnerabilityModifier>())
+        if (Player.Data.IsDead || MeetingHud.Instance != null || ExileController.Instance != null || Player.HasModifier<InvulnerabilityModifier>())
         {
             return;
         }

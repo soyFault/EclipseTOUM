@@ -17,18 +17,15 @@ public sealed class MarksmanRevealArrow(IntPtr cppPtr) : MonoBehaviour(cppPtr)
 
     private static readonly SpritePartSwap Skin = new("MarksmanReveal", "NMArrowBase");
     private static readonly Color Tint = Palette.ImpostorRed;
-
+    
     private Vector2 _direction;
-    private bool _hasDirection;
     private float _interval;
     private float _sinceUpdate;
     private bool _following;
     private bool _isOwn;
 
     private Vector2 _lastTarget;
-    private bool _hasLastTarget;
     private Vector2 _moveDirection;
-    private bool _hasMoveDirection;
 
     [HideFromIl2Cpp] private NoisemakerArrow Arrow { get; set; } = null!;
 
@@ -59,6 +56,7 @@ public sealed class MarksmanRevealArrow(IntPtr cppPtr) : MonoBehaviour(cppPtr)
         reveal.Followed = followed;
         reveal._interval = interval;
         reveal._following = true;
+        reveal._lastTarget = position;
         reveal.ApplySkin();
         return reveal;
     }
@@ -87,12 +85,6 @@ public sealed class MarksmanRevealArrow(IntPtr cppPtr) : MonoBehaviour(cppPtr)
     {
         _following = false;
         Restart(1f);
-    }
-    
-    [HideFromIl2Cpp]
-    public void Remove()
-    {
-        Destroy(gameObject);
     }
 
     public void LateUpdate()
@@ -131,18 +123,13 @@ public sealed class MarksmanRevealArrow(IntPtr cppPtr) : MonoBehaviour(cppPtr)
     private void TrackMovement()
     {
         Vector2 target = Arrow.target;
-        if (_hasLastTarget)
+        var step = target - _lastTarget;
+        if (step.magnitude > MinMoveStep)
         {
-            var step = target - _lastTarget;
-            if (step.magnitude > MinMoveStep)
-            {
-                _moveDirection = step.normalized;
-                _hasMoveDirection = true;
-            }
+            _moveDirection = step.normalized;
         }
 
         _lastTarget = target;
-        _hasLastTarget = true;
     }
 
     [HideFromIl2Cpp]
@@ -164,26 +151,22 @@ public sealed class MarksmanRevealArrow(IntPtr cppPtr) : MonoBehaviour(cppPtr)
         {
             desired = fromCamera.normalized;
         }
-        else if (_hasMoveDirection)
+        else if (_moveDirection != Vector2.zero)
         {
             desired = _moveDirection;
         }
+        else if (_direction != Vector2.zero)
+        {
+            desired = _direction;
+        }
         else
         {
-            desired = _hasDirection ? _direction : OwnDirection;
+            desired = OwnDirection;
         }
 
-        if (!_hasDirection)
-        {
-            _direction = desired;
-            _hasDirection = true;
-        }
-        else
-        {
-            var t = 1f - Mathf.Exp(-DirectionSmoothing * Time.deltaTime);
-            var blended = Vector2.Lerp(_direction, desired, t);
-            _direction = blended.sqrMagnitude > 0.0001f ? blended.normalized : desired;
-        }
+        _direction = _direction == Vector2.zero
+            ? desired
+            : Vector2.Lerp(_direction, desired, DirectionSmoothing * Time.deltaTime).normalized;
 
         var position = (Vector2)target - (_direction * CloseDistance);
         transform.position = new Vector3(position.x, position.y, transform.position.z);

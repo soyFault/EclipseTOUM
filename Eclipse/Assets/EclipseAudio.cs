@@ -86,7 +86,7 @@ public static class EclipseAudio
         {
             if (MissingWarned.Add(sound))
             {
-                Warning($"EclipseAudio: no se pudo cargar un sonido del bundle: {ex.Message}");
+                Warning($"EclipseAudio: No such sound: {ex.Message}");
             }
 
             return null;
@@ -94,7 +94,7 @@ public static class EclipseAudio
 
         if (clip == null && MissingWarned.Add(sound))
         {
-            Warning("EclipseAudio: un sonido no está en el bundle; no se reproduce.");
+            Warning("EclipseAudio: A sound wasn't in the bundle, so it didn't play.");
         }
 
         return clip;
