@@ -77,6 +77,7 @@ A client-side [Among Us](https://store.steampowered.com/app/945360/Among_Us) mod
 [CorsacCosmetics](https://github.com/XtraCube/CorsacCosmetics): Cosmetics support\
 [Town of Us Español](https://discord.gg/fFfPazRK2W): Our Spanish speaking community where some ideas came to life and my main testers\
 [Town of Plus](https://github.com/D4MaNI69/Town-Of-Plus): For the original idea for the Marksman and some code I took a look at\
+[Stargazer](https://github.com/Reach-For-Stars-Team): Inspiration and some of the code for the main menu coloring.
 
 ## Code Contributors
 
