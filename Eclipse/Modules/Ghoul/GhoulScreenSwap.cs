@@ -8,6 +8,7 @@ namespace Eclipse.Modules.Ghoul;
 public sealed class GhoulScreenSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
 {
     private const float RefreshInterval = 0.5f;
+    private const string CooldownUvsProperty = "_NormalizedUvs";
     private static readonly SpritePartSwap Parts = new("GhoulMinigames", "GhoulButtons");
 
     private float _nextRefresh;
@@ -40,7 +41,11 @@ public sealed class GhoulScreenSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
             if (renderer == null) continue;
 
             var current = renderer.sprite;
-            if (Parts.Apply(renderer) && current != null) Originals[renderer.Pointer] = current;
+            if (!Parts.Apply(renderer)) continue;
+
+            if (current != null) Originals[renderer.Pointer] = current;
+
+            RefreshCooldownUvs(renderer);
         }
     }
 
@@ -67,8 +72,18 @@ public sealed class GhoulScreenSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
             if (renderer != null && Parts.IsOwn(renderer.sprite) &&
                 Originals.TryGetValue(renderer.Pointer, out var original)
                 && original != null)
+            {
                 renderer.sprite = original;
+                RefreshCooldownUvs(renderer);
+            }
 
         Originals.Clear();
+    }
+
+    [HideFromIl2Cpp]
+    private static void RefreshCooldownUvs(SpriteRenderer renderer)
+    {
+        var material = renderer.sharedMaterial;
+        if (material != null && material.HasProperty(CooldownUvsProperty)) renderer.SetCooldownNormalizedUvs();
     }
 }
