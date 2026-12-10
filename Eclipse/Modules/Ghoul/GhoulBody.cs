@@ -1,4 +1,6 @@
+using Eclipse.Modifiers.Game.Universal;
 using Il2CppInterop.Runtime.Attributes;
+using MiraAPI.Modifiers;
 using Reactor.Utilities.Attributes;
 using UnityEngine;
 
@@ -28,6 +30,9 @@ public sealed class GhoulBody(IntPtr cppPtr) : MonoBehaviour(cppPtr)
         var looksGhoul = Owner != null
             ? GhoulAppearance.LooksGhoul(Owner)
             : GhoulAppearance.IsGhoulColor(Cosmetics.bodyMatProperties.ColorId);
+
+        if (Owner != null) ApplyToRoleEffects(Owner, looksGhoul);
+
         if (!looksGhoul)
         {
             if (_wasGhoul) StopLookingGhoul();
@@ -83,6 +88,23 @@ public sealed class GhoulBody(IntPtr cppPtr) : MonoBehaviour(cppPtr)
         component.Renderer = renderer;
         component.Cosmetics = cosmetics;
         return component;
+    }
+
+    [HideFromIl2Cpp]
+    private static void ApplyToRoleEffects(PlayerControl owner, bool looksGhoul)
+    {
+        var effects = owner.currentRoleAnimations;
+        if (effects == null || effects.Count == 0) return;
+
+        var isGhoul = owner.HasModifier<GhoulModifier>();
+        for (var i = 0; i < effects.Count; i++)
+        {
+            var effect = effects[i];
+            if (effect == null || effect.Renderer == null) continue;
+
+            var ghoul = effect.effectType == RoleEffectAnimation.EffectType.Shapeshift ? isGhoul : looksGhoul;
+            if (ghoul) Parts.Apply(effect.Renderer);
+        }
     }
 
     [HideFromIl2Cpp]
