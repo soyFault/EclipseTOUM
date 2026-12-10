@@ -4,7 +4,9 @@ using Reactor.Utilities.Attributes;
 using UnityEngine;
 
 namespace Eclipse.Modules.Ghoul;
-
+/*
+ * Yeah, for some reason Innersloth decided the victim silhouette sprite lives in the impostor side so this is needed to change the sprites when killing a ghoul/undead.
+ */
 [RegisterInIl2Cpp]
 public sealed class GhoulKillRay(IntPtr cppPtr) : MonoBehaviour(cppPtr)
 {
