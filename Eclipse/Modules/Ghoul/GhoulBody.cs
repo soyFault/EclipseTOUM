@@ -42,6 +42,8 @@ public sealed class GhoulBody(IntPtr cppPtr) : MonoBehaviour(cppPtr)
 
         _wasGhoul = true;
 
+        if (Owner != null) ApplyToScanner(Owner);
+
         var current = Renderer.sprite;
         if (Parts.Apply(Renderer)) LastVanilla = current;
 
@@ -104,6 +106,20 @@ public sealed class GhoulBody(IntPtr cppPtr) : MonoBehaviour(cppPtr)
 
             var ghoul = effect.effectType == RoleEffectAnimation.EffectType.Shapeshift ? isGhoul : looksGhoul;
             if (ghoul) Parts.Apply(effect.Renderer);
+        }
+    }
+
+    [HideFromIl2Cpp]
+    private static void ApplyToScanner(PlayerControl owner)
+    {
+        var animations = owner.MyPhysics == null ? null : owner.MyPhysics.Animations;
+        var scanners = animations == null ? null : animations.scannersImages;
+        if (scanners == null) return;
+
+        for (var i = 0; i < scanners.Length; i++)
+        {
+            var scanner = scanners[i];
+            if (scanner != null && scanner.gameObject.activeInHierarchy) Parts.Apply(scanner);
         }
     }
 

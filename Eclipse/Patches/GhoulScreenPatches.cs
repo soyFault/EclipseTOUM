@@ -12,6 +12,20 @@ public static class GhoulScreenPatches
     {
         GhoulScreenSwap.AttachTo(__instance.gameObject);
     }
+    
+    [HarmonyPatch(typeof(UploadDataGame), nameof(UploadDataGame.Begin))]
+    [HarmonyPostfix]
+    public static void UploadDataGameBeginPostfix(UploadDataGame __instance)
+    {
+        if (__instance.Runner != null) GhoulScreenSwap.AttachTo(__instance.Runner.gameObject, true);
+    }
+
+    [HarmonyPatch(typeof(ProcessDataMinigame), nameof(ProcessDataMinigame.Begin))]
+    [HarmonyPostfix]
+    public static void ProcessDataMinigameBeginPostfix(ProcessDataMinigame __instance)
+    {
+        if (__instance.Runner != null) GhoulScreenSwap.AttachTo(__instance.Runner.gameObject, true);
+    }
 
     [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
     [HarmonyPostfix]
@@ -26,6 +40,11 @@ public static class GhoulScreenPatches
     public static void HudManagerStartPostfix(HudManager __instance)
     {
         GhoulScreenSwap.AttachTo(__instance.gameObject);
+        
+        if (!DestroyableSingleton<ModManager>.InstanceExists) return;
+
+        var stamp = DestroyableSingleton<ModManager>.Instance.ModStamp;
+        if (stamp != null) GhoulScreenSwap.AttachTo(stamp.gameObject);
     }
 
     [HarmonyPatch(typeof(HudManager), nameof(HudManager.ShowEmblem))]
