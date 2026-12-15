@@ -1,7 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
     <!-- Textos Generales -->
-
+    <!-- Opciones locales -->
+    <string name="Eclipse.Local.Tab">Eclipse</string>
+    <string name="Eclipse.Local.Theme">Tema (se aplica al reiniciar)</string>
+    <string name="Eclipse.Local.Theme.Original">Vanilla</string>
+    <string name="Eclipse.Local.Theme.Azul">Azul</string>
     <!-- Colores de Jugador -->
     <string name="Halloween">Halloween</string>
     <string name="Candy">Dulce</string>
