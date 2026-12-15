@@ -2,12 +2,6 @@
 <resources>
     <!-- General Strings -->
 
-    <!-- Local Options-->
-    <string name="Eclipse.Local.Tab">Eclipse</string>
-    <string name="Eclipse.Local.Theme">Theme (applies after restarting)</string>
-    <string name="Eclipse.Local.Theme.Original">Vanilla</string>
-    <string name="Eclipse.Local.Theme.Azul">Blue</string>
-    
     <!-- Player Colors -->
     <string name="Halloween">Halloween</string>
     <string name="Candy">Candy</string>

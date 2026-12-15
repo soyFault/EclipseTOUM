@@ -14,14 +14,12 @@ public sealed class GhoulMeetingSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
     private int _lastChildCount = -1;
     private bool _wasGhoul;
 
-    [HideFromIl2Cpp] private PlayerVoteArea? Area { get; set; }
+    [HideFromIl2Cpp] private PlayerVoteArea Area { get; set; } = null!;
     [HideFromIl2Cpp] private List<SpriteRenderer> Renderers { get; } = new();
     [HideFromIl2Cpp] private Dictionary<IntPtr, Sprite> Originals { get; } = new();
 
     public void LateUpdate()
     {
-        if (Area == null) return;
-
         if (!GhoulAppearance.LooksGhoul(GetOwner(Area)))
         {
             if (_wasGhoul) RestoreAll();
@@ -53,10 +51,8 @@ public sealed class GhoulMeetingSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
         if (_wasGhoul) RestoreAll();
     }
     
-    public static GhoulMeetingSwap? AttachTo(PlayerVoteArea? area)
+    public static GhoulMeetingSwap AttachTo(PlayerVoteArea area)
     {
-        if (area == null) return null;
-
         var component = area.GetComponent<GhoulMeetingSwap>();
         if (component == null) component = area.gameObject.AddComponent<GhoulMeetingSwap>();
 
@@ -67,8 +63,6 @@ public sealed class GhoulMeetingSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
     [HideFromIl2Cpp]
     private static PlayerControl? GetOwner(PlayerVoteArea area)
     {
-        if (GameData.Instance == null) return null;
-
         var data = GameData.Instance.GetPlayerById(area.PlayerId);
         return data == null ? null : data.Object;
     }

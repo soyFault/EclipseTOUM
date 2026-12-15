@@ -52,10 +52,12 @@ public static class EclipsePets
             if (!pet.MatchPlayerColor) continue;
 
             var prefab = EclipseAssets.EcBundle.LoadAsset<GameObject>(pet.ReferenceName);
-            var behaviour = prefab != null ? prefab.GetComponent<PetBehaviour>() : null;
+            if (prefab == null) continue;
+
+            var behaviour = prefab.GetComponent<PetBehaviour>();
             if (behaviour == null) continue;
 
-            prefab!.hideFlags |= HideFlags.DontUnloadUnusedAsset;
+            prefab.hideFlags |= HideFlags.DontUnloadUnusedAsset;
             foreach (var renderer in behaviour.renderers)
                 if (renderer.sharedMaterial.shader.name == "Sprites/Default")
                     renderer.sharedMaterial = playerMaterial;

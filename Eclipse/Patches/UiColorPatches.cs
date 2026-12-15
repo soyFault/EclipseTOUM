@@ -52,10 +52,6 @@ public static class UiColorPatches
             foreach (var state in new[] { "Selected", "SelectedInactive", "Hover" })
             {
                 var child = mapButton.transform.Find(state);
-                if (child == null)
-                {
-                    continue;
-                }
 
                 MainMenuPatch.TintRenderer(child.GetComponent<SpriteRenderer>());
 

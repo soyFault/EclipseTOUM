@@ -21,20 +21,6 @@ public static class UiTextureSwap
     private const string SwappedMark = " (Eclipse)";
     private const string SkippedMark = " (Eclipse: original)";
 
-    [HarmonyPatch(typeof(MainMenuManager), nameof(MainMenuManager.Start))]
-    [HarmonyPostfix]
-    public static void MainMenuStartPostfix()
-    {
-        Apply();
-    }
-
-    [HarmonyPatch(typeof(GameStartManager), nameof(GameStartManager.Start))]
-    [HarmonyPostfix]
-    public static void GameStartManagerStartPostfix()
-    {
-        Apply();
-    }
-
     [HarmonyPatch(typeof(HudManager), nameof(HudManager.Start))]
     [HarmonyPostfix]
     public static void HudManagerStartPostfix()
@@ -56,11 +42,17 @@ public static class UiTextureSwap
 
             target.name += Compose(target, name, pieces) ? SwappedMark : SkippedMark;
         }
+        _sheetPixels = null;
     }
 
     public static bool IsSwapped(Texture? texture)
     {
         return texture != null && texture.name.EndsWith(SwappedMark, StringComparison.Ordinal);
+    }
+
+    public static bool IsSwapped(SpriteRenderer renderer)
+    {
+        return renderer.sprite != null && IsSwapped(renderer.sprite.texture);
     }
 
     private static bool Compose(Texture2D target, string name, List<Sprite> pieces)
@@ -139,8 +131,6 @@ public static class UiTextureSwap
             copy.Apply(false);
         }
         copy.name = $"{target.name} (Eclipse)";
-
-        if (Composed.Count + 1 >= _regions!.Count) _sheetPixels = null;
         return copy;
     }
 
@@ -179,7 +169,7 @@ public static class UiTextureSwap
             if (separator <= 0) continue;
 
             sprite.hideFlags |= HideFlags.DontUnloadUnusedAsset;
-            if (sprite.texture != null) sprite.texture.hideFlags |= HideFlags.DontUnloadUnusedAsset;
+            sprite.texture.hideFlags |= HideFlags.DontUnloadUnusedAsset;
 
             var texture = sprite.name[..separator];
             if (!_regions.TryGetValue(texture, out var list)) _regions[texture] = list = [];

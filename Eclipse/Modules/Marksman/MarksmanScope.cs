@@ -14,7 +14,7 @@ public sealed class MarksmanScope
     private readonly Dictionary<byte, SpriteRenderer> _marks = [];
     private readonly List<PlayerControl> _visible = [];
     private readonly float _zoom;
-    private GameObject? _root;
+    private readonly GameObject _root;
 
     public MarksmanScope(float zoom, Func<PlayerControl, bool> canShoot)
     {
@@ -24,14 +24,10 @@ public sealed class MarksmanScope
     }
 
     public PlayerControl? Frame()
-    {
-        if (_root == null) return null;
-
+    { 
         _visible.Clear();
         foreach (var player in PlayerControl.AllPlayerControls)
         {
-            if (player == null) continue;
-
             var show = _canShoot(player);
             var mark = show ? GetOrCreateMark(player.PlayerId) : _marks.GetValueOrDefault(player.PlayerId);
             if (mark == null) continue;
@@ -50,9 +46,7 @@ public sealed class MarksmanScope
 
     public void Destroy()
     {
-        if (_root != null) Object.Destroy(_root);
-
-        _root = null;
+        Object.Destroy(_root);
         _marks.Clear();
         _visible.Clear();
     }
@@ -100,17 +94,16 @@ public sealed class MarksmanScope
 
     private SpriteRenderer GetOrCreateMark(byte playerId)
     {
-        if (_marks.TryGetValue(playerId, out var existing) && existing != null) return existing;
+        if (_marks.TryGetValue(playerId, out var existing)) return existing;
 
         var gameObject = new GameObject($"Mark{playerId}");
-        gameObject.transform.SetParent(_root!.transform, false);
+        gameObject.transform.SetParent(_root.transform, false);
 
         var renderer = gameObject.AddComponent<SpriteRenderer>();
         renderer.sprite = EclipseImpAssets.MarksmanMarkSprite.LoadAsset();
         renderer.sortingOrder = MarkSortingOrder;
 
-        var height = renderer.sprite != null ? renderer.sprite.bounds.size.y : 1f;
-        var scale = MarkWorldHeight * _zoom / Mathf.Max(0.01f, height);
+        var scale = MarkWorldHeight * _zoom / renderer.sprite.bounds.size.y;
         gameObject.transform.localScale = new Vector3(scale, scale, 1f);
 
         _marks[playerId] = renderer;

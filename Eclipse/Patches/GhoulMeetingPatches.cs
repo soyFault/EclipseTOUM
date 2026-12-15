@@ -10,8 +10,6 @@ public static class GhoulMeetingPatches
     [HarmonyPostfix]
     public static void PopulateButtonsPostfix(MeetingHud __instance)
     {
-        if (__instance.playerStates == null) return;
-
         foreach (var area in __instance.playerStates) GhoulMeetingSwap.AttachTo(area);
     }
 }

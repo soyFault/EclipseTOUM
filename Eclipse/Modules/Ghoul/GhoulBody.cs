@@ -17,15 +17,15 @@ public sealed class GhoulBody(IntPtr cppPtr) : MonoBehaviour(cppPtr)
 
     [HideFromIl2Cpp] private bool IsIcon { get; set; }
 
-    [HideFromIl2Cpp] private SpriteRenderer? Renderer { get; set; }
+    [HideFromIl2Cpp] private SpriteRenderer Renderer { get; set; } = null!;
 
-    [HideFromIl2Cpp] private CosmeticsLayer? Cosmetics { get; set; }
+    [HideFromIl2Cpp] private CosmeticsLayer Cosmetics { get; set; } = null!;
 
     [HideFromIl2Cpp] private Sprite? LastVanilla { get; set; }
 
     public void LateUpdate()
     {
-        if (Renderer == null || Cosmetics == null || (Owner == null && !IsIcon)) return;
+        if (Owner == null && !IsIcon) return;
 
         var looksGhoul = Owner != null
             ? GhoulAppearance.LooksGhoul(Owner)
@@ -47,12 +47,8 @@ public sealed class GhoulBody(IntPtr cppPtr) : MonoBehaviour(cppPtr)
         var current = Renderer.sprite;
         if (Parts.Apply(Renderer)) LastVanilla = current;
 
-        if (Cosmetics != null)
-        {
-            if (IsHatVisible(Cosmetics.hat)) SetHatVisible(Cosmetics.hat, false);
-
-            if (IsVisorVisible(Cosmetics.visor)) SetVisorVisible(Cosmetics.visor, false);
-        }
+        if (IsHatVisible(Cosmetics.hat)) SetHatVisible(Cosmetics.hat, false);
+        if (IsVisorVisible(Cosmetics.visor)) SetVisorVisible(Cosmetics.visor, false);
     }
 
     public void OnDisable()
@@ -60,19 +56,14 @@ public sealed class GhoulBody(IntPtr cppPtr) : MonoBehaviour(cppPtr)
         if (_wasGhoul) StopLookingGhoul();
     }
 
-    public void OnDestroy()
+    public static GhoulBody? AttachTo(PlayerControl player)
     {
-        if (_wasGhoul) StopLookingGhoul();
+        return Attach(player.cosmetics, player, false);
     }
 
-    public static GhoulBody? AttachTo(PlayerControl? player)
+    public static GhoulBody? AttachToIcon(PoolablePlayer icon)
     {
-        return player == null ? null : Attach(player.cosmetics, player, false);
-    }
-
-    public static GhoulBody? AttachToIcon(PoolablePlayer? icon)
-    {
-        return icon == null ? null : Attach(icon.cosmetics, null, true);
+        return Attach(icon.cosmetics, null, true);
     }
 
     [HideFromIl2Cpp]
@@ -96,13 +87,13 @@ public sealed class GhoulBody(IntPtr cppPtr) : MonoBehaviour(cppPtr)
     private static void ApplyToRoleEffects(PlayerControl owner, bool looksGhoul)
     {
         var effects = owner.currentRoleAnimations;
-        if (effects == null || effects.Count == 0) return;
+        if (effects.Count == 0) return;
 
         var isGhoul = owner.HasModifier<GhoulModifier>();
         for (var i = 0; i < effects.Count; i++)
         {
             var effect = effects[i];
-            if (effect == null || effect.Renderer == null) continue;
+            if (effect == null) continue;
 
             var ghoul = effect.effectType == RoleEffectAnimation.EffectType.Shapeshift ? isGhoul : looksGhoul;
             if (ghoul) Parts.Apply(effect.Renderer);
@@ -112,10 +103,7 @@ public sealed class GhoulBody(IntPtr cppPtr) : MonoBehaviour(cppPtr)
     [HideFromIl2Cpp]
     private static void ApplyToScanner(PlayerControl owner)
     {
-        var animations = owner.MyPhysics == null ? null : owner.MyPhysics.Animations;
-        var scanners = animations == null ? null : animations.scannersImages;
-        if (scanners == null) return;
-
+        var scanners = owner.MyPhysics.Animations.scannersImages;
         for (var i = 0; i < scanners.Length; i++)
         {
             var scanner = scanners[i];
@@ -128,43 +116,35 @@ public sealed class GhoulBody(IntPtr cppPtr) : MonoBehaviour(cppPtr)
     {
         _wasGhoul = false;
 
-        if (Renderer != null && LastVanilla != null && Parts.IsOwn(Renderer.sprite)) Renderer.sprite = LastVanilla;
+        if (LastVanilla != null && Parts.IsOwn(Renderer.sprite)) Renderer.sprite = LastVanilla;
 
-        if (Cosmetics != null)
-        {
-            var visible = Cosmetics.Visible;
-            SetHatVisible(Cosmetics.hat, visible);
-            SetVisorVisible(Cosmetics.visor, visible);
-        }
+        var visible = Cosmetics.Visible;
+        SetHatVisible(Cosmetics.hat, visible);
+        SetVisorVisible(Cosmetics.visor, visible);
     }
 
     [HideFromIl2Cpp]
-    private static void SetHatVisible(HatParent? hat, bool visible)
+    private static void SetHatVisible(HatParent hat, bool visible)
     {
-        if (hat == null) return;
-
-        if (hat.FrontLayer != null) hat.FrontLayer.gameObject.SetActive(visible);
-
-        if (hat.BackLayer != null) hat.BackLayer.gameObject.SetActive(visible);
+        hat.FrontLayer.gameObject.SetActive(visible);
+        hat.BackLayer.gameObject.SetActive(visible);
     }
 
     [HideFromIl2Cpp]
-    private static void SetVisorVisible(VisorLayer? visor, bool visible)
+    private static void SetVisorVisible(VisorLayer visor, bool visible)
     {
-        if (visor != null && visor.Image != null) visor.Image.enabled = visible;
+        visor.Image.enabled = visible;
     }
 
     [HideFromIl2Cpp]
-    private static bool IsHatVisible(HatParent? hat)
+    private static bool IsHatVisible(HatParent hat)
     {
-        return hat != null
-               && ((hat.FrontLayer != null && hat.FrontLayer.gameObject.activeSelf)
-                   || (hat.BackLayer != null && hat.BackLayer.gameObject.activeSelf));
+        return hat.FrontLayer.gameObject.activeSelf || hat.BackLayer.gameObject.activeSelf;
     }
 
     [HideFromIl2Cpp]
-    private static bool IsVisorVisible(VisorLayer? visor)
+    private static bool IsVisorVisible(VisorLayer visor)
     {
-        return visor != null && visor.Image != null && visor.Image.enabled;
+        return visor.Image.enabled;
     }
 }

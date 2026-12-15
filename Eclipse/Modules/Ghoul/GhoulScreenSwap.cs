@@ -57,10 +57,8 @@ public sealed class GhoulScreenSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
         if (_wasGhoul) RestoreAll();
     }
 
-    public static GhoulScreenSwap? AttachTo(GameObject? root, bool includeBody = false)
+    public static GhoulScreenSwap AttachTo(GameObject root, bool includeBody = false)
     {
-        if (root == null) return null;
-
         var component = root.GetComponent<GhoulScreenSwap>();
         if (component == null) component = root.AddComponent<GhoulScreenSwap>();
         

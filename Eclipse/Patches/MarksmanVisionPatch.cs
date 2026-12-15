@@ -10,7 +10,7 @@ public static class MarksmanVisionPatch
     [HarmonyPriority(Priority.Last)]
     public static void Postfix(NetworkedPlayerInfo player, ref float __result)
     {
-        if (player == null || player.IsDead || player.Object == null || !player.Object.AmOwner) return;
+        if (player == null || player.IsDead) return;
         if (player.Role is MarksmanRole { IsAiming: true } role) __result *= role.AimVisionFactor;
     }
 }

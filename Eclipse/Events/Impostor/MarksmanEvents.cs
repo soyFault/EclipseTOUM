@@ -13,20 +13,17 @@ public static class MarksmanEvents
     [RegisterEvent]
     public static void StartMeetingEventHandler(StartMeetingEvent @event)
     {
-        var player = PlayerControl.LocalPlayer;
-        if (player != null && player.Data != null && player.Data.Role is MarksmanRole role) role.ResetToEmpty();
+        if (PlayerControl.LocalPlayer.Data.Role is MarksmanRole role) role.ResetToEmpty();
     }
-
-
+    
     [RegisterEvent]
     public static void AfterMurderEventHandler(AfterMurderEvent @event)
     {
         var source = @event.Source;
-        if (source == null || !source.AmOwner || source.Data == null || source.Data.Role is not MarksmanRole role ||
+        if (!source.AmOwner || source.Data == null || source.Data.Role is not MarksmanRole role ||
             MeetingHud.Instance != null) return;
-
-        var target = @event.Target;
-        if (target != null && target.PlayerId == role.LastShotTargetId)
+        
+        if (@event.Target.PlayerId == role.LastShotTargetId)
         {
             role.LastShotTargetId = byte.MaxValue;
             return;

@@ -20,7 +20,7 @@ public sealed class ClumsyFallModifier(int variant, bool deadly) : BaseModifier
     private const float FallSoundMaxDistance = 6f;
     private const float DeathAdvance = 0.15f;
     private const float SafetyMargin = 1.5f;
-    private AnimationClip? _clip;
+    private AnimationClip _clip = null!;
     private bool _deathSent;
     private float _elapsed;
     private bool _finishedNaturally;
@@ -56,8 +56,6 @@ public sealed class ClumsyFallModifier(int variant, bool deadly) : BaseModifier
     public override void FixedUpdate()
     {
         base.FixedUpdate();
-
-        if (_clip == null) return;
 
         _elapsed += Time.fixedDeltaTime;
 
@@ -112,7 +110,7 @@ public sealed class ClumsyFallModifier(int variant, bool deadly) : BaseModifier
 
     private void CancelAnimation()
     {
-        if (Player != null && Player.MyPhysics != null && Player.MyPhysics.DoingCustomAnimation)
+        if (Player.MyPhysics.DoingCustomAnimation)
             Player.MyPhysics.Animations.Animator.Stop();
     }
 
@@ -124,7 +122,7 @@ public sealed class ClumsyFallModifier(int variant, bool deadly) : BaseModifier
 
     private float GetSizePitch()
     {
-        var ratio = DefaultPlayerScale / Mathf.Max(0.01f, Player.transform.localScale.x);
+        var ratio = DefaultPlayerScale / Player.transform.localScale.x;
         return Mathf.Clamp(ratio, 0.5f, 2f);
     }
 

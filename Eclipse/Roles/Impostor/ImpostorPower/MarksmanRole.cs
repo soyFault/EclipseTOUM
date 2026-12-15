@@ -132,15 +132,16 @@ public sealed class MarksmanRole(IntPtr cppPtr)
         Freeze();
 
         _zoom?.Restore();
-        _zoom = new MarksmanZoom();
-        _zoom.Begin();
+        var zoom = new MarksmanZoom();
+        _zoom = zoom;
+        zoom.Begin();
         _walls.Hide();
 
         _wind = EclipseAudio.PlaySound(EclipseAudio.MarksmanWind, 0.6f, loop: true);
 
         CustomButtonSingleton<MarksmanRifleButton>.Instance.SetTimerPaused(true);
 
-        Coroutines.Start(CoAim());
+        Coroutines.Start(CoAim(zoom));
     }
 
     [HideFromIl2Cpp]
@@ -157,7 +158,7 @@ public sealed class MarksmanRole(IntPtr cppPtr)
             _wind = null;
         }
 
-        if (Player != null && Player.AmOwner) CustomButtonSingleton<MarksmanRifleButton>.Instance.SetTimerPaused(false);
+        if (Player.AmOwner) CustomButtonSingleton<MarksmanRifleButton>.Instance.SetTimerPaused(false);
 
         var multiplier = OptionGroupSingleton<MarksmanOptions>.Instance.ZoomSize;
         var wasAiming = Phase == MarksmanPhase.Aiming;
@@ -180,15 +181,14 @@ public sealed class MarksmanRole(IntPtr cppPtr)
     [HideFromIl2Cpp]
     public void AddShots(int amount)
     {
-        if (LimitedShots && amount > 0) ShotsLeft += amount;
+        if (LimitedShots) ShotsLeft += amount;
     }
 
     [HideFromIl2Cpp]
     private bool CanShoot(PlayerControl target)
     {
         var me = Player;
-        if (Phase != MarksmanPhase.Aiming || me == null || target == null || target.Data == null ||
-            target == me) return false;
+        if (Phase != MarksmanPhase.Aiming || target.Data == null || target == me) return false;
 
         if (!IsValidTarget(target.Data)) return false;
 
@@ -198,8 +198,7 @@ public sealed class MarksmanRole(IntPtr cppPtr)
 
         var from = me.GetTruePosition();
         var to = target.GetTruePosition();
-        var viewDistance = me.lightSource != null ? me.lightSource.ViewDistance : 0f;
-        return Vector2.Distance(from, to) <= viewDistance;
+        return Vector2.Distance(from, to) <= me.lightSource.ViewDistance;
     }
 
     private static bool IsInSporeCloud(PlayerControl target)
@@ -243,7 +242,7 @@ public sealed class MarksmanRole(IntPtr cppPtr)
 
         RpcMarksmanShot(Player);
 
-        if (LimitedShots) ShotsLeft = Mathf.Max(0, ShotsLeft - 1);
+        if (LimitedShots) ShotsLeft--;
 
         LastShotTargetId = target.PlayerId;
 
@@ -261,20 +260,16 @@ public sealed class MarksmanRole(IntPtr cppPtr)
     }
 
     [HideFromIl2Cpp]
-    private IEnumerator CoAim()
+    private IEnumerator CoAim(MarksmanZoom zoom)
     {
-        var zoom = _zoom;
         var options = OptionGroupSingleton<MarksmanOptions>.Instance;
 
-        if (zoom != null)
+        var zoomOut = zoom.CoZoomOut(options.ZoomSize, ZoomOutSeconds);
+        while (Phase == MarksmanPhase.Aiming && zoomOut.MoveNext())
         {
-            var zoomOut = zoom.CoZoomOut(options.ZoomSize, ZoomOutSeconds);
-            while (Phase == MarksmanPhase.Aiming && zoomOut.MoveNext())
-            {
-                HoldStill();
-                _walls.KeepHidden();
-                yield return zoomOut.Current;
-            }
+            HoldStill();
+            _walls.KeepHidden();
+            yield return zoomOut.Current;
         }
 
         if (Phase != MarksmanPhase.Aiming || Player == null) yield break;
@@ -298,7 +293,7 @@ public sealed class MarksmanRole(IntPtr cppPtr)
 
     private void Freeze()
     {
-        if (Player == null || !Player.AmOwner) return;
+        if (!Player.AmOwner) return;
 
         if (Player.moveable)
         {
@@ -312,8 +307,7 @@ public sealed class MarksmanRole(IntPtr cppPtr)
 
     private void HoldStill()
     {
-        if (Player != null && Player.MyPhysics != null && Player.MyPhysics.body != null)
-            Player.MyPhysics.body.velocity = Vector2.zero;
+        if (Player != null) Player.MyPhysics.body.velocity = Vector2.zero;
     }
 
     private void Unfreeze()

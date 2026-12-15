@@ -14,13 +14,13 @@ public sealed class GhoulKillRay(IntPtr cppPtr) : MonoBehaviour(cppPtr)
 
     private static readonly SpritePartSwap Parts = new("GhoulSprites");
 
-    [HideFromIl2Cpp] private OverlayKillAnimation? Overlay { get; set; }
+    [HideFromIl2Cpp] private OverlayKillAnimation Overlay { get; set; } = null!;
 
     [HideFromIl2Cpp] private Il2CppArrayBase<SpriteRenderer>? Renderers { get; set; }
 
     public void LateUpdate()
     {
-        if (Overlay == null || !VictimLooksGhoul(Overlay.victimParts)) return;
+        if (!VictimLooksGhoul(Overlay.victimParts)) return;
 
         Renderers ??= GetComponentsInChildren<SpriteRenderer>(true);
         foreach (var renderer in Renderers)
@@ -32,9 +32,9 @@ public sealed class GhoulKillRay(IntPtr cppPtr) : MonoBehaviour(cppPtr)
         }
     }
 
-    public static void AttachTo(OverlayKillAnimation? overlay)
+    public static void AttachTo(OverlayKillAnimation overlay)
     {
-        if (overlay == null || overlay.KillType != KillAnimType.RHM) return;
+        if (overlay.KillType != KillAnimType.RHM) return;
 
         var component = overlay.GetComponent<GhoulKillRay>();
         if (component == null) component = overlay.gameObject.AddComponent<GhoulKillRay>();
@@ -44,10 +44,8 @@ public sealed class GhoulKillRay(IntPtr cppPtr) : MonoBehaviour(cppPtr)
     }
 
     [HideFromIl2Cpp]
-    private static bool VictimLooksGhoul(PoolablePlayer? victim)
-    {
-        if (victim == null || victim.cosmetics == null) return false;
-
+    private static bool VictimLooksGhoul(PoolablePlayer victim)
+    { 
         var body = victim.cosmetics.currentBodySprite;
         if (body == null || body.Type != PlayerBodyTypes.Normal) return false;
 

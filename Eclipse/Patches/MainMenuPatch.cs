@@ -1,6 +1,4 @@
-using System.Linq;
 using Eclipse.Modules;
-using Eclipse.Options;
 using HarmonyLib;
 using UnityEngine;
 
@@ -11,11 +9,11 @@ public static class MainMenuPatch
 {
     private const string TownOfUsHarmonyId = "auavengers.tou.mira";
     
-    private static readonly string[] IgnoredButtons = ["AchievementsMenuButton"];
+    private const string AchievementsButtonName = "AchievementsMenuButton";
+    
     private static readonly Color BackgroundColor = new(0f, 0.5f, 0.8f, 1f);
-    internal static readonly Color ButtonColor = new(0f, 0.75f, 1.5f, 1f);
+    private static readonly Color ButtonColor = new(0f, 0.75f, 1.5f, 1f);
     private static readonly Color ButtonPanelColor = new(0f, 0.9f, 1.1f, 1f);
-    private static readonly Color BackgroundOnBlueColor = new(1f, 0.667f, 0.533f, 1f);
     private static readonly SpritePartSwap MenuParts = new("EclipseMenu");
 
     [HarmonyAfter(TownOfUsHarmonyId)]
@@ -25,7 +23,7 @@ public static class MainMenuPatch
         UiTextureSwap.Apply();
 
         var background = __instance.transform.Find("MainUI/AspectScaler/BackgroundTexture").GetComponent<SpriteRenderer>();
-        background.color = IsSwapped(background) ? BackgroundOnBlueColor : BackgroundColor;
+        background.color = UiTextureSwap.IsSwapped(background) ? Color.white : BackgroundColor;
 
         foreach (var button in __instance.GetComponentsInChildren<PassiveButton>())
         {
@@ -43,7 +41,7 @@ public static class MainMenuPatch
             MenuParts.Apply(renderer);
         }
 
-        Tint(__instance.mainButtons[0].transform.parent.parent.gameObject, ButtonPanelColor);
+        TintRenderer(__instance.mainButtons[0].transform.parent.parent.GetComponent<SpriteRenderer>(), ButtonPanelColor);
 
         var friendsButton = DestroyableSingleton<AccountManager>.Instance.accountTab.signInStatusComponent.friendsButton;
         TintButton(friendsButton.GetComponent<PassiveButton>());
@@ -61,15 +59,15 @@ public static class MainMenuPatch
 
     internal static void TintRenderer(SpriteRenderer? renderer)
     {
-        if (renderer != null && !IsSwapped(renderer))
-        {
-            renderer.material.color = ButtonColor;
-        }
+        TintRenderer(renderer, ButtonColor);
     }
 
-    private static bool IsSwapped(SpriteRenderer renderer)
+    private static void TintRenderer(SpriteRenderer? renderer, Color color)
     {
-        return renderer.sprite != null && UiTextureSwap.IsSwapped(renderer.sprite.texture);
+        if (renderer != null && !UiTextureSwap.IsSwapped(renderer))
+        {
+            renderer.material.color = color;
+        }
     }
     
     private static void TintGroup(GameObject group)
@@ -82,21 +80,20 @@ public static class MainMenuPatch
     
     private static void TintButton(PassiveButton button)
     {
-        if (IgnoredButtons.Contains(button.gameObject.name))
+        if (button.gameObject.name == AchievementsButtonName)
         {
             return;
         }
 
-        Tint(button.inactiveSprites, ButtonColor);
-        Tint(button.activeSprites, ButtonColor);
+        Tint(button.inactiveSprites);
+        Tint(button.activeSprites);
     }
 
-    private static void Tint(GameObject? target, Color color)
+    private static void Tint(GameObject? state)
     {
-        var renderer = target != null ? target.GetComponent<SpriteRenderer>() : null;
-        if (renderer != null && !IsSwapped(renderer))
+        if (state != null)
         {
-            renderer.material.color = color;
+            TintRenderer(state.GetComponent<SpriteRenderer>());
         }
     }
 }

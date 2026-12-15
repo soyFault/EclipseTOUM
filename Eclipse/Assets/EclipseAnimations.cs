@@ -5,7 +5,7 @@ namespace Eclipse.Assets;
 
 public static class EclipseAnimations
 {
-    // Clumsy (Torpe) 
+    // Clumsy (Torpe)
     // These are intentionally wrong bc I named them wrong at first and found it to be easier to just change it here instead of renaming lol
     public static LoadableAsset<AnimationClip> ClumsyFall1 { get; } =
         new LoadableBundleAsset<AnimationClip>("ClumsyFall2.anim", EclipseAssets.EcBundle);

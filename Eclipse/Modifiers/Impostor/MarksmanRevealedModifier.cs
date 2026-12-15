@@ -63,7 +63,6 @@ public sealed class MarksmanRevealedModifier : TimedModifier
     {
         base.OnDeath(reason);
         RemoveArrow();
-        _arrowTried = true;
         RemoveSelf();
     }
 

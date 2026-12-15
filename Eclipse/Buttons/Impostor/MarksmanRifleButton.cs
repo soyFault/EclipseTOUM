@@ -58,7 +58,7 @@ public sealed class MarksmanRifleButton : TownOfUsRoleButton<MarksmanRole>, IDis
     public override bool CanUse()
     {
         var role = Role;
-        if (role == null || role.Phase is MarksmanPhase.Reloading or MarksmanPhase.Aiming) return false;
+        if (role.Phase is MarksmanPhase.Reloading or MarksmanPhase.Aiming) return false;
 
         if (MarksmanRole.LimitedShots && role.ShotsLeft <= 0) return false;
 
@@ -68,7 +68,6 @@ public sealed class MarksmanRifleButton : TownOfUsRoleButton<MarksmanRole>, IDis
     protected override void OnClick()
     {
         var role = Role;
-        if (role == null) return;
 
         if (role.Phase == MarksmanPhase.Empty)
             role.StartReload();
@@ -81,7 +80,7 @@ public sealed class MarksmanRifleButton : TownOfUsRoleButton<MarksmanRole>, IDis
         if (role == null) return;
 
         var interrupted = MeetingHud.Instance != null || ExileController.Instance != null ||
-                          PlayerControl.LocalPlayer!.HasDied();
+                          PlayerControl.LocalPlayer.HasDied();
         if (role.Phase == MarksmanPhase.Reloading && !interrupted)
         {
             role.FinishReload();
@@ -112,9 +111,8 @@ public sealed class MarksmanRifleButton : TownOfUsRoleButton<MarksmanRole>, IDis
             OverrideSprite(Sprite.LoadAsset());
         }
 
-        var role = Role;
-        if (MarksmanRole.LimitedShots && role != null)
-            Button.SetUsesRemaining(role.ShotsLeft);
+        if (MarksmanRole.LimitedShots)
+            Button.SetUsesRemaining(Role.ShotsLeft);
         else
             Button.SetInfiniteUses();
     }

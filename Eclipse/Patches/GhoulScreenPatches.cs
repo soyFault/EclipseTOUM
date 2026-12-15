@@ -17,14 +17,14 @@ public static class GhoulScreenPatches
     [HarmonyPostfix]
     public static void UploadDataGameBeginPostfix(UploadDataGame __instance)
     {
-        if (__instance.Runner != null) GhoulScreenSwap.AttachTo(__instance.Runner.gameObject, true);
+        GhoulScreenSwap.AttachTo(__instance.Runner.gameObject, true);
     }
 
     [HarmonyPatch(typeof(ProcessDataMinigame), nameof(ProcessDataMinigame.Begin))]
     [HarmonyPostfix]
     public static void ProcessDataMinigameBeginPostfix(ProcessDataMinigame __instance)
     {
-        if (__instance.Runner != null) GhoulScreenSwap.AttachTo(__instance.Runner.gameObject, true);
+        GhoulScreenSwap.AttachTo(__instance.Runner.gameObject, true);
     }
 
     [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
@@ -43,14 +43,13 @@ public static class GhoulScreenPatches
         
         if (!DestroyableSingleton<ModManager>.InstanceExists) return;
 
-        var stamp = DestroyableSingleton<ModManager>.Instance.ModStamp;
-        if (stamp != null) GhoulScreenSwap.AttachTo(stamp.gameObject);
+        GhoulScreenSwap.AttachTo(DestroyableSingleton<ModManager>.Instance.ModStamp.gameObject);
     }
 
     [HarmonyPatch(typeof(HudManager), nameof(HudManager.ShowEmblem))]
     [HarmonyPrefix]
     public static void ShowEmblemPrefix(HudManager __instance)
     {
-        if (__instance.shhhEmblem != null) GhoulScreenSwap.AttachTo(__instance.shhhEmblem.gameObject);
+        GhoulScreenSwap.AttachTo(__instance.shhhEmblem.gameObject);
     }
 }

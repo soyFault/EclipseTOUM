@@ -11,7 +11,7 @@ public static class GhoulAppearance
 {
     public static bool LooksGhoul(PlayerControl? player)
     {
-        if (player == null || player.Data == null || player.MyPhysics == null) return false;
+        if (player == null || player.Data == null) return false;
 
         if (player.MyPhysics.bodyType != PlayerBodyTypes.Normal) return false;
 
@@ -36,7 +36,7 @@ public static class GhoulAppearance
     {
         foreach (var player in PlayerControl.AllPlayerControls)
         {
-            if (player == null || player.Data == null || player.Data.DefaultOutfit == null) continue;
+            if (player == null || player.Data == null) continue;
 
             if (player.Data.DefaultOutfit.ColorId == colorId) return player.HasModifier<GhoulModifier>();
         }

@@ -22,7 +22,6 @@ public sealed class UniversalModifierOptions : AbstractOptionGroup
             opt.Data.GetValueString(opt.Value));
     };
 
-
     private static readonly Action<float> _ghoulNotif = x =>
     {
         var optAmount = OptionGroupSingleton<UniversalModifierOptions>.Instance.GhoulAmount;

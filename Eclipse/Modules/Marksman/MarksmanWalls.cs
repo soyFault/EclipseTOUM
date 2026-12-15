@@ -16,12 +16,12 @@ public sealed class MarksmanWalls
         _isHidden = true;
 
         foreach (var door in Object.FindObjectsOfType<PlainDoor>())
-            if (door != null && door.shadowCollider != null)
+            if (door.shadowCollider != null)
                 _doorShadows[door.shadowCollider] = door;
 
         foreach (var collider in Object.FindObjectsOfType<Collider2D>(true))
         {
-            if (collider == null || collider.isTrigger || !IsShadowLayer(collider.gameObject.layer)) continue;
+            if (collider.isTrigger || !IsShadowLayer(collider.gameObject.layer)) continue;
 
             _hidden.Add((collider, collider.enabled));
             collider.enabled = false;

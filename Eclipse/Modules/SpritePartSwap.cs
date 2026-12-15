@@ -28,11 +28,6 @@ public sealed class SpritePartSwap
         return sprite != null && _ownSprites.Contains(sprite.Pointer);
     }
 
-    public bool Has(Sprite? gameSprite)
-    {
-        return gameSprite != null && GetVersion(gameSprite) != null;
-    }
-
     public bool Apply(SpriteRenderer renderer)
     {
         var current = renderer.sprite;
@@ -50,9 +45,8 @@ public sealed class SpritePartSwap
         var key = gameSprite.Pointer;
         if (!_cache.TryGetValue(key, out var sprite))
         {
-            var texture = gameSprite.texture;
-            var name = texture == null ? null : texture.name + Separator + gameSprite.name;
-            sprite = name != null && Load().TryGetValue(name, out var found) ? found : null;
+            var name = gameSprite.texture.name + Separator + gameSprite.name;
+            sprite = Load().TryGetValue(name, out var found) ? found : null;
             _cache[key] = sprite;
         }
 
@@ -80,7 +74,7 @@ public sealed class SpritePartSwap
                     if (sprite == null) continue;
 
                     sprite.hideFlags |= HideFlags.DontUnloadUnusedAsset;
-                    if (sprite.texture != null) sprite.texture.hideFlags |= HideFlags.DontUnloadUnusedAsset;
+                    sprite.texture.hideFlags |= HideFlags.DontUnloadUnusedAsset;
 
                     if (!_byName.TryAdd(sprite.name, sprite)) continue;
 
