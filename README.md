@@ -86,7 +86,7 @@ A client-side [Among Us](https://store.steampowered.com/app/945360/Among_Us) mod
 ## Asset Credits
 
 - [Fault](https://github.com/soyFault) - All assets that are not specified below
-- [DaMaNi](https://github.com/D4MaNI69/) - Clumsy icon
+- [DaMaNi](https://github.com/D4MaNI69/) - Clumsy icon, Marksman Shoot button.
 - [Town of Us: Mira](https://github.com/AU-Avengers/TOU-Mira) - Role and modifier icon placeholders.
 
 # License
