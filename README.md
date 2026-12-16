@@ -14,6 +14,8 @@
 
 A client-side [Among Us](https://store.steampowered.com/app/945360/Among_Us) mod that adds new features on top of [Town of Us: Mira](https://github.com/AU-Avengers/TOU-Mira).
 
+For support, join the discord: https://discord.gg/SQx2NtH57Z
+
 -----------------------
 # Contents
 
