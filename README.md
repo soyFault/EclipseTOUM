@@ -68,6 +68,7 @@ A client-side [Among Us](https://store.steampowered.com/app/945360/Among_Us) mod
 - New Animations
 - Full Localization to both English and Spanish
 -----------------------
+
 # Contributions & Credits
 
 [MiraAPI](https://github.com/All-Of-Us-Mods/MiraAPI): Mod framework and API\
