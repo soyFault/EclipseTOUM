@@ -54,7 +54,14 @@ public sealed class GhoulModifier : UniversalGameModifier, IWikiDiscoverable
     public override void OnActivate()
     {
         base.OnActivate();
+        GhoulAppearance.SetGhoul(Player, true);
 
         foreach (var player in PlayerControl.AllPlayerControls) GhoulBody.AttachTo(player);
+    }
+
+    public override void OnDeactivate()
+    {
+        base.OnDeactivate();
+        GhoulAppearance.SetGhoul(Player, false);
     }
 }

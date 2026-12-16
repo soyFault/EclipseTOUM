@@ -16,6 +16,8 @@ public sealed class SpritePartSwap
 
     private readonly HashSet<IntPtr> _ownSprites = new();
 
+    private readonly List<Sprite> _seen = new();
+
     private Dictionary<string, Sprite>? _byName;
 
     public SpritePartSwap(params string[] groups)
@@ -25,16 +27,16 @@ public sealed class SpritePartSwap
 
     public bool IsOwn(Sprite? sprite)
     {
-        return sprite != null && _ownSprites.Contains(sprite.Pointer);
+        return sprite is not null && _ownSprites.Contains(sprite.Pointer);
     }
 
     public bool Apply(SpriteRenderer renderer)
     {
         var current = renderer.sprite;
-        if (current == null || IsOwn(current)) return false;
+        if (current is null || IsOwn(current)) return false;
 
         var own = GetVersion(current);
-        if (own == null) return false;
+        if (own is null) return false;
 
         renderer.sprite = own;
         return true;
@@ -48,6 +50,7 @@ public sealed class SpritePartSwap
             var name = gameSprite.texture.name + Separator + gameSprite.name;
             sprite = Load().TryGetValue(name, out var found) ? found : null;
             _cache[key] = sprite;
+            _seen.Add(gameSprite);
         }
 
         return sprite;

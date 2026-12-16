@@ -6,6 +6,8 @@ namespace Eclipse.Patches;
 [HarmonyPatch]
 public static class GhoulScreenPatches
 {
+    private static Minigame? _lastMinigame;
+
     [HarmonyPatch(typeof(Minigame), nameof(Minigame.Begin))]
     [HarmonyPostfix]
     public static void MinigameBeginPostfix(Minigame __instance)
@@ -31,14 +33,23 @@ public static class GhoulScreenPatches
     [HarmonyPostfix]
     public static void HudManagerUpdatePostfix()
     {
+        if (!GhoulAppearance.AnyGhoul) return;
+
         var minigame = Minigame.Instance;
-        if (minigame != null) GhoulScreenSwap.AttachTo(minigame.gameObject);
+        if (ReferenceEquals(minigame, _lastMinigame)) return;
+
+        _lastMinigame = minigame;
+        if (minigame is null || minigame.m_CachedPtr == IntPtr.Zero) return;
+
+        GhoulScreenSwap.AttachTo(minigame.gameObject);
     }
 
     [HarmonyPatch(typeof(HudManager), nameof(HudManager.Start))]
     [HarmonyPostfix]
     public static void HudManagerStartPostfix(HudManager __instance)
     {
+        GhoulAppearance.Reset();
+        _lastMinigame = null;
         GhoulScreenSwap.AttachTo(__instance.gameObject);
         
         if (!DestroyableSingleton<ModManager>.InstanceExists) return;

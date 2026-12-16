@@ -1,5 +1,4 @@
 using Il2CppInterop.Runtime.Attributes;
-using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using Reactor.Utilities.Attributes;
 using UnityEngine;
 
@@ -14,21 +13,23 @@ public sealed class GhoulKillRay(IntPtr cppPtr) : MonoBehaviour(cppPtr)
 
     private static readonly SpritePartSwap Parts = new("GhoulSprites");
 
-    [HideFromIl2Cpp] private OverlayKillAnimation Overlay { get; set; } = null!;
+    private static readonly Dictionary<IntPtr, bool> RaySprites = new();
 
-    [HideFromIl2Cpp] private Il2CppArrayBase<SpriteRenderer>? Renderers { get; set; }
+    [HideFromIl2Cpp] private CosmeticsLayer VictimCosmetics { get; set; } = null!;
+
+    [HideFromIl2Cpp] private PlayerBodySprite? VictimBody { get; set; }
+
+    [HideFromIl2Cpp] private SpriteRenderer[]? Renderers { get; set; }
 
     public void LateUpdate()
     {
-        if (!VictimLooksGhoul(Overlay.victimParts)) return;
+        if (!VictimLooksGhoul()) return;
 
-        Renderers ??= GetComponentsInChildren<SpriteRenderer>(true);
+        Renderers ??= GetComponentsInChildren<SpriteRenderer>(true).ToArray();
         foreach (var renderer in Renderers)
         {
-            if (renderer == null) continue;
-
             var sprite = renderer.sprite;
-            if (sprite != null && sprite.name.StartsWith(RaySpritePrefix, StringComparison.Ordinal)) Parts.Apply(renderer);
+            if (sprite is not null && IsRaySprite(sprite)) Parts.Apply(renderer);
         }
     }
 
@@ -39,16 +40,29 @@ public sealed class GhoulKillRay(IntPtr cppPtr) : MonoBehaviour(cppPtr)
         var component = overlay.GetComponent<GhoulKillRay>();
         if (component == null) component = overlay.gameObject.AddComponent<GhoulKillRay>();
 
-        component.Overlay = overlay;
+        component.VictimCosmetics = overlay.victimParts.cosmetics;
         component.Renderers = null;
     }
 
     [HideFromIl2Cpp]
-    private static bool VictimLooksGhoul(PoolablePlayer victim)
-    { 
-        var body = victim.cosmetics.currentBodySprite;
-        if (body == null || body.Type != PlayerBodyTypes.Normal) return false;
+    private bool VictimLooksGhoul()
+    {
+        if (!GhoulAppearance.IsGhoulColor(VictimCosmetics.bodyMatProperties.ColorId)) return false;
 
-        return GhoulAppearance.IsGhoulColor(victim.cosmetics.bodyMatProperties.ColorId);
+        VictimBody = VictimCosmetics.currentBodySprite;
+        return VictimBody != null && VictimBody.Type == PlayerBodyTypes.Normal;
+    }
+
+    [HideFromIl2Cpp]
+    private static bool IsRaySprite(Sprite sprite)
+    {
+        var pointer = sprite.Pointer;
+        if (!RaySprites.TryGetValue(pointer, out var isRay))
+        {
+            isRay = sprite.name.StartsWith(RaySpritePrefix, StringComparison.Ordinal);
+            RaySprites[pointer] = isRay;
+        }
+
+        return isRay;
     }
 }
