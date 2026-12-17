@@ -1,6 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
     <!-- Textos Generales -->
+<!-- Opciones de Mapa-->
+    <string name="Eclipse.Options.Menu.Maps">Better Maps / Expansiones</string>
+    <string name="Eclipse.Options.ExpandedSkeld">The Skeld</string>
+    <string name="Eclipse.Option.ExpandedSkeld.Enabled">Skeld ampliado</string>
+    <string name="Eclipse.Option.ExpandedSkeld.Kitchen">Cocina</string>
+    <string name="Eclipse.Option.ExpandedSkeld.Bathrooms">Baños</string>
+    <string name="Eclipse.Option.ExpandedSkeld.Greenhouse">Vivero</string>
 
     <!-- Colores de Jugador -->
     <string name="Halloween">Halloween</string>

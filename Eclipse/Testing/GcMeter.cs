@@ -1,4 +1,4 @@
-/* This is for testing only. To check if I'm imploding the garbage collector lol
+/*
 using HarmonyLib;
 using Reactor.Utilities.Attributes;
 using TMPro;
@@ -95,5 +95,5 @@ public sealed class GcMeter(IntPtr cppPtr) : MonoBehaviour(cppPtr)
             copy.SetActive(true);
         }
     }
-} 
+}
 */

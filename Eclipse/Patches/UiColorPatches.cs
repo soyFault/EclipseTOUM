@@ -1,3 +1,4 @@
+using AmongUs.QuickChat;
 using HarmonyLib;
 using UnityEngine;
 
@@ -117,6 +118,72 @@ public static class UiColorPatches
         {
             MainMenuPatch.TintRenderer(scrollbar.graphic);
         }
+    }
+
+    [HarmonyPatch(typeof(GameOptionButton), nameof(GameOptionButton.ReceiveMouseOver))]
+    [HarmonyPatch(typeof(GameOptionButton), nameof(GameOptionButton.ReceiveClickDown))]
+    [HarmonyPrefix]
+    public static void GameOptionButtonPrefix(GameOptionButton __instance)
+    {
+        __instance.interactableHoveredColor = ToBlue(__instance.interactableHoveredColor);
+        __instance.interactableClickColor = ToBlue(__instance.interactableClickColor);
+        __instance.uninteractableHoveredColor = ToBlue(__instance.uninteractableHoveredColor);
+        __instance.uninteractableClickColor = ToBlue(__instance.uninteractableClickColor);
+    }
+
+    [HarmonyPatch(typeof(ToggleOption), nameof(ToggleOption.Initialize))]
+    [HarmonyPostfix]
+    public static void ToggleOptionInitializePostfix(ToggleOption __instance)
+    {
+        var check = __instance.CheckMark;
+        check.color = ToBlue(check.color);
+
+        var box = check.transform.parent.Find("ActiveSprite");
+        if (box == null) return;
+
+        var boxRenderer = box.GetComponent<SpriteRenderer>();
+        boxRenderer.color = ToBlue(boxRenderer.color);
+    }
+
+    [HarmonyPatch(typeof(AbstractQuickChatMenuPhrasesPageButton), nameof(AbstractQuickChatMenuPhrasesPageButton.Setup))]
+    [HarmonyPostfix]
+    public static void QuickChatButtonSetupPostfix(AbstractQuickChatMenuPhrasesPageButton __instance)
+    {
+        foreach (var renderer in __instance.GetComponentsInChildren<SpriteRenderer>(true))
+        {
+            renderer.color = ToBlue(renderer.color);
+        }
+
+        foreach (var rollover in __instance.GetComponentsInChildren<ButtonRolloverHandler>(true))
+        {
+            rollover.OverColor = ToBlue(rollover.OverColor);
+            rollover.OutColor = ToBlue(rollover.OutColor);
+            rollover.UnselectedColor = ToBlue(rollover.UnselectedColor);
+        }
+    }
+
+    [HarmonyPatch(typeof(MiraAPI.Utilities.Helpers), nameof(MiraAPI.Utilities.Helpers.GetOptionsText))]
+    [HarmonyPostfix]
+    public static void GetOptionsTextPostfix(ref string __result)
+    {
+        __result = __result.Replace("#29D7B5", "#00AFFF", StringComparison.Ordinal);
+    }
+
+    private static Color ToBlue(Color color)
+    {
+        Color.RGBToHSV(color, out var hue, out var saturation, out var value);
+        var degrees = hue * 360f;
+        if (degrees is < 150f or > 192f || saturation < 0.1f)
+        {
+            return color;
+        }
+
+        var paleness = Mathf.Clamp01((0.35f - saturation) / 0.1f);
+        var newSaturation = Mathf.Lerp(1f, Mathf.Min(1f, saturation * 1.22f), paleness);
+        var newValue = Mathf.Lerp(Mathf.Min(1f, value * 1.45f), value, paleness);
+        var blue = Color.HSVToRGB((199f + degrees - 169f) / 360f, newSaturation, newValue);
+        blue.a = color.a;
+        return blue;
     }
 
     private static void TintStates(Transform button, params string[] states)

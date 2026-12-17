@@ -3,6 +3,7 @@ using Eclipse.Assets;
 using HarmonyLib;
 using Il2CppInterop.Runtime;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
+using MiraAPI.Utilities.Assets;
 using UnityEngine;
 
 namespace Eclipse.Patches;
@@ -26,6 +27,15 @@ public static class UiTextureSwap
     public static void HudManagerStartPostfix()
     {
         Apply();
+    }
+
+    [HarmonyPatch(typeof(SpriteTools), nameof(SpriteTools.LoadTextureFromResourcePath))]
+    [HarmonyPostfix]
+    public static void LoadTextureFromResourcePathPostfix(Texture2D __result)
+    {
+        if (!GetRegions().TryGetValue(__result.name, out var pieces)) return;
+
+        __result.name += Compose(__result, __result.name, pieces) ? SwappedMark : SkippedMark;
     }
 
     public static void Apply()
@@ -57,6 +67,10 @@ public static class UiTextureSwap
 
     private static bool Compose(Texture2D target, string name, List<Sprite> pieces)
     {
+        if (target.isReadable) return Paint(target, name, pieces);
+
+        if (target.format == TextureFormat.BC7) return CopyBlocks(target, name, pieces);
+
         if (target.format != TextureFormat.DXT5 && target.format != TextureFormat.RGBA32)
         {
             Warning($"UiTextureSwap: '{target.name}' is {target.format}. Keeping the original.");
@@ -83,6 +97,81 @@ public static class UiTextureSwap
         return true;
     }
 
+    private static bool Paint(Texture2D target, string name, List<Sprite> pieces)
+    {
+        var page = pieces[0].texture;
+        var temporary = RenderTexture.GetTemporary(page.width, page.height, 0, RenderTextureFormat.ARGB32);
+        Graphics.Blit(page, temporary);
+        var previous = RenderTexture.active;
+        RenderTexture.active = temporary;
+
+        var pixels = target.GetPixels32();
+        var width = target.width;
+        foreach (var piece in pieces)
+        {
+            var (x, y, rect) = Place(piece, name, target);
+            if (x < 0) continue;
+
+            var pieceWidth = (int)rect.width;
+            var pieceHeight = (int)rect.height;
+            var region = new Texture2D(pieceWidth, pieceHeight, TextureFormat.RGBA32, false);
+            region.ReadPixels(new Rect(rect.x, rect.y, pieceWidth, pieceHeight), 0, 0);
+            var piecePixels = region.GetPixels32();
+            UnityEngine.Object.Destroy(region);
+
+            for (var row = 0; row < pieceHeight; row++)
+            {
+                var to = (y + row) * width + x;
+                for (var column = 0; column < pieceWidth; column++)
+                {
+                    var pixel = piecePixels[row * pieceWidth + column];
+                    if (pixel.a > 8 || pixels[to + column].a <= 8) pixels[to + column] = pixel;
+                }
+            }
+        }
+
+        RenderTexture.active = previous;
+        RenderTexture.ReleaseTemporary(temporary);
+
+        target.SetPixels32(pixels);
+        target.Apply(false);
+        return true;
+    }
+
+    private static bool CopyBlocks(Texture2D target, string name, List<Sprite> pieces)
+    {
+        var page = pieces[0].texture;
+        if (page.format != target.format)
+        {
+            Warning($"UiTextureSwap: '{target.name}' is {target.format}, '{SheetName}' is {page.format}. " +
+                    "Keeping the original.");
+            return false;
+        }
+
+        foreach (var piece in pieces)
+        {
+            var (x, y, rect) = Place(piece, name, target);
+            if (x < 0) continue;
+
+            Graphics.CopyTexture(page, 0, 0, (int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height,
+                target, 0, 0, x, y);
+        }
+
+        return true;
+    }
+
+    private static (int X, int Y, Rect Rect) Place(Sprite piece, string name, Texture2D target)
+    {
+        var where = piece.name[(name.Length + 2)..].Split('_');
+        var x = int.Parse(where[0], CultureInfo.InvariantCulture);
+        var y = int.Parse(where[1], CultureInfo.InvariantCulture);
+        var rect = piece.rect;
+        if (x + (int)rect.width <= target.width && y + (int)rect.height <= target.height) return (x, y, rect);
+
+        Warning($"UiTextureSwap: '{piece.name}' does not fit in '{target.name}'.");
+        return (-1, -1, rect);
+    }
+
     private static Texture2D Build(Texture2D target, string name, List<Sprite> pieces)
     {
         var page = pieces[0].texture;
@@ -99,18 +188,11 @@ public static class UiTextureSwap
 
         foreach (var piece in pieces)
         {
-            var where = piece.name[(name.Length + 2)..].Split('_');
-            var x = int.Parse(where[0], CultureInfo.InvariantCulture);
-            var y = int.Parse(where[1], CultureInfo.InvariantCulture);
-            var rect = piece.textureRect;
+            var (x, y, rect) = Place(piece, name, target);
+            if (x < 0) continue;
+
             var pieceWidth = (int)rect.width;
             var pieceHeight = (int)rect.height;
-            if (x + pieceWidth > width || y + pieceHeight > target.height)
-            {
-                Warning($"UiTextureSwap: '{piece.name}' does not fit in '{target.name}'.");
-                continue;
-            }
-
             for (var row = 0; row < pieceHeight; row++)
             {
                 var from = ((int)rect.y + row) * page.width + (int)rect.x;
