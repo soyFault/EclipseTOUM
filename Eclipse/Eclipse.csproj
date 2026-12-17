@@ -4,7 +4,7 @@
         <LangVersion>latest</LangVersion>
         <DebugType>embedded</DebugType>
 
-        <VersionPrefix>0.1.0</VersionPrefix>
+        <VersionPrefix>0.1.2</VersionPrefix>
         <VersionSuffix>dev</VersionSuffix>
         <RootNamespace>Eclipse</RootNamespace>
         <Description>Makes Town of Us more wacky and artistic</Description>
