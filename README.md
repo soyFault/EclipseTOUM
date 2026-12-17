@@ -14,6 +14,8 @@
 
 A client-side [Among Us](https://store.steampowered.com/app/945360/Among_Us) mod that adds new features on top of [Town of Us: Mira](https://github.com/AU-Avengers/TOU-Mira).
 
+For support, join the discord: https://discord.gg/SQx2NtH57Z
+
 -----------------------
 # Contents
 
@@ -68,6 +70,7 @@ A client-side [Among Us](https://store.steampowered.com/app/945360/Among_Us) mod
 - New Animations
 - Full Localization to both English and Spanish
 -----------------------
+
 # Contributions & Credits
 
 [MiraAPI](https://github.com/All-Of-Us-Mods/MiraAPI): Mod framework and API\
@@ -81,11 +84,11 @@ A client-side [Among Us](https://store.steampowered.com/app/945360/Among_Us) mod
 
 ## Code Contributors
 
-[Fault](https://github.com/soyFault) - Everything not specified below
+[Fault](https://github.com/soyFault) - Everything not specified below.
 
 ## Asset Credits
 
-- [Fault](https://github.com/soyFault) - All assets that are not specified below
+- [Fault](https://github.com/soyFault) - All assets that are not specified below.
 - [DaMaNi](https://github.com/D4MaNI69/) - Clumsy icon, Marksman Shoot button.
 - [Town of Us: Mira](https://github.com/AU-Avengers/TOU-Mira) - Role and modifier icon placeholders.
 

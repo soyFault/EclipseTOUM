@@ -7,20 +7,24 @@ namespace Eclipse.Modules.Ghoul;
 [RegisterInIl2Cpp]
 public sealed class GhoulMeetingSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
 {
-    private const float RefreshInterval = 0.5f;
     private static readonly SpritePartSwap Parts = new("GhoulTOUM");
 
-    private float _nextRefresh;
-    private int _lastChildCount = -1;
+    private int _hierarchyCount = -1;
     private bool _wasGhoul;
+    private List<SpriteRenderer> _renderers = new();
+    private List<SpriteRenderer> _next = new();
 
-    [HideFromIl2Cpp] private PlayerVoteArea Area { get; set; } = null!;
-    [HideFromIl2Cpp] private List<SpriteRenderer> Renderers { get; } = new();
+    [HideFromIl2Cpp] private Il2CppSystem.Collections.Generic.List<SpriteRenderer> Found { get; } = new();
+
+    [HideFromIl2Cpp] private PlayerControl? Owner { get; set; }
+
+    [HideFromIl2Cpp] private PlayerPhysics OwnerPhysics { get; set; } = null!;
+
     [HideFromIl2Cpp] private Dictionary<IntPtr, Sprite> Originals { get; } = new();
 
     public void LateUpdate()
     {
-        if (!GhoulAppearance.LooksGhoul(GetOwner(Area)))
+        if (Owner is null || Owner.m_CachedPtr == IntPtr.Zero || !GhoulAppearance.LooksGhoul(Owner, OwnerPhysics))
         {
             if (_wasGhoul) RestoreAll();
 
@@ -29,20 +33,19 @@ public sealed class GhoulMeetingSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
 
         _wasGhoul = true;
 
-        if (NeedsRefresh())
+        var hierarchyCount = transform.hierarchyCount;
+        if (hierarchyCount != _hierarchyCount)
         {
-            _nextRefresh = Time.unscaledTime + RefreshInterval;
-            _lastChildCount = transform.childCount;
-            Renderers.Clear();
-            foreach (var renderer in GetComponentsInChildren<SpriteRenderer>(true)) Renderers.Add(renderer);
+            _hierarchyCount = hierarchyCount;
+            Refresh();
         }
 
-        foreach (var renderer in Renderers)
+        foreach (var renderer in _renderers)
         {
-            if (renderer == null) continue;
+            if (renderer.m_CachedPtr == IntPtr.Zero) continue;
 
             var current = renderer.sprite;
-            if (Parts.Apply(renderer) && current != null) Originals[renderer.Pointer] = current;
+            if (Parts.Apply(renderer) && current is not null) Originals[renderer.Pointer] = current;
         }
     }
 
@@ -50,37 +53,39 @@ public sealed class GhoulMeetingSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
     {
         if (_wasGhoul) RestoreAll();
     }
-    
+
     public static GhoulMeetingSwap AttachTo(PlayerVoteArea area)
     {
         var component = area.GetComponent<GhoulMeetingSwap>();
         if (component == null) component = area.gameObject.AddComponent<GhoulMeetingSwap>();
 
-        component.Area = area;
+        var data = GameData.Instance.GetPlayerById(area.PlayerId);
+        var owner = data == null ? null : data.Object;
+        component.Owner = owner;
+        if (owner != null) component.OwnerPhysics = owner.MyPhysics;
+
         return component;
     }
 
     [HideFromIl2Cpp]
-    private static PlayerControl? GetOwner(PlayerVoteArea area)
+    private void Refresh()
     {
-        var data = GameData.Instance.GetPlayerById(area.PlayerId);
-        return data == null ? null : data.Object;
-    }
-    
-    [HideFromIl2Cpp]
-    private bool NeedsRefresh()
-    {
-        return transform.childCount != _lastChildCount || Time.unscaledTime >= _nextRefresh
-               || Renderers.Exists(renderer => renderer == null);
+        GetComponentsInChildren(true, Found);
+        _next.Clear();
+        var count = Found.Count;
+        for (var i = 0; i < count; i++) _next.Add(Found[i]);
+
+        (_renderers, _next) = (_next, _renderers);
+        _next.Clear();
     }
 
     [HideFromIl2Cpp]
     private void RestoreAll()
     {
         _wasGhoul = false;
-        foreach (var renderer in Renderers)
+        foreach (var renderer in _renderers)
             if (renderer != null && Parts.IsOwn(renderer.sprite) &&
-                Originals.TryGetValue(renderer.Pointer, out var original) && original != null)
+                Originals.TryGetValue(renderer.Pointer, out var original))
                 renderer.sprite = original;
 
         Originals.Clear();
