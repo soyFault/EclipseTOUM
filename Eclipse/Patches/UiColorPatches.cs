@@ -39,10 +39,7 @@ public static class UiColorPatches
         foreach (var renderer in __instance.GetComponentsInChildren<SpriteRenderer>(true))
         {
             var isRegionList = renderer.name == "Background" && renderer.transform.parent.name == "ServerDropdown";
-            if (renderer.name is "Check" or "UI_Scrollbar" || isRegionList)
-            {
-                TintRenderer(renderer);
-            }
+            if (renderer.name is "Check" or "UI_Scrollbar" || isRegionList) TintRenderer(renderer);
         }
     }
 
@@ -55,14 +52,10 @@ public static class UiColorPatches
             foreach (var state in new[] { "Selected", "SelectedInactive", "Hover" })
             {
                 var child = mapButton.transform.Find(state);
+                if (child == null) continue;
 
                 TintRenderer(child.GetComponent<SpriteRenderer>());
-
-                var check = child.Find("Check");
-                if (check != null)
-                {
-                    TintRenderer(check.GetComponent<SpriteRenderer>());
-                }
+                TintRenderer(FindRenderer(child, "Check"));
             }
         }
     }
@@ -73,10 +66,7 @@ public static class UiColorPatches
     {
         foreach (var renderer in __instance.GetComponentsInChildren<SpriteRenderer>(true))
         {
-            if (renderer.name == "Check")
-            {
-                TintRenderer(renderer);
-            }
+            if (renderer.name == "Check") TintRenderer(renderer);
         }
     }
 
@@ -84,6 +74,9 @@ public static class UiColorPatches
     [HarmonyPostfix]
     public static void GameStartManagerStartPostfix(GameStartManager __instance)
     {
+        TintedScrollbars.Clear();
+        TintedOptionButtons.Clear();
+
         UiTextureSwap.Apply();
 
         var start = __instance.StartButton.transform;
@@ -116,12 +109,9 @@ public static class UiColorPatches
 
     private static void TintScrollbar(Scrollbar? scrollbar)
     {
-        if (scrollbar != null && TintedScrollbars.Add(scrollbar.GetInstanceID()))
-        {
-            TintRenderer(scrollbar.graphic);
-        }
+        if (scrollbar != null && TintedScrollbars.Add(scrollbar.GetInstanceID())) TintRenderer(scrollbar.graphic);
     }
-    
+
     private static readonly HashSet<int> TintedOptionButtons = new();
 
     [HarmonyPatch(typeof(GameOptionButton), nameof(GameOptionButton.ReceiveMouseOver))]
@@ -180,10 +170,7 @@ public static class UiColorPatches
         foreach (var state in states)
         {
             var child = button.Find(state);
-            if (child == null)
-            {
-                continue;
-            }
+            if (child == null) continue;
 
             TintRenderer(child.GetComponent<SpriteRenderer>());
             TintShine(child);
@@ -193,9 +180,12 @@ public static class UiColorPatches
     private static void TintShine(Transform state)
     {
         var shine = state.Find("Shine");
-        if (shine != null)
-        {
-            shine.GetComponent<SpriteRenderer>().material.color = ShineColor;
-        }
+        if (shine != null) shine.GetComponent<SpriteRenderer>().material.color = ShineColor;
+    }
+    
+    private static SpriteRenderer? FindRenderer(Transform parent, string name)
+    {
+        var child = parent.Find(name);
+        return child != null ? child.GetComponent<SpriteRenderer>() : null;
     }
 }

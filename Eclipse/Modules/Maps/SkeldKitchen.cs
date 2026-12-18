@@ -37,7 +37,7 @@ public static class SkeldKitchen
         _prefab = EclipseAssets.EcBundle.LoadAsset<GameObject>(PrefabName);
         if (_prefab == null)
         {
-            Warning($"SkeldKitchen: the bundle doesn't have '{PrefabName}'. Skeld stays vanilla.");
+            Warning($"SkeldKitchen: missing prefab '{PrefabName}'");
             return null;
         }
 
@@ -51,14 +51,12 @@ public static class SkeldKitchen
         var source = ground != null ? ground.GetComponent<SpriteRenderer>() : null;
         if (source == null)
         {
-            Warning("SkeldKitchen: 'Cafeteria/Ground' not found. Shadows won't darken the kitchen.");
+            Warning($"SkeldKitchen: missing {CafeteriaGroundObject}");
             return;
         }
 
         foreach (var renderer in kitchen.GetComponentsInChildren<SpriteRenderer>(true))
-        {
             renderer.sharedMaterial = source.sharedMaterial;
-        }
     }
 
     private static void AddRoom(ShipStatus ship, Transform kitchen)
@@ -67,7 +65,7 @@ public static class SkeldKitchen
         var area = kitchen.Find(AreaObject);
         if (roomTransform == null || area == null)
         {
-            Warning("SkeldKitchen: the prefab is missing 'Sala' or 'Sala/Area'. No room name.");
+            Warning($"SkeldKitchen: missing {AreaObject}");
             return;
         }
 
@@ -85,13 +83,11 @@ public static class SkeldKitchen
         var hallway = ship.transform.Find(HallwayObject);
         if (hallway == null)
         {
-            Warning("SkeldKitchen: 'NorthHallway' not found. The kitchen entrance stays closed.");
+            Warning($"SkeldKitchen: missing {HallwayObject}");
             return;
         }
 
         foreach (var edge in hallway.GetComponents<EdgeCollider2D>())
-        {
             if (edge.pointCount == 2) edge.enabled = false;
-        }
     }
 }

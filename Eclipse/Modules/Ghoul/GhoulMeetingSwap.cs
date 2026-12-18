@@ -5,53 +5,23 @@ using UnityEngine;
 namespace Eclipse.Modules.Ghoul;
 
 [RegisterInIl2Cpp]
-public sealed class GhoulMeetingSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
+
+public sealed class GhoulMeetingSwap(IntPtr cppPtr) : GhoulSwapBase(cppPtr)
 {
     private static readonly SpritePartSwap Parts = new("GhoulTOUM");
-
-    private int _hierarchyCount = -1;
-    private bool _wasGhoul;
-    private readonly List<SpriteRenderer> _renderers = new();
-
-    [HideFromIl2Cpp] private Il2CppSystem.Collections.Generic.List<SpriteRenderer> Found { get; } = new();
 
     [HideFromIl2Cpp] private PlayerControl? Owner { get; set; }
 
     [HideFromIl2Cpp] private PlayerPhysics OwnerPhysics { get; set; } = null!;
 
-    [HideFromIl2Cpp] private Dictionary<IntPtr, Sprite> Originals { get; } = new();
-
     public void LateUpdate()
     {
-        if (!Owner.IsAlive() || !GhoulAppearance.LooksGhoul(Owner, OwnerPhysics))
-        {
-            if (_wasGhoul) RestoreAll();
-
-            return;
-        }
-
-        _wasGhoul = true;
-
-        var hierarchyCount = transform.hierarchyCount;
-        if (hierarchyCount != _hierarchyCount)
-        {
-            _hierarchyCount = hierarchyCount;
-            Refresh();
-        }
-
-        foreach (var renderer in _renderers)
-        {
-            if (!renderer.IsAlive()) continue;
-
-            var current = renderer.sprite;
-
-            if (Parts.Apply(renderer) && current.IsAlive()) Originals[renderer.Pointer] = current;
-        }
+        Tick();
     }
 
     public void OnDisable()
     {
-        if (_wasGhoul) RestoreAll();
+        Stop();
     }
 
     public static GhoulMeetingSwap AttachTo(PlayerVoteArea area)
@@ -68,23 +38,21 @@ public sealed class GhoulMeetingSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
     }
 
     [HideFromIl2Cpp]
-    private void Refresh()
+    protected override bool ShouldLookGhoul()
     {
-        GetComponentsInChildren(true, Found);
-        _renderers.Clear();
-        var count = Found.Count;
-        for (var i = 0; i < count; i++) _renderers.Add(Found[i]);
+        return Owner.IsAlive() && GhoulAppearance.LooksGhoul(Owner, OwnerPhysics);
     }
 
     [HideFromIl2Cpp]
-    private void RestoreAll()
+    protected override bool ApplyGhoul(SpriteRenderer renderer)
     {
-        _wasGhoul = false;
-        foreach (var renderer in _renderers)
-            if (renderer != null && Parts.IsOwn(renderer.sprite) &&
-                Originals.TryGetValue(renderer.Pointer, out var original))
-                renderer.sprite = original;
-
-        Originals.Clear();
+        return Parts.Apply(renderer);
     }
+
+    [HideFromIl2Cpp]
+    protected override bool IsOwn(Sprite? sprite)
+    {
+        return Parts.IsOwn(sprite);
+    }
+
 }

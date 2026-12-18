@@ -55,7 +55,6 @@ public static class MainMenuPatch
             TintRenderer(rollover.Target2);
         }
     }
-    
 
     private static void TintGroup(GameObject group)
     {
@@ -67,10 +66,7 @@ public static class MainMenuPatch
 
     private static void TintButton(PassiveButton button)
     {
-        if (button.gameObject.name == AchievementsButtonName)
-        {
-            return;
-        }
+        if (button.gameObject.name == AchievementsButtonName) return;
 
         Tint(button.inactiveSprites);
         Tint(button.activeSprites);
@@ -78,9 +74,6 @@ public static class MainMenuPatch
 
     private static void Tint(GameObject? state)
     {
-        if (state != null)
-        {
-            TintRenderer(state.GetComponent<SpriteRenderer>());
-        }
+        if (state != null) TintRenderer(state.GetComponent<SpriteRenderer>());
     }
 }
