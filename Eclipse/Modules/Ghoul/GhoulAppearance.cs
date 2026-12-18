@@ -1,3 +1,4 @@
+using Eclipse.Modules;
 using MiraAPI.GameOptions;
 using TownOfUs.Options.Maps;
 using TownOfUs.Utilities.Appearances;
@@ -35,13 +36,14 @@ public static class GhoulAppearance
 
     public static bool IsGhoul(byte playerId)
     {
-        return Ghouls.TryGetValue(playerId, out var ghoul) && ghoul.Player.m_CachedPtr != IntPtr.Zero;
+        return Ghouls.TryGetValue(playerId, out var ghoul) && ghoul.Player.IsAlive();
     }
 
     public static bool IsGhoulColor(int colorId)
     {
         foreach (var ghoul in Ghouls.Values)
-            if (ghoul.ColorId == colorId && ghoul.Player.m_CachedPtr != IntPtr.Zero) return true;
+
+            if (ghoul.ColorId == colorId && ghoul.Player.IsAlive()) return true;
 
         return false;
     }
@@ -58,7 +60,8 @@ public static class GhoulAppearance
         if (Ghouls.Count == 0) return false;
 
         var looksLike = player.PlayerId;
-        if (Disguises.TryGetValue(looksLike, out var target) && target.m_CachedPtr != IntPtr.Zero)
+
+        if (Disguises.TryGetValue(looksLike, out var target) && target.IsAlive())
             looksLike = target.PlayerId;
 
         if (!IsGhoul(looksLike)) return false;
@@ -82,7 +85,8 @@ public static class GhoulAppearance
         if (Ghouls.Count == 0) return false;
 
         var player = PlayerControl.LocalPlayer;
-        if (player is null) return false;
+
+        if (!player.IsAlive()) return false;
 
         if (!ReferenceEquals(player, _local))
         {

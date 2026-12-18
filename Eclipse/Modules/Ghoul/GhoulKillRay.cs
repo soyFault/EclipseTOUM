@@ -1,4 +1,5 @@
 using Il2CppInterop.Runtime.Attributes;
+using Eclipse.Modules;
 using Reactor.Utilities.Attributes;
 using UnityEngine;
 
@@ -17,8 +18,6 @@ public sealed class GhoulKillRay(IntPtr cppPtr) : MonoBehaviour(cppPtr)
 
     [HideFromIl2Cpp] private CosmeticsLayer VictimCosmetics { get; set; } = null!;
 
-    [HideFromIl2Cpp] private PlayerBodySprite? VictimBody { get; set; }
-
     [HideFromIl2Cpp] private SpriteRenderer[]? Renderers { get; set; }
 
     public void LateUpdate()
@@ -29,7 +28,8 @@ public sealed class GhoulKillRay(IntPtr cppPtr) : MonoBehaviour(cppPtr)
         foreach (var renderer in Renderers)
         {
             var sprite = renderer.sprite;
-            if (sprite is not null && IsRaySprite(sprite)) Parts.Apply(renderer);
+
+            if (sprite.IsAlive() && IsRaySprite(sprite)) Parts.Apply(renderer);
         }
     }
 
@@ -48,9 +48,9 @@ public sealed class GhoulKillRay(IntPtr cppPtr) : MonoBehaviour(cppPtr)
     private bool VictimLooksGhoul()
     {
         if (!GhoulAppearance.IsGhoulColor(VictimCosmetics.bodyMatProperties.ColorId)) return false;
-
-        VictimBody = VictimCosmetics.currentBodySprite;
-        return VictimBody != null && VictimBody.Type == PlayerBodyTypes.Normal;
+        
+        var body = VictimCosmetics.currentBodySprite;
+        return body != null && body.Type == PlayerBodyTypes.Normal;
     }
 
     [HideFromIl2Cpp]

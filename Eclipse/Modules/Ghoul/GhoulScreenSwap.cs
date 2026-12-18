@@ -14,8 +14,7 @@ public sealed class GhoulScreenSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
 
     private int _hierarchyCount = -1;
     private bool _wasGhoul;
-    private List<SpriteRenderer> _renderers = new();
-    private List<SpriteRenderer> _next = new();
+    private readonly List<SpriteRenderer> _renderers = new();
 
     [HideFromIl2Cpp] private Il2CppSystem.Collections.Generic.List<SpriteRenderer> Found { get; } = new();
 
@@ -42,9 +41,13 @@ public sealed class GhoulScreenSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
             _hierarchyCount = hierarchyCount;
             Refresh();
         }
-
+        
         foreach (var renderer in _renderers)
-            if (renderer.m_CachedPtr != IntPtr.Zero) Swap(renderer);
+        {
+            if (!renderer.IsAlive()) continue;
+
+            Swap(renderer);
+        }
     }
 
     public void OnDisable()
@@ -65,12 +68,9 @@ public sealed class GhoulScreenSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
     private void Refresh()
     {
         GetComponentsInChildren(true, Found);
-        _next.Clear();
+        _renderers.Clear();
         var count = Found.Count;
-        for (var i = 0; i < count; i++) _next.Add(Found[i]);
-
-        (_renderers, _next) = (_next, _renderers);
-        _next.Clear();
+        for (var i = 0; i < count; i++) _renderers.Add(Found[i]);
     }
 
     [HideFromIl2Cpp]
@@ -80,7 +80,8 @@ public sealed class GhoulScreenSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
         if (!Parts.Apply(renderer) && !(IncludeBody && BodyParts.Apply(renderer))) return;
 
         var pointer = renderer.Pointer;
-        if (current is not null) Originals[pointer] = current;
+
+        if (current.IsAlive()) Originals[pointer] = current;
 
         RefreshCooldownUvs(renderer, pointer);
     }

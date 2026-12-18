@@ -11,8 +11,7 @@ public sealed class GhoulMeetingSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
 
     private int _hierarchyCount = -1;
     private bool _wasGhoul;
-    private List<SpriteRenderer> _renderers = new();
-    private List<SpriteRenderer> _next = new();
+    private readonly List<SpriteRenderer> _renderers = new();
 
     [HideFromIl2Cpp] private Il2CppSystem.Collections.Generic.List<SpriteRenderer> Found { get; } = new();
 
@@ -24,7 +23,7 @@ public sealed class GhoulMeetingSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
 
     public void LateUpdate()
     {
-        if (Owner is null || Owner.m_CachedPtr == IntPtr.Zero || !GhoulAppearance.LooksGhoul(Owner, OwnerPhysics))
+        if (!Owner.IsAlive() || !GhoulAppearance.LooksGhoul(Owner, OwnerPhysics))
         {
             if (_wasGhoul) RestoreAll();
 
@@ -42,10 +41,11 @@ public sealed class GhoulMeetingSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
 
         foreach (var renderer in _renderers)
         {
-            if (renderer.m_CachedPtr == IntPtr.Zero) continue;
+            if (!renderer.IsAlive()) continue;
 
             var current = renderer.sprite;
-            if (Parts.Apply(renderer) && current is not null) Originals[renderer.Pointer] = current;
+
+            if (Parts.Apply(renderer) && current.IsAlive()) Originals[renderer.Pointer] = current;
         }
     }
 
@@ -71,12 +71,9 @@ public sealed class GhoulMeetingSwap(IntPtr cppPtr) : MonoBehaviour(cppPtr)
     private void Refresh()
     {
         GetComponentsInChildren(true, Found);
-        _next.Clear();
+        _renderers.Clear();
         var count = Found.Count;
-        for (var i = 0; i < count; i++) _next.Add(Found[i]);
-
-        (_renderers, _next) = (_next, _renderers);
-        _next.Clear();
+        for (var i = 0; i < count; i++) _renderers.Add(Found[i]);
     }
 
     [HideFromIl2Cpp]

@@ -1,22 +1,21 @@
 using Eclipse.Modules;
 using HarmonyLib;
+using TownOfUs;
 using UnityEngine;
+using static Eclipse.Modules.BlueTheme;
 
 namespace Eclipse.Patches;
 
 [HarmonyPatch(typeof(MainMenuManager), nameof(MainMenuManager.Start))]
 public static class MainMenuPatch
 {
-    private const string TownOfUsHarmonyId = "auavengers.tou.mira";
-    
     private const string AchievementsButtonName = "AchievementsMenuButton";
-    
+
     private static readonly Color BackgroundColor = new(0f, 0.5f, 0.8f, 1f);
-    private static readonly Color ButtonColor = new(0f, 0.75f, 1.5f, 1f);
     private static readonly Color ButtonPanelColor = new(0f, 0.9f, 1.1f, 1f);
     private static readonly SpritePartSwap MenuParts = new("EclipseMenu");
 
-    [HarmonyAfter(TownOfUsHarmonyId)]
+    [HarmonyAfter(TownOfUsPlugin.Id)]
     [HarmonyPostfix]
     public static void Postfix(MainMenuManager __instance)
     {
@@ -56,20 +55,8 @@ public static class MainMenuPatch
             TintRenderer(rollover.Target2);
         }
     }
-
-    internal static void TintRenderer(SpriteRenderer? renderer)
-    {
-        TintRenderer(renderer, ButtonColor);
-    }
-
-    private static void TintRenderer(SpriteRenderer? renderer, Color color)
-    {
-        if (renderer != null && !UiTextureSwap.IsSwapped(renderer))
-        {
-            renderer.material.color = color;
-        }
-    }
     
+
     private static void TintGroup(GameObject group)
     {
         foreach (var button in group.GetComponentsInChildren<PassiveButton>(true))
@@ -77,7 +64,7 @@ public static class MainMenuPatch
             TintButton(button);
         }
     }
-    
+
     private static void TintButton(PassiveButton button)
     {
         if (button.gameObject.name == AchievementsButtonName)

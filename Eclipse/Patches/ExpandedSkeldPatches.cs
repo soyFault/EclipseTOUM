@@ -2,11 +2,12 @@ using Eclipse.Modules.Maps;
 using Eclipse.Options.Maps;
 using HarmonyLib;
 using MiraAPI.GameOptions;
+using TownOfUs;
 
 namespace Eclipse.Patches;
 
 [HarmonyPatch(typeof(ShipStatus), nameof(ShipStatus.Awake))]
-[HarmonyAfter("auavengers.tou.mira")]
+[HarmonyAfter(TownOfUsPlugin.Id)]
 public static class ExpandedSkeldPatches
 {
     public static void Prefix(ShipStatus __instance)
@@ -16,7 +17,7 @@ public static class ExpandedSkeldPatches
         var options = OptionGroupSingleton<ExpandedSkeldOptions>.Instance;
         if (options.KitchenActive) SkeldKitchen.Build(__instance);
     }
-    
+
     private static bool IsSkeld(ShipStatus ship)
     {
         return ship.Type == ShipStatus.MapType.Ship &&

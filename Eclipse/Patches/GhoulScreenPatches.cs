@@ -1,3 +1,4 @@
+using Eclipse.Modules;
 using Eclipse.Modules.Ghoul;
 using HarmonyLib;
 
@@ -14,7 +15,7 @@ public static class GhoulScreenPatches
     {
         GhoulScreenSwap.AttachTo(__instance.gameObject);
     }
-    
+
     [HarmonyPatch(typeof(UploadDataGame), nameof(UploadDataGame.Begin))]
     [HarmonyPostfix]
     public static void UploadDataGameBeginPostfix(UploadDataGame __instance)
@@ -39,7 +40,7 @@ public static class GhoulScreenPatches
         if (ReferenceEquals(minigame, _lastMinigame)) return;
 
         _lastMinigame = minigame;
-        if (minigame is null || minigame.m_CachedPtr == IntPtr.Zero) return;
+        if (!minigame.IsAlive()) return;
 
         GhoulScreenSwap.AttachTo(minigame.gameObject);
     }
@@ -51,7 +52,7 @@ public static class GhoulScreenPatches
         GhoulAppearance.Reset();
         _lastMinigame = null;
         GhoulScreenSwap.AttachTo(__instance.gameObject);
-        
+
         if (!DestroyableSingleton<ModManager>.InstanceExists) return;
 
         GhoulScreenSwap.AttachTo(DestroyableSingleton<ModManager>.Instance.ModStamp.gameObject);

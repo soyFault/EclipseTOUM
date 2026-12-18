@@ -1,14 +1,11 @@
 using System.Globalization;
 using Eclipse.Assets;
-using HarmonyLib;
 using Il2CppInterop.Runtime;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
-using MiraAPI.Utilities.Assets;
 using UnityEngine;
 
-namespace Eclipse.Patches;
+namespace Eclipse.Modules;
 
-[HarmonyPatch]
 public static class UiTextureSwap
 {
     private const string SheetName = "TemaAzul";
@@ -18,24 +15,16 @@ public static class UiTextureSwap
     private static Il2CppStructArray<Color32>? _sheetPixels;
 
     private static readonly Dictionary<string, Texture2D> Composed = new();
-
-    private const string SwappedMark = " (Eclipse)";
-    private const string SkippedMark = " (Eclipse: original)";
-
-    [HarmonyPatch(typeof(HudManager), nameof(HudManager.Start))]
-    [HarmonyPostfix]
-    public static void HudManagerStartPostfix()
+    
+    private static readonly HashSet<int> Swapped = new();
+    private static readonly HashSet<int> Processed = new();
+    public static void ApplyTo(Texture2D texture)
     {
-        Apply();
-    }
+        if (!Processed.Add(texture.GetInstanceID())) return;
 
-    [HarmonyPatch(typeof(SpriteTools), nameof(SpriteTools.LoadTextureFromResourcePath))]
-    [HarmonyPostfix]
-    public static void LoadTextureFromResourcePathPostfix(Texture2D __result)
-    {
-        if (!GetRegions().TryGetValue(__result.name, out var pieces)) return;
+        if (!GetRegions().TryGetValue(texture.name, out var pieces)) return;
 
-        __result.name += Compose(__result, __result.name, pieces) ? SwappedMark : SkippedMark;
+        if (Compose(texture, texture.name, pieces)) Swapped.Add(texture.GetInstanceID());
     }
 
     public static void Apply()
@@ -46,18 +35,18 @@ public static class UiTextureSwap
         {
             var target = asset.TryCast<Texture2D>();
             if (target == null) continue;
-
+            
             var name = target.name.Replace('|', '_');
-            if (!regions.TryGetValue(name, out var pieces)) continue;
+            if (!regions.TryGetValue(name, out var pieces) || !Processed.Add(target.GetInstanceID())) continue;
 
-            target.name += Compose(target, name, pieces) ? SwappedMark : SkippedMark;
+            if (Compose(target, name, pieces)) Swapped.Add(target.GetInstanceID());
         }
         _sheetPixels = null;
     }
 
     public static bool IsSwapped(Texture? texture)
     {
-        return texture != null && texture.name.EndsWith(SwappedMark, StringComparison.Ordinal);
+        return texture != null && Swapped.Contains(texture.GetInstanceID());
     }
 
     public static bool IsSwapped(SpriteRenderer renderer)
@@ -96,42 +85,11 @@ public static class UiTextureSwap
         Graphics.CopyTexture(result, target);
         return true;
     }
-
+    
     private static bool Paint(Texture2D target, string name, List<Sprite> pieces)
     {
-        var page = pieces[0].texture;
-        var temporary = RenderTexture.GetTemporary(page.width, page.height, 0, RenderTextureFormat.ARGB32);
-        Graphics.Blit(page, temporary);
-        var previous = RenderTexture.active;
-        RenderTexture.active = temporary;
-
         var pixels = target.GetPixels32();
-        var width = target.width;
-        foreach (var piece in pieces)
-        {
-            var (x, y, rect) = Place(piece, name, target);
-            if (x < 0) continue;
-
-            var pieceWidth = (int)rect.width;
-            var pieceHeight = (int)rect.height;
-            var region = new Texture2D(pieceWidth, pieceHeight, TextureFormat.RGBA32, false);
-            region.ReadPixels(new Rect(rect.x, rect.y, pieceWidth, pieceHeight), 0, 0);
-            var piecePixels = region.GetPixels32();
-            UnityEngine.Object.Destroy(region);
-
-            for (var row = 0; row < pieceHeight; row++)
-            {
-                var to = (y + row) * width + x;
-                for (var column = 0; column < pieceWidth; column++)
-                {
-                    var pixel = piecePixels[row * pieceWidth + column];
-                    if (pixel.a > 8 || pixels[to + column].a <= 8) pixels[to + column] = pixel;
-                }
-            }
-        }
-
-        RenderTexture.active = previous;
-        RenderTexture.ReleaseTemporary(temporary);
+        CopyPieces(pixels, target, name, pieces, overwriteTransparent: true);
 
         target.SetPixels32(pixels);
         target.Apply(false);
@@ -174,16 +132,26 @@ public static class UiTextureSwap
 
     private static Texture2D Build(Texture2D target, string name, List<Sprite> pieces)
     {
-        var page = pieces[0].texture;
-        if (_sheetPixels == null)
-        {
-            var sheet = ReadBack(page, false);
-            _sheetPixels = sheet.GetPixels32();
-            UnityEngine.Object.Destroy(sheet);
-        }
-
         var copy = ReadBack(target, target.mipmapCount > 1);
         var pixels = copy.GetPixels32();
+        CopyPieces(pixels, target, name, pieces, overwriteTransparent: false);
+
+        copy.SetPixels32(pixels);
+        copy.Apply(true);
+        if (target.format == TextureFormat.DXT5)
+        {
+            copy.Compress(true);
+            copy.Apply(false);
+        }
+        copy.name = $"{target.name} (Eclipse)";
+        return copy;
+    }
+
+    private static void CopyPieces(Il2CppStructArray<Color32> pixels, Texture2D target, string name,
+        List<Sprite> pieces, bool overwriteTransparent)
+    {
+        var page = pieces[0].texture;
+        var sheet = GetSheetPixels(page);
         var width = target.width;
 
         foreach (var piece in pieces)
@@ -199,21 +167,21 @@ public static class UiTextureSwap
                 var to = (y + row) * width + x;
                 for (var column = 0; column < pieceWidth; column++)
                 {
-                    var pixel = _sheetPixels[from + column];
-                    if (pixel.a > 8) pixels[to + column] = pixel;
+                    var pixel = sheet[from + column];
+                    if (pixel.a > 8 || (overwriteTransparent && pixels[to + column].a <= 8)) pixels[to + column] = pixel;
                 }
             }
         }
+    }
+    
+    private static Il2CppStructArray<Color32> GetSheetPixels(Texture2D page)
+    {
+        if (_sheetPixels != null) return _sheetPixels;
 
-        copy.SetPixels32(pixels);
-        copy.Apply(true);
-        if (target.format == TextureFormat.DXT5)
-        {
-            copy.Compress(true);
-            copy.Apply(false);
-        }
-        copy.name = $"{target.name} (Eclipse)";
-        return copy;
+        var sheet = ReadBack(page, false);
+        _sheetPixels = sheet.GetPixels32();
+        UnityEngine.Object.Destroy(sheet);
+        return _sheetPixels;
     }
 
     private static Texture2D ReadBack(Texture2D source, bool mipChain)

@@ -1,6 +1,8 @@
 using AmongUs.QuickChat;
 using HarmonyLib;
+using Eclipse.Modules;
 using UnityEngine;
+using static Eclipse.Modules.BlueTheme;
 
 namespace Eclipse.Patches;
 
@@ -39,7 +41,7 @@ public static class UiColorPatches
             var isRegionList = renderer.name == "Background" && renderer.transform.parent.name == "ServerDropdown";
             if (renderer.name is "Check" or "UI_Scrollbar" || isRegionList)
             {
-                MainMenuPatch.TintRenderer(renderer);
+                TintRenderer(renderer);
             }
         }
     }
@@ -54,12 +56,12 @@ public static class UiColorPatches
             {
                 var child = mapButton.transform.Find(state);
 
-                MainMenuPatch.TintRenderer(child.GetComponent<SpriteRenderer>());
+                TintRenderer(child.GetComponent<SpriteRenderer>());
 
                 var check = child.Find("Check");
                 if (check != null)
                 {
-                    MainMenuPatch.TintRenderer(check.GetComponent<SpriteRenderer>());
+                    TintRenderer(check.GetComponent<SpriteRenderer>());
                 }
             }
         }
@@ -73,7 +75,7 @@ public static class UiColorPatches
         {
             if (renderer.name == "Check")
             {
-                MainMenuPatch.TintRenderer(renderer);
+                TintRenderer(renderer);
             }
         }
     }
@@ -116,15 +118,19 @@ public static class UiColorPatches
     {
         if (scrollbar != null && TintedScrollbars.Add(scrollbar.GetInstanceID()))
         {
-            MainMenuPatch.TintRenderer(scrollbar.graphic);
+            TintRenderer(scrollbar.graphic);
         }
     }
+    
+    private static readonly HashSet<int> TintedOptionButtons = new();
 
     [HarmonyPatch(typeof(GameOptionButton), nameof(GameOptionButton.ReceiveMouseOver))]
     [HarmonyPatch(typeof(GameOptionButton), nameof(GameOptionButton.ReceiveClickDown))]
     [HarmonyPrefix]
     public static void GameOptionButtonPrefix(GameOptionButton __instance)
     {
+        if (!TintedOptionButtons.Add(__instance.GetInstanceID())) return;
+
         __instance.interactableHoveredColor = ToBlue(__instance.interactableHoveredColor);
         __instance.interactableClickColor = ToBlue(__instance.interactableClickColor);
         __instance.uninteractableHoveredColor = ToBlue(__instance.uninteractableHoveredColor);
@@ -169,23 +175,6 @@ public static class UiColorPatches
         __result = __result.Replace("#29D7B5", "#00AFFF", StringComparison.Ordinal);
     }
 
-    private static Color ToBlue(Color color)
-    {
-        Color.RGBToHSV(color, out var hue, out var saturation, out var value);
-        var degrees = hue * 360f;
-        if (degrees is < 150f or > 192f || saturation < 0.1f)
-        {
-            return color;
-        }
-
-        var paleness = Mathf.Clamp01((0.35f - saturation) / 0.1f);
-        var newSaturation = Mathf.Lerp(1f, Mathf.Min(1f, saturation * 1.22f), paleness);
-        var newValue = Mathf.Lerp(Mathf.Min(1f, value * 1.45f), value, paleness);
-        var blue = Color.HSVToRGB((199f + degrees - 169f) / 360f, newSaturation, newValue);
-        blue.a = color.a;
-        return blue;
-    }
-
     private static void TintStates(Transform button, params string[] states)
     {
         foreach (var state in states)
@@ -196,7 +185,7 @@ public static class UiColorPatches
                 continue;
             }
 
-            MainMenuPatch.TintRenderer(child.GetComponent<SpriteRenderer>());
+            TintRenderer(child.GetComponent<SpriteRenderer>());
             TintShine(child);
         }
     }

@@ -1,19 +1,19 @@
 using System.Text.RegularExpressions;
 using Eclipse.Modules.Ghoul;
 using HarmonyLib;
+using TownOfUs;
 
 namespace Eclipse.Patches;
 
 [HarmonyPatch]
 public static class GhoulMedScanPatches
 {
-    private const string TownOfUsHarmonyId = "auavengers.tou.mira";
     private static readonly Regex Height = new("\\d+' \\d+\"", RegexOptions.Compiled);
     private static readonly Regex Weight = new("\\d+ ?lb", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
     [HarmonyPatch(typeof(MedScanMinigame), nameof(MedScanMinigame.Begin))]
     [HarmonyPostfix]
-    [HarmonyAfter(TownOfUsHarmonyId)]
+    [HarmonyAfter(TownOfUsPlugin.Id)]
     public static void BeginPostfix(MedScanMinigame __instance)
     {
         if (!GhoulAppearance.IsGhoul(PlayerControl.LocalPlayer.PlayerId)) return;
