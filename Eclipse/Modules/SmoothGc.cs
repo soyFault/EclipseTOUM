@@ -15,7 +15,7 @@ public static class SmoothGc
 
     [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
     [HarmonyPostfix]
-    [SuppressMessage("Major Code Smell", "S1215", Justification = "Llamar a GC.Collect es justo lo que se busca aquí.")]
+    [SuppressMessage("Major Code Smell", "S1215", Justification = "Calling GC.Collect early to remove high cache processors stuttering (tested on 5700x3d)")]
     public static void HudManagerUpdatePostfix()
     {
         _enabled ??= LocalSettingsTabSingleton<EclipseLocalSettings>.Instance.SmoothGc;
