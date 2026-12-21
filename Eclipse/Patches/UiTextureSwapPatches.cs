@@ -8,6 +8,12 @@ namespace Eclipse.Patches;
 [HarmonyPatch]
 public static class UiTextureSwapPatches
 {
+    [HarmonyPrepare]
+    public static bool Prepare()
+    {
+        return BlueTheme.Enabled;
+    }
+
     [HarmonyPatch(typeof(HudManager), nameof(HudManager.Start))]
     [HarmonyPostfix]
     public static void HudManagerStartPostfix()

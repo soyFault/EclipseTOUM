@@ -2,14 +2,14 @@
 <resources>
     <!-- General Strings -->
 
-<!-- Maps Options-->
+    <!-- Maps Options-->
     <string name="Eclipse.Options.Menu.Maps">Better Maps / Expansions</string>
     <string name="Eclipse.Options.ExpandedSkeld">The Skeld</string>
     <string name="Eclipse.Option.ExpandedSkeld.Enabled">Expanded Skeld</string>
     <string name="Eclipse.Option.ExpandedSkeld.Kitchen">Kitchen</string>
     <string name="Eclipse.Option.ExpandedSkeld.Bathrooms">Bathrooms</string>
     <string name="Eclipse.Option.ExpandedSkeld.Greenhouse">Greenhouse</string>
-    
+
     <!-- Player Colors -->
     <string name="Halloween">Halloween</string>
     <string name="Candy">Candy</string>
@@ -71,5 +71,8 @@
     <string name="Eclipse.Options.UniversalModifiers.Ghoul.Amount">Ghoul Amount</string>
     <string name="Eclipse.Options.UniversalModifiers.Ghoul.Chance">Ghoul Chance</string>
     <!-- Other -->
+    <string name="Eclipse.Local.Tab">Eclipse</string>
+    <string name="Eclipse.Local.BlueTheme">Blue theme (needs restart)</string>
+    <string name="Eclipse.Local.SmoothGc">Smooth memory cleanup</string>
 
 </resources>

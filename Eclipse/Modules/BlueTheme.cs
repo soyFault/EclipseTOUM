@@ -6,6 +6,8 @@ public static class BlueTheme
 {
     public static readonly Color ButtonColor = new(0f, 0.75f, 1.5f, 1f);
 
+    public static bool Enabled { get; set; } = true;
+
     private const float GameTurquoiseHue = 169f;
     private const float BlueHue = 199f;
     private const float MinHue = 150f;

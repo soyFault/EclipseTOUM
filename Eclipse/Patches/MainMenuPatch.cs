@@ -15,6 +15,12 @@ public static class MainMenuPatch
     private static readonly Color ButtonPanelColor = new(0f, 0.9f, 1.1f, 1f);
     private static readonly SpritePartSwap MenuParts = new("EclipseMenu");
 
+    [HarmonyPrepare]
+    public static bool Prepare()
+    {
+        return BlueTheme.Enabled;
+    }
+
     [HarmonyAfter(TownOfUsPlugin.Id)]
     [HarmonyPostfix]
     public static void Postfix(MainMenuManager __instance)

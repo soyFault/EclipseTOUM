@@ -1,5 +1,4 @@
-#if ECLIPSE_GCMETER
-using HarmonyLib;
+/* using HarmonyLib;
 using Reactor.Utilities.Attributes;
 using TMPro;
 using UnityEngine;
@@ -95,5 +94,4 @@ public sealed class GcMeter(IntPtr cppPtr) : MonoBehaviour(cppPtr)
             copy.SetActive(true);
         }
     }
-}
-#endif
+}*/

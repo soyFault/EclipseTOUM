@@ -4,6 +4,8 @@ using BepInEx.Configuration;
 using BepInEx.Unity.IL2CPP;
 using CorsacCosmetics;
 using Eclipse.Cosmetics;
+using Eclipse.Modules;
+using Eclipse.Options;
 using HarmonyLib;
 using MiraAPI;
 using MiraAPI.PluginLoading;
@@ -43,6 +45,7 @@ public partial class EclipsePlugin : BasePlugin, IMiraPlugin
     {
         ReactorCredits.Register("Eclipse", Version, IsDevBuild, ReactorCredits.AlwaysShow);
         MiraLocaleManager.Register("fault.eclipse", typeof(EclipsePlugin).Assembly);
+        BlueTheme.Enabled = Config.Bind(EclipseLocalSettings.InterfaceSection, EclipseLocalSettings.BlueThemeKey, true).Value;
         Harmony.PatchAll();
         EclipsePets.Register();
     }

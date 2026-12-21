@@ -16,6 +16,12 @@ public static class UiColorPatches
     private static readonly Color StartColor = new(0f, 0.68f, 1f, 1f);
     private static readonly Color StartHighlightColor = new(0.45f, 0.85f, 1f, 1f);
 
+    [HarmonyPrepare]
+    public static bool Prepare()
+    {
+        return BlueTheme.Enabled;
+    }
+
     [HarmonyPatch(typeof(CreateGameOptions), nameof(CreateGameOptions.Start))]
     [HarmonyPostfix]
     public static void CreateGameOptionsStartPostfix(CreateGameOptions __instance)

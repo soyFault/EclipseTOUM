@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
     <!-- Textos Generales -->
-<!-- Opciones de Mapa-->
+    <!-- Opciones de Mapa-->
     <string name="Eclipse.Options.Menu.Maps">Better Maps / Expansiones</string>
     <string name="Eclipse.Options.ExpandedSkeld">The Skeld</string>
     <string name="Eclipse.Option.ExpandedSkeld.Enabled">Skeld ampliado</string>
@@ -69,5 +69,8 @@
     <string name="Eclipse.Options.UniversalModifiers.Ghoul.Amount">Cantidad de Ghoul</string>
     <string name="Eclipse.Options.UniversalModifiers.Ghoul.Chance">Probabilidad de Ghoul</string>
     <!-- Otros -->
+    <string name="Eclipse.Local.Tab">Eclipse</string>
+    <string name="Eclipse.Local.BlueTheme">Tema azul (requiere reiniciar)</string>
+    <string name="Eclipse.Local.SmoothGc">Limpieza de memoria suave</string>
 
 </resources>

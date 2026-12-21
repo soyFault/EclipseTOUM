@@ -15,6 +15,10 @@ public static class SkeldKitchen
     private const string CafeteriaRoomObject = "Cafeteria/Room";
     private const string CafeteriaGroundObject = "Cafeteria/Ground";
 
+    private const string ObjectsObject = "Objetos";
+    private const string FootObject = "Pie";
+    private const float PlayerFootOffset = 0.3636f;
+
     private static GameObject? _prefab;
 
     public static void Build(ShipStatus ship)
@@ -28,6 +32,8 @@ public static class SkeldKitchen
         UseShipMaterial(ship, kitchen);
         AddRoom(ship, kitchen.transform);
         OpenHallwayWall(ship);
+        SortObjects(kitchen.transform);
+        SkeldKitchenVents.Build(ship, kitchen.transform);
     }
 
     private static GameObject? LoadPrefab()
@@ -89,5 +95,26 @@ public static class SkeldKitchen
 
         foreach (var edge in hallway.GetComponents<EdgeCollider2D>())
             if (edge.pointCount == 2) edge.enabled = false;
+    }
+
+    private static void SortObjects(Transform kitchen)
+    {
+        var objects = kitchen.Find(ObjectsObject);
+        if (objects == null)
+        {
+            Warning($"SkeldKitchen: missing {ObjectsObject}");
+            return;
+        }
+
+        for (var i = 0; i < objects.childCount; i++)
+        {
+            var piece = objects.GetChild(i);
+            var foot = piece.Find(FootObject);
+            if (foot == null) continue;
+
+            var position = piece.position;
+            position.z = (foot.position.y + PlayerFootOffset) / 1000f;
+            piece.position = position;
+        }
     }
 }

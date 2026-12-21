@@ -24,3 +24,12 @@ public static class ExpandedSkeldPatches
                ship.name.StartsWith("SkeldShip", System.StringComparison.Ordinal);
     }
 }
+
+[HarmonyPatch(typeof(ShipStatus), nameof(ShipStatus.FixedUpdate))]
+public static class ExpandedSkeldVentPatches
+{
+    public static void Postfix()
+    {
+        SkeldKitchenVents.KeepLinks();
+    }
+}
