@@ -1,4 +1,5 @@
-/* using HarmonyLib;
+/* This won't be in the final release.
+using HarmonyLib;
 using Reactor.Utilities.Attributes;
 using TMPro;
 using UnityEngine;

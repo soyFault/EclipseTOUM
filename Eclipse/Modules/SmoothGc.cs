@@ -1,3 +1,4 @@
+/* This won't be in the final release
 using System.Diagnostics.CodeAnalysis;
 using Eclipse.Options;
 using HarmonyLib;
@@ -36,4 +37,6 @@ public static class SmoothGc
         _lastCollections = GC.CollectionCount(0);
         _lastAllocated = GC.GetTotalAllocatedBytes();
     }
-}
+} 
+
+*/
