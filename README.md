@@ -47,7 +47,9 @@ For support, join the discord: https://discord.gg/SQx2NtH57Z
 
 | Among Us | Mod Version | Town of Us: Mira | Download Link                                                       |
 |----------|-------------|------------------|---------------------------------------------------------------------|
+| 19.1.x   | 0.1.2 (latest)       | 1.8.0            | [Download](https://github.com/soyFault/EclipseTOUM/releases/tag/0.1.2) |
 | 19.1.x   | 0.1.0       | 1.7.9-beta2            | [Download](https://github.com/soyFault/EclipseTOUM/releases/tag/0.1.0) |
+
 
 -----------------------
 
@@ -65,9 +67,16 @@ For support, join the discord: https://discord.gg/SQx2NtH57Z
 # Features
 - New Custom colors
 - Custom Pets
+  - Mini Ghoul Crewmate
 - Balanced Custom Roles
+  - Marksman
 - Wacky modifiers
+  - Ghoul, Clumsy
 - New Animations
+- New Rooms 
+  - Skeld: The Kitchen ✅
+  - Skeld: Coming Soon™ ☐
+  - Skeld: Coming Soon™ ☐
 - Full Localization to both English and Spanish
 -----------------------
 
