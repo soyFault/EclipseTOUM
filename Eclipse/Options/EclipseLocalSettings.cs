@@ -40,9 +40,10 @@ public sealed class EclipseLocalSettings(ConfigFile config) : LocalSettingsTab(c
 
     [LocalToggleSetting]
     public ConfigEntry<bool> BlueTheme { get; private set; } = config.Bind(InterfaceSection, BlueThemeKey, true);
-
+/*
     [LocalToggleSetting]
     public ConfigEntry<bool> SmoothGc { get; private set; } = config.Bind("Rendimiento", "Eclipse.Local.SmoothGc", true);
+    */
 
     public override GameObject CreateTabButton(OptionsMenuBehaviour instance, ref int tabIdx, ref float offset)
     {
