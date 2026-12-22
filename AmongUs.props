@@ -1,8 +1,7 @@
 <Project>
     <ItemGroup>
         <PackageReference Include="Reactor" Version="2.5.0-ci.371"/>
-        <PackageReference Include="AllOfUs.MiraAPI" Version="0.6.2"/>
-        <PackageReference Include="TownOfUsMira" Version="1.8.0"/>
+        <PackageReference Include="AllOfUs.MiraAPI" Version="0.6.2" />
         <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.735" Private="false" ExcludeAssets="runtime;native"/>
         <PackageReference Include="AmongUs.GameLibs.Steam" Version="2026.9.29" PrivateAssets="all"/>
 
@@ -14,6 +13,24 @@
             <Private>false</Private>
         </Reference>
     </ItemGroup>
+
+    <PropertyGroup>
+        <TownOfUsAndroidDll Condition="'$(TownOfUsAndroidDll)' == ''">$(MSBuildThisFileDirectory)libs\TownOfUsMira-Android.dll</TownOfUsAndroidDll>
+    </PropertyGroup>
+
+    <ItemGroup Condition="'$(EclipsePlatform)' != 'android'">
+        <PackageReference Include="TownOfUsMira" Version="1.8.0" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(EclipsePlatform)' == 'android'">
+        <PackageReference Include="TownOfUsMira" Version="1.8.0" ExcludeAssets="compile;runtime" />
+        <Reference Include="TownOfUsMira-Android" HintPath="$(TownOfUsAndroidDll)" Private="false" />
+    </ItemGroup>
+
+    <Target Name="ValidateTownOfUsAndroidDll" BeforeTargets="PrepareForBuild"
+            Condition="'$(EclipsePlatform)' == 'android' and !Exists('$(TownOfUsAndroidDll)')">
+        <Error Text="TownOfUsMira-Android.dll not found at $(TownOfUsAndroidDll). Download it from the Town of Us Mira release into libs/ or pass -p:TownOfUsAndroidDll=path." />
+    </Target>
 
     <Target Name="Copy" AfterTargets="Build" Condition="'$(AmongUs)' != ''">
         <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(AmongUs)/BepInEx/plugins/" UseSymboliclinksIfPossible="true"/>
