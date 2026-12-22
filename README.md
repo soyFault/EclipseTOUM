@@ -6,6 +6,7 @@
 
 -----------------------
 <p align="center"><img src="./img/EclipseIcon.png" width="160" alt=""></p>
+
 -----------------------
 
 <div align="center">
@@ -13,6 +14,30 @@
   <p>ECLIPSE: Fault's TOUM Expansion</p>
 </div>
 <br/>
+
+<p align="center">
+    <a href="https://github.com/soyFault/EclipseTOUM/stargazers">
+        <img src="https://img.shields.io/github/stars/soyFault/EclipseTOUM" alt="GitHub stars">
+    </a>
+    <a href="https://github.com/soyFault/EclipseTOUM/releases">
+        <img alt="Downloads" src="https://img.shields.io/github/downloads/soyFault/EclipseTOUM/total?style=flat&logo=github&labelColor=%23800080&color=%23ff00ff">
+    </a>
+    <a href="https://github.com/soyFault/EclipseTOUM/network/members">
+        <img src="https://img.shields.io/github/forks/soyFault/EclipseTOUM?style=social" alt="GitHub forks">
+    </a>
+    <a href="https://github.com/soyFault/EclipseTOUM/blob/main/LICENSE">
+        <img src="https://img.shields.io/github/license/soyFault/EclipseTOUM" alt="License">
+    </a>
+    <a href="https://discord.gg/SQx2NtH57Z">
+        <img src="https://img.shields.io/discord/1561112670424277022?label=Discord&logo=discord&color=5865F2&style=flat" alt="Join Discord">
+    </a>
+</p>
+
+<p align="center">
+    <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/soyFault/EclipseTOUM/main/badges/among-us.json" alt="Among Us">
+    <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/soyFault/EclipseTOUM/main/badges/mira-api.json" alt="MiraAPI">
+    <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/soyFault/EclipseTOUM/main/badges/tou-mira.json" alt="Town of Us Mira">
+</p>
 
 A client-side [Among Us](https://store.steampowered.com/app/945360/Among_Us) mod that adds new features on top of [Town of Us: Mira](https://github.com/AU-Avengers/TOU-Mira).
 
