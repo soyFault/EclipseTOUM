@@ -5,6 +5,8 @@
 > This extension is in active development, so expect some instabilities.
 
 -----------------------
+<p align="center"><img src="./img/EclipseIcon.png" width="160" alt=""></p>
+-----------------------
 
 <div align="center">
   <img src="./img/Banner.png" alt="Eclipse"/>
