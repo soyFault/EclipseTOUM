@@ -18,4 +18,7 @@ public static class EclipseAssets
 
     public static LoadableAsset<GameObject> SkeldKitchen { get; } =
         new LoadableBundleAsset<GameObject>("SkeldKitchen", EcBundle);
+
+    public static LoadableAsset<Sprite> SkeldKitchenMap { get; } =
+        new LoadableBundleAsset<Sprite>("SkeldKitchenMap", EcBundle);
 }

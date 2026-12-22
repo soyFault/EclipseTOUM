@@ -13,16 +13,22 @@ public static class SkeldKitchen
     private const string HallwayObject = "NorthHallway";
     private const string CafeteriaRoomObject = "Cafeteria/Room";
     private const string CafeteriaGroundObject = "Cafeteria/Ground";
+    private const string CafeteriaDoorObject = "Cafeteria/LowerDoor";
 
     private const int NorthWallPoints = 2;
-    private const float PlayerFootOffset = 0.3636f;
+    internal const float PlayerFootOffset = 0.3636f;
+
+    private static Transform? _kitchen;
+
+    public static bool IsBuilt => _kitchen.IsAlive();
 
     public static void Build(ShipStatus ship)
     {
         var ground = ship.transform.Find(CafeteriaGroundObject);
         var cafeteria = ship.transform.Find(CafeteriaRoomObject);
         var hallway = ship.transform.Find(HallwayObject);
-        if (ground == null || cafeteria == null || hallway == null)
+        var door = ship.transform.Find(CafeteriaDoorObject);
+        if (ground == null || cafeteria == null || hallway == null || door == null)
         {
             Warning("SkeldKitchen: Skeld layout changed, kitchen skipped");
             return;
@@ -30,6 +36,7 @@ public static class SkeldKitchen
 
         var kitchen = UnityEngine.Object.Instantiate(EclipseAssets.SkeldKitchen.LoadAsset(), ship.transform).transform;
         var objects = kitchen.Find(ObjectsObject);
+        _kitchen = kitchen;
 
         UseShipMaterial(ground, kitchen);
         AddRoom(kitchen, cafeteria);
@@ -37,6 +44,7 @@ public static class SkeldKitchen
         SortObjects(objects);
         SkeldKitchenVents.Build(ship, kitchen, ground);
         SkeldKitchenTasks.Build(ship, kitchen, objects);
+        SkeldKitchenDoors.Build(ship, kitchen, door.GetComponent<OpenableDoor>());
     }
 
     private static void UseShipMaterial(Transform ground, Transform kitchen)
