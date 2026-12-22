@@ -5,7 +5,6 @@ namespace Eclipse.Modules.Maps;
 public static class SkeldKitchenVents
 {
     private const string UpperEngineVentName = "LEngineVent";
-    private const string CafeteriaGroundObject = "Cafeteria/Ground";
     private const string KitchenVentName = "KitchenVent";
     private const string PantryVentName = "PantryVent";
     private const string CafeteriaVentName = "CafeteriaKitchenVent";
@@ -17,11 +16,8 @@ public static class SkeldKitchenVents
     private static Vent? _upperEngineVent;
     private static Vent? _kitchenVent;
 
-    public static void Build(ShipStatus ship, Transform kitchen)
+    public static void Build(ShipStatus ship, Transform kitchen, Transform cafeteria)
     {
-        _upperEngineVent = null;
-        _kitchenVent = null;
-
         Vent? upperEngine = null;
         var nextId = 0;
         foreach (var vent in ship.GetComponentsInChildren<Vent>(true))
@@ -33,13 +29,6 @@ public static class SkeldKitchenVents
         if (upperEngine == null)
         {
             Warning($"SkeldKitchenVents: missing {UpperEngineVentName}");
-            return;
-        }
-
-        var cafeteria = ship.transform.Find(CafeteriaGroundObject);
-        if (cafeteria == null)
-        {
-            Warning($"SkeldKitchenVents: missing {CafeteriaGroundObject}");
             return;
         }
 
@@ -60,7 +49,7 @@ public static class SkeldKitchenVents
     public static void KeepLinks()
     {
         if (!_upperEngineVent.IsAlive() || !_kitchenVent.IsAlive()) return;
-        if (_upperEngineVent.Right != _kitchenVent) _upperEngineVent.Right = _kitchenVent;
+        _upperEngineVent.Right = _kitchenVent;
     }
 
     private static Vent CloneVent(Vent original, Transform parent, string name, int id, Vector2 position)

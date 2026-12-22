@@ -12,16 +12,13 @@ public static class ExpandedSkeldPatches
 {
     public static void Prefix(ShipStatus __instance)
     {
-        if (!IsNormalSkeld(__instance)) return;
-
-        var options = OptionGroupSingleton<ExpandedSkeldOptions>.Instance;
-        if (options.KitchenActive) SkeldKitchen.Build(__instance);
+        if (IsNormalSkeld(__instance) && OptionGroupSingleton<ExpandedSkeldOptions>.Instance.KitchenActive)
+            SkeldKitchen.Build(__instance);
     }
-    
+
     private static bool IsNormalSkeld(ShipStatus ship)
     {
-        return ship.Type == ShipStatus.MapType.Ship &&
-               ship.name.StartsWith("SkeldShip", System.StringComparison.Ordinal);
+        return ship.name.StartsWith("SkeldShip", StringComparison.Ordinal);
     }
 }
 
