@@ -2,6 +2,7 @@ using System.Globalization;
 using Eclipse.Assets;
 using Il2CppInterop.Runtime;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
+using Reactor.Utilities.Extensions;
 using UnityEngine;
 
 namespace Eclipse.Modules;
@@ -10,11 +11,19 @@ public static class UiTextureSwap
 {
     private const string SheetName = "TemaAzul";
 
+    private const int BlockSize = 4;
+
+    private static readonly string[] BlockSheets = ["TemaAzul_ETC2", "TemaAzul_ASTC4x4"];
+
     private static Dictionary<string, List<Sprite>>? _regions;
+
+    private static Dictionary<string, List<Sprite>>? _blockRegions;
 
     private static Il2CppStructArray<Color32>? _sheetPixels;
 
     private static readonly Dictionary<string, Texture2D> Composed = new();
+
+    private static readonly Dictionary<string, Texture2D?> Whole = new();
     
     private static readonly HashSet<int> Swapped = new();
     private static readonly HashSet<int> Processed = new();
@@ -58,7 +67,10 @@ public static class UiTextureSwap
     {
         if (target.isReadable) return Paint(target, name, pieces);
 
-        if (target.format == TextureFormat.BC7) return CopyBlocks(target, name, pieces);
+        if (CopyWhole(target, name)) return true;
+
+        if (target.format is TextureFormat.BC7 or TextureFormat.ETC2_RGBA8 or TextureFormat.ASTC_4x4)
+            return CopyBlocks(target, name, pieces);
 
         if (target.format != TextureFormat.DXT5 && target.format != TextureFormat.RGBA32)
         {
@@ -86,6 +98,29 @@ public static class UiTextureSwap
         return true;
     }
     
+    private static bool CopyWhole(Texture2D target, string name)
+    {
+        if (!Whole.TryGetValue(name, out var sheet))
+        {
+            sheet = EclipseAssets.EcBundle.LoadAsset<Texture2D>($"{SheetName}_{name}");
+            if (sheet != null) sheet.hideFlags |= HideFlags.DontUnloadUnusedAsset;
+            Whole[name] = sheet;
+        }
+
+        if (sheet == null) return false;
+
+        if (sheet.width != target.width || sheet.height != target.height || sheet.format != target.format ||
+            sheet.mipmapCount != target.mipmapCount)
+        {
+            Warning($"UiTextureSwap: '{sheet.name}' is {sheet.width}x{sheet.height} {sheet.format} ({sheet.mipmapCount} mips), " +
+                    $"'{target.name}' is {target.width}x{target.height} {target.format} ({target.mipmapCount} mips). Using the pieces.");
+            return false;
+        }
+
+        Graphics.CopyTexture(sheet, target);
+        return true;
+    }
+
     private static bool Paint(Texture2D target, string name, List<Sprite> pieces)
     {
         var pixels = target.GetPixels32();
@@ -98,24 +133,40 @@ public static class UiTextureSwap
 
     private static bool CopyBlocks(Texture2D target, string name, List<Sprite> pieces)
     {
-        var page = pieces[0].texture;
-        if (page.format != target.format)
+        var sources = GetBlockRegions().TryGetValue(name, out var blockPieces)
+            ? blockPieces.Where(piece => piece.texture.format == target.format).ToList()
+            : [];
+        if (sources.Count == 0) sources = pieces.Where(piece => piece.texture.format == target.format).ToList();
+
+        if (sources.Count == 0)
         {
-            Warning($"UiTextureSwap: '{target.name}' is {target.format}, '{SheetName}' is {page.format}. " +
+            Warning($"UiTextureSwap: '{target.name}' is {target.format} and no '{SheetName}' sheet has that format. " +
                     "Keeping the original.");
             return false;
         }
 
-        foreach (var piece in pieces)
+        foreach (var piece in sources)
         {
             var (x, y, rect) = Place(piece, name, target);
             if (x < 0) continue;
 
-            Graphics.CopyTexture(page, 0, 0, (int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height,
+            if (!IsBlockAligned(x, y, rect))
+            {
+                Warning($"UiTextureSwap: '{piece.name}' is not aligned to {BlockSize}x{BlockSize} blocks. Skipping it.");
+                continue;
+            }
+
+            Graphics.CopyTexture(piece.texture, 0, 0, (int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height,
                 target, 0, 0, x, y);
         }
 
         return true;
+    }
+
+    private static bool IsBlockAligned(int x, int y, Rect rect)
+    {
+        return x % BlockSize == 0 && y % BlockSize == 0 && (int)rect.x % BlockSize == 0 && (int)rect.y % BlockSize == 0 &&
+               (int)rect.width % BlockSize == 0 && (int)rect.height % BlockSize == 0;
     }
 
     private static (int X, int Y, Rect Rect) Place(Sprite piece, string name, Texture2D target)
@@ -203,12 +254,23 @@ public static class UiTextureSwap
         if (_regions != null) return _regions;
 
         _regions = new Dictionary<string, List<Sprite>>();
-        var assets = EclipseAssets.EcBundle.LoadAssetWithSubAssets(SheetName, Il2CppType.Of<Sprite>());
-        if (assets == null || assets.Length == 0)
-        {
-            Warning($"UiTextureSwap: '{SheetName}' is not in the bundle.");
-            return _regions;
-        }
+        if (!LoadPieces(SheetName, _regions)) Warning($"UiTextureSwap: '{SheetName}' is not in the bundle.");
+        return _regions;
+    }
+
+    private static Dictionary<string, List<Sprite>> GetBlockRegions()
+    {
+        if (_blockRegions != null) return _blockRegions;
+
+        _blockRegions = new Dictionary<string, List<Sprite>>();
+        foreach (var sheet in BlockSheets) LoadPieces(sheet, _blockRegions);
+        return _blockRegions;
+    }
+
+    private static bool LoadPieces(string sheet, Dictionary<string, List<Sprite>> regions)
+    {
+        var assets = EclipseAssets.EcBundle.LoadAssetWithSubAssets(sheet, Il2CppType.Of<Sprite>());
+        if (assets == null || assets.Length == 0) return false;
 
         foreach (var asset in assets)
         {
@@ -222,10 +284,10 @@ public static class UiTextureSwap
             sprite.texture.hideFlags |= HideFlags.DontUnloadUnusedAsset;
 
             var texture = sprite.name[..separator];
-            if (!_regions.TryGetValue(texture, out var list)) _regions[texture] = list = [];
+            if (!regions.TryGetValue(texture, out var list)) regions[texture] = list = [];
             list.Add(sprite);
         }
 
-        return _regions;
+        return true;
     }
 }

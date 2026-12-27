@@ -63,7 +63,7 @@ public static class SkeldKitchenTasks
         }
     }
 
-    private static void AddConsole(Console original, bool originalArt, Transform piece)
+    internal static Console AddConsole(Console original, bool originalArt, Transform piece)
     {
         piece.gameObject.SetActive(true);
 
@@ -77,7 +77,7 @@ public static class SkeldKitchenTasks
         if (originalArt)
         {
             UseOriginalArt(console.transform, art, image);
-            return;
+            return console;
         }
 
         var foot = piece.Find(FootObject).position;
@@ -87,6 +87,7 @@ public static class SkeldKitchenTasks
         art.enabled = false;
         console.Image = image;
         FitColliders(console, image.bounds);
+        return console;
     }
 
     private static void UseOriginalArt(Transform console, SpriteRenderer art, SpriteRenderer image)

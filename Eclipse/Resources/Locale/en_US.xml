@@ -1,6 +1,8 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
     <!-- General Strings -->
+    <!-- Tasks -->
+    <string name="Eclipse.Task.MakeCoffee">Make coffee</string>
 
     <!-- Maps Options-->
     <string name="Eclipse.Options.Menu.Maps">Better Maps / Expansions</string>

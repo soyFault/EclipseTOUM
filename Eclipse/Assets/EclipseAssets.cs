@@ -21,4 +21,7 @@ public static class EclipseAssets
 
     public static LoadableAsset<Sprite> SkeldKitchenMap { get; } =
         new LoadableBundleAsset<Sprite>("SkeldKitchenMap", EcBundle);
+
+    public static LoadableAsset<GameObject> CoffeeMinigame { get; } =
+        new LoadableBundleAsset<GameObject>("CoffeeMinigame", EcBundle);
 }

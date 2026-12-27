@@ -1,4 +1,6 @@
 using Eclipse.Assets;
+using Eclipse.Modules.Tasks;
+using Eclipse.Modules.Tasks.Coffee;
 using UnityEngine;
 
 namespace Eclipse.Modules.Maps;
@@ -45,6 +47,7 @@ public static class SkeldKitchen
         SkeldKitchenVents.Build(ship, kitchen, ground);
         SkeldKitchenTasks.Build(ship, kitchen, objects);
         SkeldKitchenDoors.Build(ship, kitchen, door.GetComponent<OpenableDoor>());
+        CoffeeTask.Build(ship, kitchen, objects);
     }
 
     private static void UseShipMaterial(Transform ground, Transform kitchen)
