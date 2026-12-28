@@ -105,6 +105,8 @@ For support, join the discord: https://discord.gg/SQx2NtH57Z
   - Skeld: The Kitchen ✅
   - Skeld: Coming Soon™ ☐
   - Skeld: Coming Soon™ ☐
+- New Tasks
+  - Make coffee task inspired by [Among Us On Guard](https://store.steampowered.com/app/2842310/Among_Us_Story_On_Guard/)
 - Full Localization to both English and Spanish
 -----------------------
 
