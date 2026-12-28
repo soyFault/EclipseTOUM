@@ -24,6 +24,8 @@ public static class UiTextureSwap
     private static readonly Dictionary<string, Texture2D> Composed = new();
 
     private static readonly Dictionary<string, Texture2D?> Whole = new();
+
+    private static HashSet<string>? _wholeNames;
     
     private static readonly HashSet<int> Swapped = new();
     private static readonly HashSet<int> Processed = new();
@@ -31,22 +33,22 @@ public static class UiTextureSwap
     {
         if (!Processed.Add(texture.GetInstanceID())) return;
 
-        if (!GetRegions().TryGetValue(texture.name, out var pieces)) return;
+        var pieces = FindPieces(texture.name);
+        if (pieces == null) return;
 
         if (Compose(texture, texture.name, pieces)) Swapped.Add(texture.GetInstanceID());
     }
 
     public static void Apply()
     {
-        var regions = GetRegions();
-
         foreach (var asset in Resources.FindObjectsOfTypeAll(Il2CppType.Of<Texture2D>()))
         {
             var target = asset.TryCast<Texture2D>();
             if (target == null) continue;
             
             var name = target.name.Replace('|', '_');
-            if (!regions.TryGetValue(name, out var pieces) || !Processed.Add(target.GetInstanceID())) continue;
+            var pieces = FindPieces(name);
+            if (pieces == null || !Processed.Add(target.GetInstanceID())) continue;
 
             if (Compose(target, name, pieces)) Swapped.Add(target.GetInstanceID());
         }
@@ -63,14 +65,23 @@ public static class UiTextureSwap
         return renderer.sprite != null && IsSwapped(renderer.sprite.texture);
     }
 
+    private static List<Sprite>? FindPieces(string name)
+    {
+        if (GetRegions().TryGetValue(name, out var pieces)) return pieces;
+
+        return GetWholeNames().Contains(name) ? [] : null;
+    }
+
     private static bool Compose(Texture2D target, string name, List<Sprite> pieces)
     {
-        if (target.isReadable) return Paint(target, name, pieces);
+        if (target.isReadable) return pieces.Count > 0 && Paint(target, name, pieces);
 
         if (CopyWhole(target, name)) return true;
 
         if (target.format is TextureFormat.BC7 or TextureFormat.ETC2_RGBA8 or TextureFormat.ASTC_4x4)
             return CopyBlocks(target, name, pieces);
+
+        if (pieces.Count == 0) return false;
 
         if (target.format != TextureFormat.DXT5 && target.format != TextureFormat.RGBA32)
         {
@@ -256,6 +267,19 @@ public static class UiTextureSwap
         _regions = new Dictionary<string, List<Sprite>>();
         if (!LoadPieces(SheetName, _regions)) Warning($"UiTextureSwap: '{SheetName}' is not in the bundle.");
         return _regions;
+    }
+
+    private static HashSet<string> GetWholeNames()
+    {
+        if (_wholeNames != null) return _wholeNames;
+
+        var prefix = $"{SheetName}_";
+        _wholeNames = EclipseAssets.EcBundle.GetAllAssetNames()
+            .Select(Path.GetFileNameWithoutExtension)
+            .Where(file => file != null && file.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+            .Select(file => file![prefix.Length..])
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        return _wholeNames;
     }
 
     private static Dictionary<string, List<Sprite>> GetBlockRegions()
