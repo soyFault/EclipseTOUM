@@ -28,7 +28,7 @@ public partial class EclipsePlugin : BasePlugin, IMiraPlugin
 {
     public static CultureInfo Culture => TownOfUsPlugin.Culture;
 
-    public static bool IsDevBuild => true;
+    public static bool IsDevBuild => Version.Contains("-dev", StringComparison.OrdinalIgnoreCase);
 
     public Harmony Harmony { get; } = new(Id);
     
@@ -43,7 +43,7 @@ public partial class EclipsePlugin : BasePlugin, IMiraPlugin
 
     public override void Load()
     {
-        ReactorCredits.Register("Eclipse", Version, IsDevBuild, ReactorCredits.AlwaysShow);
+        ReactorCredits.Register(Name, Version, IsDevBuild, ReactorCredits.AlwaysShow);
         MiraLocaleManager.Register("fault.eclipse", typeof(EclipsePlugin).Assembly);
         BlueTheme.Enabled = Config.Bind(EclipseLocalSettings.InterfaceSection, EclipseLocalSettings.BlueThemeKey, true).Value;
         Harmony.PatchAll();

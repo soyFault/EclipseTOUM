@@ -29,7 +29,7 @@ jobs:
           if [ "$GITHUB_REF_TYPE" = "tag" ]; then
             VERSION="-p:Version=${GITHUB_REF_NAME#v}"
           else
-            VERSION="-p:VersionSuffix=ci.$GITHUB_RUN_NUMBER"
+            VERSION="-p:VersionSuffix=dev.ci.$GITHUB_RUN_NUMBER"
           fi
           dotnet build Eclipse/Eclipse.csproj -c Release $VERSION
           dotnet build Eclipse/Eclipse.csproj -c Release -p:EclipsePlatform=android $VERSION
