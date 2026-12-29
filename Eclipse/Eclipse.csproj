@@ -30,6 +30,7 @@
         <Folder Include="Modifiers\Crewmate\"/>
         <Folder Include="Options\Roles\Neutral\"/>
         <Folder Include="Roles\Neutral\"/>
+        <Folder Include="Testing\" />
     </ItemGroup>
 
     <Import Project="../AmongUs.props"/>
