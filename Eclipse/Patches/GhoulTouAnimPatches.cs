@@ -15,11 +15,11 @@ public static class GhoulTouAnimPatches
     {
         if (__result != null && GhoulAppearance.LooksGhoul(player)) GhoulTouAnimSwap.AttachTo(__result);
     }
-    
+
     [HarmonyPatch(typeof(StonedPlayer), nameof(StonedPlayer.CreateStone))]
     [HarmonyPostfix]
     public static void CreateStonePostfix(PlayerControl player, StonedPlayer __result)
     {
-        if (GhoulAppearance.IsGhoul(player.PlayerId)) GhoulTouAnimSwap.AttachTo(__result.gameObject);
+        if (GhoulAppearance.IsGhoul(player.PlayerId)) GhoulTouAnimSwap.AttachTo(__result.gameObject, true);
     }
 }
