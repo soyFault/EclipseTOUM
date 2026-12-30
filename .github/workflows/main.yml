@@ -22,7 +22,7 @@ jobs:
       - name: Download TownOfUsMira-Android
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release download 1.8.0 --repo AU-Avengers/TOU-Mira --pattern TownOfUsMira-Android.dll --dir libs --clobber
+        run: gh release download 1.8.1 --repo AU-Avengers/TOU-Mira --pattern TownOfUsMira-Android.dll --dir libs --clobber
 
       - name: Build
         run: |
