@@ -6,7 +6,7 @@ namespace Eclipse.Patches;
 [HarmonyPatch(typeof(ReactorCredits), "GetText")]
 public static class CreditsColorPatch
 {
-    public const string CreditsColor = "#386dbc";
+    public const string CreditsColor = "#00AFFF";
     
     private static readonly string ReactorLine =
         $"<color=#fff><noparse>{EclipsePlugin.Name} {EclipsePlugin.Version}</noparse></color>";
