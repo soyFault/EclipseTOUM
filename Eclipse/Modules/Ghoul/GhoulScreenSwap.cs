@@ -9,7 +9,8 @@ namespace Eclipse.Modules.Ghoul;
 public sealed class GhoulScreenSwap(IntPtr cppPtr) : GhoulSwapBase(cppPtr)
 {
     private const string CooldownUvsProperty = "_NormalizedUvs";
-    private static readonly SpritePartSwap Parts = new("GhoulMinigames", "GhoulButtons");
+
+    private static readonly SpritePartSwap Parts = new("GhoulMinigames", "GhoulButtons", "GhoulMeetingButtons");
 
     private static readonly SpritePartSwap BodyParts = new("GhoulSprites");
 
