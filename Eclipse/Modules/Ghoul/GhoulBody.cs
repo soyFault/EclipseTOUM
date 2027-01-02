@@ -25,11 +25,9 @@ public sealed class GhoulBody(IntPtr cppPtr) : MonoBehaviour(cppPtr)
 
     [HideFromIl2Cpp] private SpriteRenderer[] Scanners { get; set; } = [];
 
-    [HideFromIl2Cpp] private GameObject HatFront { get; set; } = null!;
+    [HideFromIl2Cpp] private GameObject[] HatLayers { get; set; } = [];
 
-    [HideFromIl2Cpp] private GameObject HatBack { get; set; } = null!;
-
-    [HideFromIl2Cpp] private SpriteRenderer VisorImage { get; set; } = null!;
+    [HideFromIl2Cpp] private SpriteRenderer? VisorImage { get; set; }
 
     [HideFromIl2Cpp] private Sprite? LastVanilla { get; set; }
 
@@ -62,10 +60,7 @@ public sealed class GhoulBody(IntPtr cppPtr) : MonoBehaviour(cppPtr)
 
         var current = Renderer.sprite;
         if (Parts.Apply(Renderer)) LastVanilla = current;
-
-        HatFront.SetActive(false);
-        HatBack.SetActive(false);
-        VisorImage.enabled = false;
+        SetHeadwearVisible(false);
     }
 
     public void OnDisable()
@@ -97,9 +92,9 @@ public sealed class GhoulBody(IntPtr cppPtr) : MonoBehaviour(cppPtr)
         component.IsIcon = isIcon;
         component.Renderer = renderer;
         component.Cosmetics = cosmetics;
-        component.HatFront = cosmetics.hat.FrontLayer.gameObject;
-        component.HatBack = cosmetics.hat.BackLayer.gameObject;
-        component.VisorImage = cosmetics.visor.Image;
+        component.HatLayers = GetHatLayers(cosmetics.hat);
+        var visor = cosmetics.visor;
+        component.VisorImage = visor == null ? null : visor.Image;
 
         if (owner != null)
         {
@@ -133,10 +128,26 @@ public sealed class GhoulBody(IntPtr cppPtr) : MonoBehaviour(cppPtr)
         _wasGhoul = false;
 
         if (LastVanilla != null && Parts.IsOwn(Renderer.sprite)) Renderer.sprite = LastVanilla;
+        SetHeadwearVisible(Cosmetics.Visible);
+    }
 
-        var visible = Cosmetics.Visible;
-        HatFront.SetActive(visible);
-        HatBack.SetActive(visible);
-        VisorImage.enabled = visible;
+    [HideFromIl2Cpp]
+    private void SetHeadwearVisible(bool visible)
+    {
+        foreach (var layer in HatLayers) layer.SetActive(visible);
+
+        if (VisorImage != null) VisorImage.enabled = visible;
+    }
+
+    [HideFromIl2Cpp]
+    private static GameObject[] GetHatLayers(HatParent hat)
+    {
+        if (hat == null) return [];
+
+        var layers = new List<GameObject>();
+        if (hat.FrontLayer != null) layers.Add(hat.FrontLayer.gameObject);
+        if (hat.BackLayer != null) layers.Add(hat.BackLayer.gameObject);
+
+        return layers.ToArray();
     }
 }
