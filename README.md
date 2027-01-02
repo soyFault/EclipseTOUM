@@ -12,7 +12,10 @@
 <div align="center">
   <img src="./img/Banner.png" alt="Eclipse"/>
   <p>ECLIPSE: Fault's TOUM Expansion</p>
+
+[![Starlight badge](https://raw.githubusercontent.com/All-Of-Us-Mods/allofus.dev/refs/heads/master/static/images/starlight-badge.svg)](https://starlight.allofus.dev/mods/fault.eclipse)
 </div>
+
 <br/>
 
 <p align="center">
@@ -74,9 +77,7 @@ For support, join the discord: https://discord.gg/SQx2NtH57Z
 
 | Among Us | Mod Version | Town of Us: Mira | Download Link                                                       |
 |----------|-------------|------------------|---------------------------------------------------------------------|
-| 19.1.x   | 0.1.3 (latest)       | 1.8.0            | [Download](https://github.com/soyFault/EclipseTOUM/releases/tag/0.1.3) |
-| 19.1.x   | 0.1.2       | 1.8.0            | [Download](https://github.com/soyFault/EclipseTOUM/releases/tag/0.1.2) |
-| 19.1.x   | 0.1.0       | 1.7.9-beta2            | [Download](https://github.com/soyFault/EclipseTOUM/releases/tag/0.1.0) |
+| 19.1.x   | 0.1.5 (latest)       | 1.8.1            | [Download](https://github.com/soyFault/EclipseTOUM/releases/tag/0.1.5) |
 
 
 -----------------------
@@ -85,9 +86,9 @@ For support, join the discord: https://discord.gg/SQx2NtH57Z
 
 1. Install [Town of Us: Mira](https://github.com/AU-Avengers/TOU-Mira) first and make sure it works.
 2. Download the Eclipse version that matches your Among Us and Town of Us: Mira versions from [Releases](#releases):
-    - PC: `EclipseTOUM.dll`
-    - Android: `EclipseTOUM-Android.dll` (not available through starlight yet)
-3. Place the DLL into the `/BepInEx/plugins/` folder, next to `TownOfUsMira.dll`. On Android, it's currently unavailable)
+    - PC: `EclipseTOUM.dll` (also Available through [Starlight PC](https://github.com/All-Of-Us-Mods/Starlight-PC/releases))
+    - Android: `EclipseTOUM-Android.dll` (Available through [Starlight App](https://allofus.dev/starlight/))
+3. Place the DLL into the `/BepInEx/plugins/` folder, next to `TownOfUsMira.dll`. On Android, you create a profile with the mod inside [Starlight](https://play.google.com/store/apps/details?id=dev.allofus.starlight).
 4. Launch Among Us. All Eclipse options will appear under the **Eclipse** tab in the lobby options.
 
 -----------------------

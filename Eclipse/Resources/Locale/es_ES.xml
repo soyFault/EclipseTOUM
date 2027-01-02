@@ -1,6 +1,8 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
     <!-- Textos Generales -->
+    <!-- Tareas -->
+    <string name="Eclipse.Task.MakeCoffee">Preparar café</string>
     <!-- Opciones de Mapa-->
     <string name="Eclipse.Options.Menu.Maps">Better Maps / Expansiones</string>
     <string name="Eclipse.Options.ExpandedSkeld">The Skeld</string>
