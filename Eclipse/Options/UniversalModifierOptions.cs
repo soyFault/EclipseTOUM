@@ -59,7 +59,7 @@ public sealed class UniversalModifierOptions : AbstractOptionGroup
         };
 
     public AmountChanceOption GhoulAmount { get; } = new(
-        MiraLocaleManager.Get("Eclipse.Options.UniversalModifiers.Ghoul.Amount"), 0f, 0f, 5f, 1f,
+        MiraLocaleManager.Get("Eclipse.Options.UniversalModifiers.Ghoul.Amount"), 0f, 0f, 15f, 1f,
         color: EclipseColors.Ghoul, asset: EclipseModifierIcons.Ghoul,
         assetName: "Eclipse.Modifier.Universal.Ghoul", assetScale: 1.45f)
     {
