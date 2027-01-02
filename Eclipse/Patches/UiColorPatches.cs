@@ -164,13 +164,6 @@ public static class UiColorPatches
         }
     }
 
-    [HarmonyPatch(typeof(MiraAPI.Utilities.Helpers), nameof(MiraAPI.Utilities.Helpers.GetOptionsText))]
-    [HarmonyPostfix]
-    public static void GetOptionsTextPostfix(ref string __result)
-    {
-        __result = __result.Replace("#29D7B5", "#00AFFF", StringComparison.Ordinal);
-    }
-
     private static void TintStates(Transform button, params string[] states)
     {
         foreach (var state in states)
